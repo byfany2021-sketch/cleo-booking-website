@@ -374,6 +374,15 @@ header.slim nav{display:none}
 @media(max-width:700px){.hero{padding:30px 10px 50px}.hs{grid-template-columns:minmax(0,1fr);height:560px}.hs nav{display:none}.hs .top h4{flex-basis:100%;font-size:15px}.ap2 small{display:none}.ap2{font-size:9px;padding:3px 4px}.dg .sh{font-size:9px;padding:6px 3px}.dg .sh .av{display:none}.hs-dev{padding:7px;border-radius:20px}.wk{grid-template-columns:repeat(3,minmax(0,1fr))}.wk .d{min-height:160px}.co,.ib{grid-template-columns:1fr}.ib .th{max-height:120px}.dr{width:85%}.htabs button{padding:10px 9px;font-size:10px;letter-spacing:.8px}}
 .lshort{display:none}@media(max-width:700px){.lfull{display:none}.lshort{display:inline}}
 </style>
+<section class="gal" aria-label="Made for beauty studios">
+  <div class="sec-hd"><span class="eb up">Made for beauty studios</span><h2 class="up">Lash, brow and skin, from chair to checkout</h2></div>
+  <div class="gal-g">
+    <figure class="g1"><img src="assets/lash.jpg" alt="Lash artist applying eyelash extensions to a client" loading="lazy"><figcaption>Lash studios</figcaption></figure>
+    <figure class="g2"><img src="assets/facial.jpg" alt="Esthetician applying a facial mask with a brush" loading="lazy"><figcaption>Skin &amp; facials</figcaption></figure>
+    <figure class="g3"><img src="assets/pay.jpg" alt="Client tapping a phone to pay at a salon front desk" loading="lazy"><figcaption>One-tap checkout</figcaption></figure>
+    <figure class="g4"><img src="assets/salon.jpg" alt="Calm salon reception desk with an iPad and card reader" loading="lazy"><figcaption>Your front desk</figcaption></figure>
+  </div>
+</section>
 <section class="hero" id="hero" aria-label="Cleo Booking app preview"><div class="sec-hd" style="margin-bottom:26px"><span class="eb up">📱 Live preview</span><h2 class="up">Tap through the app</h2><p>The calendar, checkout, clients, payroll and inbox your team uses every day. Everything here is sample data.</p></div>
   <span class="note">Sample data · tap anything</span>
   <div class="in">
@@ -1692,6 +1701,18 @@ const ol=document.querySelector('#switching ol'),mg=document.querySelector('#swi
 <style>
 @media(max-width:860px){.love-g.btns>div{flex:0 0 auto;width:auto;min-width:max-content}
 .mg-lane em{font-size:9px;padding:5px 8px}.mg-lane em:nth-child(2),.mg-lane em:nth-child(4),.mg-lane em:nth-child(5){display:none}.mg-lane em:nth-child(3){animation-delay:2s}}
+</style>
+<style>
+.gal{padding:20px 0 90px;background:#fff}
+.gal-g{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#eee}
+.gal .g1{grid-row:1/3}.gal .g4{grid-column:2/4}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal .g1 img{object-position:62% center}.gal .g4 img{object-position:center 60%}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);color:#000;font:600 10px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase;padding:8px 12px}
+@media(max-width:860px){.gal{padding:10px 0 60px}.gal-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px}.gal figure{flex:0 0 78%;height:300px;scroll-snap-align:center}}
+#switching{background:linear-gradient(rgba(0,0,0,.86),rgba(0,0,0,.92)),url(assets/salon.jpg) center/cover}
 </style>
 </body>
 
