@@ -179,7 +179,7 @@ header.slim nav{display:none}
 @media(max-width:760px){.bnr{height:auto;background:#EEEEEE}.bnr img{position:relative;height:64vw;object-position:80% center}.bnr .tx{padding:28px 20px 40px;align-items:center;text-align:center}.bnr p{margin:0 auto 10px}.bnr .bt{justify-content:center}}
 </style>
 <section class="lux" aria-label="Cleo Booking">
-  <img class="bg" src="assets/hero-wide.jpg" alt="Model holding a phone with a Cleo Booking page on screen">
+  <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-model.jpg"><img class="bg" src="assets/hero-wide.jpg" alt="Model holding a phone with a Cleo Booking page on screen"></picture>
   <div class="nt" aria-hidden="true">
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>New booking</b>Ava M. · Volume full set · Sat 11:00</span></div>
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Paid $184</b>Tip added to Priya's payroll</span></div>
@@ -1532,6 +1532,18 @@ html{scroll-padding-top:110px}
 <style>
 .calc .stp{flex:none}.calc .stp button{flex:none}
 @media(min-width:861px){.pr-inc li{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px;font-size:14px}}
+</style>
+<style>
+@media(max-width:860px){
+.lux{display:block;min-height:0;background:#000}
+.lux::after{display:none}
+.lux .hp{display:block;position:relative}
+.lux .hp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(0,0,0,0),#000)}
+.lux .bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:896/1120;max-height:640px;object-fit:cover;object-position:center 18%;animation:none}
+.lux .nt{top:calc(min(125vw,640px) - 196px);left:12px;width:min(230px,58vw)}
+.lux .nt div:nth-child(3){display:none}
+.lux .tx{padding:28px 20px 40px}
+}
 </style>
 </body>
 </html>
