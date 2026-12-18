@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleo Booking website</title>
+<meta name="claude:search" content="Black-and-white luxury website for Cleo Booking, all-in-one salon software from $15 a month. Opens with a full-bleed photo hero with animated booking notifications and a scrolling feature ribbon, then tap-to-answer quick questions, a live app preview, a tabbed feature showcase, a cost comparison, a price calculator and a black footer. Couture fashion-house style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1D1D1D;--k:#000;--mut:#767676;--line:#E5E5E5;--soft:#F2F2F2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.5 'Archivo',Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:inherit}
+.up{font-family:'Archivo',Arial,sans-serif;font-stretch:125%;text-transform:uppercase;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 18px;min-width:120px;background:#fff;color:var(--ink);text-decoration:none;font-family:'Archivo',Arial,sans-serif;font-stretch:125%;font-size:11px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;border:0}
+.btn.k{background:var(--k);color:#fff}
+.btn:hover{background:var(--ink);color:#fff}.btn.k:hover{background:#fff;color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #000;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Chanel-style small text: light, airy, slightly tracked */
+body{font-weight:300;letter-spacing:.35px;line-height:1.65;color:#262626}
+p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacing:.4px}
+.ipad,.phone,.ticket,.chat,.pay,.scr{font-weight:400;letter-spacing:0}
+</style>
+</head>
+<body>
+
+<style>
+/* logo (switchable) */
+.lg{display:inline-flex;text-decoration:none;color:inherit;line-height:1}
+.lg .st{display:flex;flex-direction:column;align-items:center;font-family:'Jost',Arial,sans-serif}
+.lg b{font-weight:600;letter-spacing:.32em;padding-left:.32em}
+.lg small{font-weight:400;letter-spacing:.9em;padding-left:.9em;margin-top:.5em;font-size:.2em}
+.lg[data-v="2"] b{font-weight:300;letter-spacing:.42em;padding-left:.42em}
+.lg[data-v="4"] b{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.2em;padding-left:.2em}
+.lg .one{display:none;align-items:center;gap:.55em;font-family:'Jost',Arial,sans-serif}
+.lg[data-v="3"] .st{display:none}.lg[data-v="3"] .one{display:flex}
+.lg .one b{font-weight:500;letter-spacing:.3em;padding-left:0}
+.lg .one i{width:1px;height:.75em;background:currentColor;opacity:.5}
+.lg .one span{font-size:.42em;letter-spacing:.55em}
+/* header */
+.topbar{height:6px;background:#000}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .row1{max-width:1440px;margin:0 auto;height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px}
+header .row1 .lg{font-size:28px;grid-column:2}
+header .icons{justify-self:end;display:flex;gap:22px;align-items:center;font-size:11px;letter-spacing:.7px}
+header .icons a{text-decoration:none;display:flex;align-items:center;gap:6px}
+header nav{display:flex;justify-content:center;gap:34px;padding:0 20px 18px;font-size:12px;letter-spacing:0;color:var(--ink);transition:.2s}
+header nav a{text-decoration:none;color:#1D1D1D}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header.slim nav{display:none}
+@media(max-width:820px){header nav{display:none}header .icons a span{display:none}header .row1{padding:0 16px}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* announcement bar */
+.ann{background:#6b6b6b;color:#fff;font:14px/1.4 'Archivo',Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 56px;position:relative;text-align:center}
+.ann a{color:#fff}
+.ann button{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;cursor:pointer;padding:6px;line-height:0}
+/* mobile menu button */
+.mbtn{display:none;background:none;border:0;padding:6px;cursor:pointer;line-height:0;justify-self:start}
+.mnav{position:fixed;inset:0;z-index:40;background:#fff;display:none;flex-direction:column;padding:22px 24px}
+.mnav.open{display:flex}
+.mnav .x{align-self:flex-end;background:none;border:0;cursor:pointer;padding:6px;line-height:0}
+.mnav a{display:block;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;color:#1D1D1D;text-decoration:none}
+.mnav .k{margin-top:28px;text-align:center;border:0;background:#000;color:#fff;padding:16px}
+@media(max-width:820px){.mbtn{display:block}header .row1{grid-template-columns:44px 1fr 44px;height:64px}header .row1 .lg{font-size:20px;justify-self:center}header .icons{gap:14px}.ann{font-size:13px;padding:12px 48px 12px 16px}}
+/* newsletter sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#fff;box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(105%);transition:transform .45s ease;max-height:86vh;overflow:auto}
+.sheet.show{transform:none}
+.sheet .in{max-width:620px;margin:0 auto;padding:46px 32px 40px;position:relative;text-align:center}
+.sheet .x{position:absolute;right:14px;top:14px;background:none;border:0;cursor:pointer;padding:6px;line-height:0}
+.sheet h3{margin:0 0 18px;font-size:clamp(18px,2.4vw,22px);letter-spacing:1.8px;line-height:1.15}
+.sheet p{margin:0 0 28px;font-size:14px;line-height:1.6;color:#333}
+.sheet label{display:block;text-align:left}
+.sheet input{width:100%;border:0;border-bottom:1px solid #cfcfcf;padding:14px 4px;font:16px 'Archivo',Arial,sans-serif;margin-bottom:14px;background:none;border-radius:0}
+.sheet input:focus{outline:0;border-bottom-color:#000}
+.sheet .fine{font-size:12px;color:#777;text-align:left;margin:8px 0 22px}
+.sheet button.sub{width:100%;background:#000;color:#fff;border:0;padding:18px;font-size:12px;letter-spacing:1.6px;cursor:pointer}
+.sheet .done{display:none;font-size:14px;padding:20px 0}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:34;opacity:0;pointer-events:none;transition:opacity .3s}
+.dim.show{opacity:1;pointer-events:auto}
+.picker{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;padding:8px 10px;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.7px;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.picker button{width:34px;height:34px;border:1px solid var(--line);background:#fff;font:600 12px 'Archivo',sans-serif;cursor:pointer}
+.picker button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+</style>
+<div class="ann" id="ann"><span>✨ Try Cleo Booking free for 30 days. No card, no contract. <a href="https://app.cleobooking.com/sign-up">Start free.</a></span><button aria-label="Close announcement" onclick="this.parentNode.remove()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="topbar"></div>
+<header id="hdr">
+  <div class="row1">
+    <button class="mbtn" aria-label="Open menu" aria-expanded="false" id="mbtn"><svg width="26" height="20" viewBox="0 0 26 20" stroke="#000" stroke-width="1.6" aria-hidden="true"><path d="M1 2h24M1 10h24M1 18h24"/></svg></button>
+    <a class="lg" data-v="3" href="#top" aria-label="Cleo Booking home"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>CLEO</b><i></i><span>BOOKING</span></span></a>
+    <div class="icons up">
+      <a href="https://app.cleobooking.com/sign-in" aria-label="Sign in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Sign in</span></a>
+      <a href="https://app.cleobooking.com/sign-up" aria-label="Start free"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Start free</span></a>
+    </div>
+  </div>
+  <nav class="up" aria-label="Main"><a href="#booking">Booking</a><a href="#checkout">Checkout</a><a href="#receptionist">AI receptionist</a><a href="#payroll">Payroll</a><a href="#tools">All tools</a><a href="#compare">Compare</a><a href="#switching">Switching</a><a href="#pricing">Pricing</a><a href="https://cleobooking.com/faq">FAQ</a></nav>
+</header>
+<div class="mnav up" id="mnav" role="dialog" aria-label="Menu"><button class="x" aria-label="Close menu" id="mx"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#000" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><a href="#booking">Booking</a><a href="#checkout">Checkout</a><a href="#receptionist">AI receptionist</a><a href="#payroll">Payroll</a><a href="#tools">All tools</a><a href="#compare">Compare</a><a href="#switching">Switching</a><a href="#pricing">Pricing</a><a href="https://cleobooking.com/faq">FAQ</a><a href="https://app.cleobooking.com/sign-in">Sign in</a><a class="k" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
+
+<style>
+/* full-bleed panels */
+.pan{position:relative;height:calc(100vh - 140px);min-height:640px;max-height:900px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px 20px 210px}
+.pan .cap{position:absolute;left:0;right:0;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 20px;z-index:2}
+.pan .eb{font-size:12px;line-height:16px;letter-spacing:.7px}
+.pan h2{margin:0 0 14px;font-size:clamp(20px,2.3vw,30px);line-height:1.27;letter-spacing:1.8px}
+.pan.lt .cap{color:#fff}.pan.lt .cap h2,.pan.lt .cap .eb{text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.pan.dk .cap{color:#000}
+.pan .scrim{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.35));z-index:1}
+.pan .sample{position:absolute;top:14px;right:18px;font-size:11px;opacity:.6;z-index:2}
+.st1{background:radial-gradient(ellipse at 50% 30%,#FFFFFF 0%,#E9E9E9 60%,#CFCFCF 100%)}
+.st2{background:radial-gradient(ellipse at 50% 35%,#3A3A3A 0%,#111 70%)}
+.st3{background:linear-gradient(180deg,#F7F7F7,#DADADA)}
+.st4{background:radial-gradient(ellipse at 50% 30%,#2B2B2B 0%,#050505 75%)}
+/* objects */
+.ipad{height:100%;max-width:90vw;aspect-ratio:4/3;background:#0B0B0B;border-radius:34px;padding:16px;box-shadow:0 60px 90px -30px rgba(0,0,0,.45),0 0 0 1px #333}
+.scr{width:100%;height:100%;background:#fff;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:120px minmax(0,1fr);font:11px/1.3 'Archivo',sans-serif}
+.scr aside{background:#F4F4F4;padding:14px 10px;display:flex;flex-direction:column;gap:9px}
+.scr aside .lg{font-size:12px;align-self:center;margin-bottom:8px}
+.scr aside span{padding:5px 7px;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
+.scr aside span.on{background:#000;color:#fff}
+.cal{display:flex;flex-direction:column}
+.cal .bar{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cal .bar b{font-size:16px;font-weight:600;font-stretch:125%;text-transform:uppercase;letter-spacing:1px}
+.cols{flex:1;display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr}
+.cols .h{padding:6px 5px;border-bottom:1px solid var(--line);font-weight:600;font-size:10px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.cols .t{grid-row:2;color:var(--mut);display:flex;flex-direction:column;justify-content:space-around;font-size:9px;padding-left:3px}
+.cols .c{grid-row:2;border-left:1px solid var(--line);position:relative}
+.ap{position:absolute;left:4px;right:4px;padding:4px 5px;border:1px solid #000;background:#fff;overflow:hidden;font-size:10px}
+.ap.k{background:#000;color:#fff}.ap.g{background:#EDEDED}
+.ap small{display:block;opacity:.65;font-size:9px}
+.phone{height:100%;max-height:600px;aspect-ratio:9/19;background:#000;border-radius:48px;padding:12px;box-shadow:0 60px 90px -30px rgba(0,0,0,.7),0 0 0 1px #444}
+.phone .in{width:100%;height:100%;background:#fff;border-radius:38px;padding:42px 18px 18px;display:flex;flex-direction:column;gap:10px;font-size:12px}
+.phone .lg{font-size:15px;align-self:center;margin-bottom:6px}
+.phone .stp{font-size:9px;letter-spacing:.7px;color:var(--mut);text-transform:uppercase}
+.phone .o{border:1px solid var(--line);padding:10px;display:flex;justify-content:space-between}
+.phone .o.on{border-color:#000}
+.phone .tm{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.phone .tm span{border:1px solid var(--line);padding:7px 0;text-align:center}
+.phone .tm span.on{background:#000;color:#fff;border-color:#000}
+.phone .pol{font-size:10px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.phone .go{margin-top:auto;background:#000;color:#fff;text-align:center;padding:12px;font-size:10px;letter-spacing:.7px;text-transform:uppercase;font-weight:600}
+.ticket{width:340px;background:#fff;padding:28px 26px 34px;box-shadow:0 50px 80px -30px rgba(0,0,0,.35);transform:rotate(-2deg);font-size:13px;display:flex;flex-direction:column;gap:9px;clip-path:polygon(0 0,100% 0,100% 100%,95% 98%,90% 100%,85% 98%,80% 100%,75% 98%,70% 100%,65% 98%,60% 100%,55% 98%,50% 100%,45% 98%,40% 100%,35% 98%,30% 100%,25% 98%,20% 100%,15% 98%,10% 100%,5% 98%,0 100%)}
+.ticket .lg{font-size:16px;align-self:center;margin-bottom:10px}
+.ticket .r{display:flex;justify-content:space-between}
+.ticket .tot{border-top:1px solid #000;padding-top:10px;font-weight:600;font-size:16px}
+.chat{width:min(520px,86vw);display:flex;flex-direction:column;gap:14px}
+.chat .b{max-width:78%;padding:16px 20px;font-size:16px;line-height:1.4;background:#fff;color:#000;border-radius:22px 22px 22px 4px}
+.chat .b.me{align-self:flex-end;background:#1F1F1F;color:#fff;border-radius:22px 22px 4px 22px;box-shadow:0 0 0 1px #3a3a3a}
+.chat .meta{align-self:center;font-size:11px;letter-spacing:.7px;color:#9A9A9A;text-transform:uppercase}
+.pay{width:min(640px,86vw);background:#fff;padding:30px 34px;box-shadow:0 50px 80px -30px rgba(0,0,0,.3)}
+.pay .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:12px;margin-bottom:6px}
+.pay .hd b{font-size:15px;letter-spacing:1px}
+.pay .r{display:grid;grid-template-columns:1.3fr 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pay .r span:nth-child(2){color:var(--mut)}
+.price{font-size:clamp(120px,22vw,300px);line-height:.8;color:#fff;font-weight:300;font-stretch:125%;letter-spacing:-.02em}
+.price small{font-size:.16em;letter-spacing:.1em;font-weight:500;margin-left:.2em}
+@media(max-width:700px){.pan{height:auto;min-height:620px;padding:50px 12px 210px}.ipad{height:440px;width:100%;aspect-ratio:auto;border-radius:20px;padding:8px}.cal .bar span{display:none}.cols .h{font-size:8px}.ap small{display:none}.phone{height:480px}.scr{grid-template-columns:minmax(0,1fr)}.scr aside{display:none}.phone,.ticket,.chat,.pay,.price{transform:none}}
+</style>
+<main id="top">
+<style>
+/* ===== Banner hero ===== */
+.bnr{position:relative;height:clamp(520px,74vh,820px);overflow:hidden;background:#EEEEEE}
+.bnr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% center}
+.bnr .tx{position:relative;z-index:2;height:100%;max-width:1400px;margin:0 auto;padding:0 56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;max-width:1400px}
+.bnr .eb{font-size:12px;letter-spacing:.7px}
+.bnr h1{margin:0;font-size:clamp(26px,3.4vw,46px);letter-spacing:2.4px;line-height:1.15;max-width:640px}
+.bnr p{margin:0 0 12px;font-size:15px;max-width:440px;color:#333}
+.bnr .bt{display:flex;gap:10px;flex-wrap:wrap}
+.bnr .btn{min-width:210px;justify-content:center}
+.sec-hd{text-align:center;max-width:780px;margin:0 auto 34px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.sec-hd .eb{font-size:12px;letter-spacing:.7px;color:#555}
+.sec-hd h2{margin:0;font-size:clamp(20px,2.3vw,30px);letter-spacing:1.8px;line-height:1.25}
+.sec-hd p{margin:4px 0 0;font-size:14px;color:#444;max-width:620px}
+.sec-hd.lt{color:#fff}.sec-hd.lt .eb,.sec-hd.lt p{color:#bdbdbd}
+@media(max-width:760px){.bnr{height:auto;background:#EEEEEE}.bnr img{position:relative;height:64vw;object-position:80% center}.bnr .tx{padding:28px 20px 40px;align-items:center;text-align:center}.bnr p{margin:0 auto 10px}.bnr .bt{justify-content:center}}
+</style>
+<section class="lux" aria-label="Cleo Booking">
+  <img class="bg" src="assets/hero-wide.jpg" alt="Model holding a phone with a Cleo Booking page on screen">
+  <div class="nt" aria-hidden="true">
+    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>New booking</b>Ava M. · Volume full set · Sat 11:00</span></div>
+    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Paid $184</b>Tip added to Priya's payroll</span></div>
+    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M7 4l3 1-1 4 5 5 4-1 1 3-3 3C10 19 5 14 4 7z"/></svg></i><span><b>AI receptionist</b>Answered at 7:48 PM · rebooked</span></div>
+    <small>Sample notifications</small>
+  </div>
+  <div class="tx rise">
+    <span class="eb up">All-in-one salon software</span>
+    <h1 class="vh">The whole salon, run from one app</h1>
+    <div class="one" aria-hidden="true"><div class="one-t"><span class="o" style="--d:0.00s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><em>Booking</em></span><span class="o" style="--d:0.18s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><em>Checkout</em></span><span class="o" style="--d:0.36s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg></i><em>Payroll</em></span><span class="o" style="--d:0.54s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 4l3 1-1 4 5 5 4-1 1 3-3 3C10 19 5 14 4 7z"/></svg></i><em>AI calls</em></span><span class="o" style="--d:0.72s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg></i><em>Texts</em></span><span class="o" style="--d:0.90s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="8" width="18" height="12"/><path d="M12 8v12M3 12h18M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/></svg></i><em>Gift cards</em></span></div><div class="one-ar"><b></b><b style="animation-delay:.6s"></b><b style="animation-delay:1.2s"></b></div><div class="one-app"><span>CLEO</span><small>One app</small></div></div>
+    <p>Booking, checkout, payroll and an AI receptionist. From $15 a month.</p>
+    <div class="bt"><a class="btn k" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a><a class="btn ol" href="#hero">See the app</a></div>
+  </div>
+</section>
+<div class="rib" aria-hidden="true"><div><span>Online booking</span><span>Deposits &amp; waitlist</span><span>One-tap checkout</span><span>AI receptionist</span><span>Payroll</span><span>Text reminders</span><span>Loyalty</span><span>Gift cards</span><span>Memberships</span><span>Inventory</span><span>Reports</span><span>Online booking</span><span>Deposits &amp; waitlist</span><span>One-tap checkout</span><span>AI receptionist</span><span>Payroll</span><span>Text reminders</span><span>Loyalty</span><span>Gift cards</span><span>Memberships</span><span>Inventory</span><span>Reports</span></div></div>
+
+<section class="qa" id="ask" aria-label="Quick answers">
+  <div class="qa-in">
+    <div class="qa-dev"><div class="ipx" id="ipx" role="img" aria-label="Cleo app on an iPad, changing with each question">
+      <div class="ipx-s">
+        <aside><span class="ipx-lg">CLEO</span><i data-n="0">Billing</i><i data-n="1">Setup</i><i data-n="2">Checkout</i><i data-n="3">Calls</i><i data-n="4">Import</i></aside>
+        <div class="ipx-m">
+          <div class="sc" data-i="0"><h5>Plan &amp; billing</h5><div class="pl"><span>Cleo · every tool</span><b>$15</b></div><div class="ln"><span>1 location · 1 active staff</span><b>$15</b></div><div class="ln"><span>+ 2 artists</span><b>$20</b></div><div class="ln"><span>3 inactive staff</span><b>Free</b></div><div class="ln"><span>Payroll · forms · campaigns</span><b>Included</b></div><div class="tl"><span>This month</span><b>$35</b></div></div>
+          <div class="sc" data-i="1"><h5>Free trial</h5><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b>30<small>days free</small></b></div><div class="ck">Clients imported</div><div class="ck">Services and prices set</div><div class="ck">Booking page live</div><div class="nc">No card on file · nothing charged</div></div>
+          <div class="sc" data-i="2"><h5>Checkout · Ava M.</h5><div class="ln"><span>Volume full set</span><b>$180</b></div><div class="ln"><span>Lash bath</span><b>$15</b></div><div class="ln"><span>Tip 20%</span><b>$39</b></div><div class="term"><span class="card"></span>Tap to pay</div><div class="ok" style="animation-delay:2.4s">Approved · $184.00</div><div class="ln fee" style="animation-delay:2.8s"><span>Cleo fee on this sale</span><b>$0.00</b></div></div>
+          <div class="sc" data-i="3"><h5>Incoming call · 7:48 PM</h5><div class="bub c" style="animation-delay:.4s">Can I move my lash fill to Saturday?</div><div class="bub a" style="animation-delay:1.3s">Saturday 11:00 with Priya is open. Want it?</div><div class="bub c" style="animation-delay:2.2s">Yes please!</div><div class="bub a" style="animation-delay:3s">Done. Confirmation text sent.</div><div class="ok" style="animation-delay:3.8s">Booked · Sat 11:00</div></div>
+          <div class="sc" data-i="4"><h5>Importing from your old app</h5><div class="pg"><span>Clients</span><i></i><b>1,240</b></div><div class="pg"><span>Appointments</span><i></i><b>386</b></div><div class="pg"><span>Gift cards</span><i></i><b>58</b></div><div class="pg"><span>Memberships</span><i></i><b>74</b></div><div class="pg"><span>Products</span><i></i><b>212</b></div><div class="ok" style="animation-delay:2.6s">All moved · run both until you're sure</div></div>
+        </div>
+      </div>
+    </div><span class="cap">Sample data · tap a question to change the screen</span></div>
+    <div class="qa-r">
+      <span class="eb up">What owners ask first</span>
+      <h2 class="up">Tap a question</h2>
+      <div class="qa-q" id="qaq" role="tablist" aria-label="Questions">
+        <button role="tab" class="on" aria-selected="true" data-i="0"><b>$15</b><span>How much is it?</span></button>
+        <button role="tab" aria-selected="false" data-i="1"><b>30</b><span>Is there a free trial?</span></button>
+        <button role="tab" aria-selected="false" data-i="2"><b>0%</b><span>What about card fees?</span></button>
+        <button role="tab" aria-selected="false" data-i="3"><b>$49</b><span>Who answers the phone?</span></button>
+        <button role="tab" aria-selected="false" data-i="4"><b>All</b><span>Can I bring my data?</span></button>
+      </div>
+      <div class="qa-a" data-i="0" role="tabpanel"><span class="big" data-n="15" data-p="$">$15</span><div><h3 class="up">A month, every tool included</h3><p>One plan for 1 location and 1 active staff. Each extra active staff is $10, inactive staff are free, and each extra location is $29.</p><a class="btn k" href="#pricing">See your price</a></div></div>
+      <div class="qa-a" data-i="1" role="tabpanel" hidden><span class="big" data-n="30">30</span><div><h3 class="up">Days free, no card</h3><p>Try everything for a month with no contract. If you don't add a card, nothing is charged and your data is kept.</p><a class="btn k" href="https://app.cleobooking.com/sign-up">Start free</a></div></div>
+      <div class="qa-a" data-i="2" role="tabpanel" hidden><span class="big" data-n="0" data-s="%">0%</span><div><h3 class="up">Added by Cleo on cards</h3><p>Use Stax wholesale rates or your own Stripe account (2.9% + 30¢). Cleo takes nothing on processing.</p><a class="btn k" href="#compare">Compare your costs</a></div></div>
+      <div class="qa-a" data-i="3" role="tabpanel" hidden><span class="big" data-n="49" data-p="$">$49</span><div><h3 class="up">AI receptionist, a month</h3><p>It answers your business number, books and moves appointments, texts the confirmation and writes a summary. 150 minutes included.</p><a class="btn k" href="#receptionist">Watch it work</a></div></div>
+      <div class="qa-a" data-i="4" role="tabpanel" hidden><span class="big">All</span><div><h3 class="up">Your data comes with you</h3><p>Clients, appointments, services, staff, packages, memberships, gift cards and promo codes. Run both systems until you're sure.</p><a class="btn k" href="#switching">How switching works</a></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== Why owners love it ===== */
+.love{background:#fff;padding:90px 24px 80px}
+.love-g{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#e5e5e5;border:1px solid #e5e5e5}
+.love-g div{background:#fff;padding:30px 24px;display:flex;flex-direction:column;gap:10px}
+.love-g div:nth-child(3),.love-g div:nth-child(5){background:#000;color:#fff}
+.love-g .em{font-size:30px;line-height:1}
+.love-g h4{margin:6px 0 0;font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.5px;text-transform:uppercase}
+.love-g p{margin:0;font-size:13.5px;color:#555;line-height:1.6}.love-g div:nth-child(3) p,.love-g div:nth-child(5) p{color:#bbb}
+.love-q{max-width:760px;margin:40px auto 0;text-align:center;font-size:17px;line-height:1.6;font-weight:300}
+.love-q span{display:block;margin-top:10px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#888}
+@media(max-width:1000px){.love-g{grid-template-columns:1fr 1fr}.love-g div:nth-child(5){grid-column:1/-1}}
+@media(max-width:700px){.love{padding:48px 0}.love-g{gap:1px;border-left:0;border-right:0}.love-g div{padding:18px 14px;gap:6px}.love-g .em{font-size:22px}.love-g h4{font-size:9.5px;letter-spacing:1px}.love-g p{font-size:11.5px}.love-q{font-size:14px;padding:0 18px;margin-top:26px}}
+</style>
+<section class="love" aria-label="Why salon owners love Cleo">
+  <div class="sec-hd"><span class="eb up">🤍 Why owners love it</span><h2 class="up">The salon app you'll want to open</h2><p>It makes you money and saves you money. From a solo studio to a team of ten, Cleo runs the whole day so you can focus on clients.</p></div>
+  <div class="love-g">
+    <div><span class="em">✨</span><h4>Beautiful every time</h4><p>Clean, calm screens your team actually enjoys opening. No clutter, no hunting for buttons.</p></div>
+    <div><span class="em">🔍</span><h4>Nothing hidden</h4><p>Every sale, tip, fee, payout and message is right there to check. No surprise charges, no guessing.</p></div>
+    <div><span class="em">🤖</span><h4>The front desk runs itself</h4><p>The AI receptionist answers calls and texts, promotions send themselves and the schedule fills on its own.</p></div>
+    <div><span class="em">💅</span><h4>Solo or a team of ten</h4><p>Start alone at $15 and add artists as you grow. Inactive staff are free.</p></div>
+    <div><span class="em">💰</span><h4>Earns more, costs less</h4><p>Deposits, rebook reminders and automatic promotions keep the book full. All-in pricing and 0% added on cards keep more money in your pocket.</p></div>
+  </div>
+  <p class="love-q">"I feel good every time I open it. It's pretty, and everything is out in the open, so I can check it all myself. That was always my biggest frustration."<span>Salon owner, two studios · Virginia</span></p>
+</section>
+<style>
+/* ===== Hero: model + live app simulation ===== */
+.hero{position:relative;background:#F4F4F4;padding:90px 32px 80px;overflow:hidden}
+.hero .in{max-width:1200px;margin:0 auto}
+.hero .ph{position:relative;aspect-ratio:4/5;max-width:340px;width:100%;justify-self:end;overflow:hidden;background:#EDEDED}
+.hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .ph .ph-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#999999;font-size:12px;letter-spacing:.7px}
+.hs-dev{background:#151515;border-radius:30px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.35)}
+.hs{background:#fff;border-radius:20px;overflow:hidden;height:min(640px,calc(100vh - 230px));min-height:520px;display:grid;grid-template-columns:168px minmax(0,1fr);font-family:'Archivo',Arial,sans-serif;font-weight:400;letter-spacing:0;color:#1d1d1d}
+.hs nav{background:#000000;color:#d6d6d6;padding:14px 10px;display:flex;flex-direction:column;gap:1px;overflow:auto;font-size:11.5px}
+.hs nav .brand{display:flex;align-items:center;gap:8px;color:#fff;padding:2px 6px 12px;border-bottom:1px solid #2e2e2e;margin-bottom:8px}
+.hs nav .brand .lg{font-size:13px}
+.hs nav .brand small{display:block;font-size:9px;color:#a0a0a0;margin-top:3px;letter-spacing:.3px}
+.hs nav .grp{font-size:9px;letter-spacing:1px;color:#888888;padding:10px 8px 4px;text-transform:uppercase}
+.hs nav button{all:unset;cursor:pointer;padding:6px 8px;border-radius:6px;display:flex;justify-content:space-between;align-items:center}
+.hs nav button:hover{background:#2a2a2a}
+.hs nav button.on{background:#EDEDED;color:#000000;font-weight:600}
+.hs nav button:focus-visible{outline:2px solid #8A8A8A}
+.hs nav .n{background:#1D1D1D;color:#fff;border-radius:9px;font-size:9px;padding:1px 6px}
+.hs nav span.off{padding:6px 8px;color:#6a6a6a;cursor:default}
+.hs main{display:flex;flex-direction:column;min-width:0;background:#FCFCFC}
+.hs .top{display:flex;align-items:center;gap:10px;padding:12px 16px 8px;flex-wrap:wrap}
+.hs .top h4{margin:0;font-size:17px;font-weight:600;letter-spacing:.2px;flex:1;white-space:nowrap}
+.hs .pill{all:unset;cursor:pointer;font-size:10.5px;padding:5px 10px;border:1px solid #d6d6d6;border-radius:7px;background:#fff}
+.hs .pill.k{background:#000000;color:#fff;border-color:#000000}
+.hs .seg{display:flex;border:1px solid #d6d6d6;border-radius:7px;overflow:hidden;background:#fff}
+.hs .seg button{all:unset;cursor:pointer;font-size:10.5px;padding:5px 10px}
+.hs .seg button.on{background:#000000;color:#fff}
+.hs .row2{display:flex;gap:6px;padding:0 16px 8px;flex-wrap:wrap;align-items:center}
+.hs .chip{font-size:10px;padding:4px 9px;border-radius:20px;background:#fff;border:1px solid #e6e6e6;color:#555555}
+.hs .chip b{color:#1d1d1d}
+.hs .loc button{all:unset;cursor:pointer;font-size:10px;padding:4px 9px;border-radius:20px}
+.hs .loc button.on{background:#EDEDED;color:#1D1D1D;font-weight:600}
+.hs .body{flex:1;min-height:0;position:relative;overflow:hidden}
+.hs .view{position:absolute;inset:0;overflow:auto;padding:0 16px 14px;display:none}
+.hs .view.on{display:block;animation:hsin .35s ease}
+@keyframes hsin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* day grid */
+.dg{display:grid;grid-template-columns:30px repeat(var(--n),minmax(0,1fr));border:1px solid #e6e6e6;border-radius:10px;background:#fff;min-height:100%}
+.dg .lh{grid-column:span var(--span);font-size:8.5px;letter-spacing:.9px;color:#999999;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid #efefef;border-left:1px solid #efefef}
+.dg .sh{font-size:10px;font-weight:600;padding:7px 6px;border-bottom:1px solid #e6e6e6;border-left:1px solid #efefef;display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden}
+.dg .av{width:16px;height:16px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:8px;color:#fff}
+.dg .tc{font-size:8.5px;color:#a0a0a0;position:relative}
+.dg .tc span{position:absolute;left:2px}
+.dg .col{position:relative;border-left:1px solid #efefef;background-image:linear-gradient(#f3f3f3 1px,transparent 1px);background-size:100% var(--hh)}
+.ap2{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:3px;right:3px;border-radius:6px;padding:4px 6px;font-size:9.5px;line-height:1.25;overflow:hidden;border-left:3px solid var(--a)}
+.ap2 small{display:block;font-size:8.5px;opacity:.75}
+.ap2:hover{filter:brightness(.97)}
+.ap2.new{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.c-rose{background:#EDEDED;--a:#1D1D1D}.c-sage{background:#EDEDED;--a:#8A8A8A}.c-sand{background:#F4F4F4;--a:#8A8A8A}.c-mist{background:#E2E2E2;--a:#4D4D4D}.c-ink{background:#000000;color:#fff;--a:#1D1D1D}
+/* week */
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk .d{background:#fff;border:1px solid #e6e6e6;border-radius:10px;padding:8px;min-height:320px;display:flex;flex-direction:column;gap:5px}
+.wk .d h5{margin:0 0 4px;font-size:10px;font-weight:600}
+.wk .d h5 span{display:block;font-size:16px;font-weight:500}
+.wk .d.t h5 span{color:#1D1D1D}
+.wk .e{font-size:9px;padding:4px 6px;border-radius:5px;border-left:3px solid var(--a);line-height:1.3}
+/* month */
+.mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mo .wd{font-size:9px;letter-spacing:.8px;color:#999999;text-transform:uppercase;padding:2px 4px}
+.mo .m{background:#fff;border:1px solid #e6e6e6;border-radius:8px;min-height:62px;padding:5px;font-size:10px;display:flex;flex-direction:column;justify-content:space-between}
+.mo .m.x{opacity:.35}
+.mo .m.t{border-color:#1D1D1D;box-shadow:inset 0 0 0 1px #1D1D1D}
+.mo .bar{height:4px;border-radius:3px;background:linear-gradient(90deg,#1D1D1D var(--p),#EDEDED var(--p))}
+.mo .m small{color:#888888;font-size:8.5px}
+/* lists */
+.lst{background:#fff;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden}
+.lst .r{display:grid;grid-template-columns:var(--cols);gap:8px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f1f1;font-size:10.5px}
+.lst .r.h{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#999999;background:#FAFAFA}
+.lst .r:last-child{border-bottom:0}
+.tag{font-size:9px;padding:2px 7px;border-radius:10px;justify-self:start}
+.tag.ok{background:#EDEDED;color:#1D1D1D}.tag.wait{background:#F4F4F4;color:#1D1D1D}.tag.vip{background:#EDEDED;color:#1D1D1D}
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.card2{background:#fff;border:1px solid #e6e6e6;border-radius:10px;padding:14px}
+.card2 h6{margin:0 0 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#999999;font-weight:600}
+.li{display:flex;justify-content:space-between;font-size:11px;padding:5px 0;border-bottom:1px dashed #e6e6e6}
+.li.tot{border:0;font-size:15px;font-weight:600;padding-top:10px}
+.tips{display:flex;gap:6px;margin:10px 0}
+.tips button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:10.5px;padding:7px 0;border:1px solid #d6d6d6;border-radius:7px;background:#fff}
+.tips button.on{background:#000000;color:#fff;border-color:#000000}
+.paybtn{all:unset;cursor:pointer;display:block;text-align:center;background:#000000;color:#fff;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:12px;border-radius:8px;margin-top:8px}
+.paid{display:none;text-align:center;padding:30px 10px}
+.paid .ok{width:46px;height:46px;border-radius:50%;background:#EDEDED;display:grid;place-items:center;margin:0 auto 10px}
+/* inbox */
+.ib{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px;height:100%}
+.ib .th{background:#fff;border:1px solid #e6e6e6;border-radius:10px;overflow:auto}
+.ib .th div{padding:9px 10px;border-bottom:1px solid #f1f1f1;font-size:10.5px}
+.ib .th div.on{background:#F6F6F6}
+.ib .th small{display:block;color:#888888;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib .cv{background:#fff;border:1px solid #e6e6e6;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.bb{max-width:78%;font-size:10.5px;padding:8px 10px;border-radius:12px;line-height:1.4}
+.bb.in{background:#F0F0F0;align-self:flex-start;border-bottom-left-radius:3px}
+.bb.out{background:#000000;color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.bb.ai{background:#EDEDED;align-self:flex-end;border-bottom-right-radius:3px}
+.bb em{display:block;font-style:normal;font-size:8.5px;opacity:.6;margin-top:3px}
+/* drawer */
+.dr{position:absolute;top:0;right:0;bottom:0;width:240px;background:#fff;border-left:1px solid #e6e6e6;box-shadow:-20px 0 40px -20px rgba(0,0,0,.2);padding:14px;transform:translateX(105%);transition:transform .3s ease;z-index:3;display:flex;flex-direction:column;gap:8px;font-size:11px}
+.dr:not(.on){display:none}.dr.on{transform:none;animation:drin .3s ease}@keyframes drin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.dr h5{margin:0;font-size:14px;font-weight:600}
+.dr .x{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;font-size:16px;line-height:1}
+.dr label{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#999999;margin-top:4px}
+.dr select,.dr input{font:11px 'Archivo',sans-serif;padding:7px;border:1px solid #d6d6d6;border-radius:7px;background:#fff;width:100%;box-sizing:border-box}
+.dr .kv{display:flex;justify-content:space-between;border-bottom:1px solid #f1f1f1;padding:5px 0}
+.toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;background:#000000;color:#fff;font-size:10.5px;padding:8px 14px;border-radius:20px;transition:.3s;z-index:4;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* outside tab row */
+.htabs{display:flex;justify-content:center;gap:4px;margin:26px auto 0;flex-wrap:wrap}
+.htabs button{all:unset;cursor:pointer;font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid transparent;color:#5f5f5f}
+.htabs button.on{color:#1d1d1d;border-bottom-color:#1d1d1d}
+.htabs button:focus-visible{outline:2px solid #000}
+.hero .cap2{text-align:center;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero .cap2 .eb{font-size:12px;letter-spacing:.7px}
+.hero .cap2 h1{margin:0;font-size:clamp(20px,2.3vw,30px);letter-spacing:1.8px;line-height:1.25}
+.hero .note{position:absolute;right:20px;top:14px;font-size:11px;color:#999999}
+@media(max-width:1100px){.hero .in{grid-template-columns:1fr}.hero .ph{max-width:260px;margin:0 auto;width:100%;justify-self:center}}
+@media(max-width:700px){.hero{padding:30px 10px 50px}.hs{grid-template-columns:minmax(0,1fr);height:560px}.hs nav{display:none}.hs .top h4{flex-basis:100%;font-size:15px}.ap2 small{display:none}.ap2{font-size:9px;padding:3px 4px}.dg .sh{font-size:9px;padding:6px 3px}.dg .sh .av{display:none}.hs-dev{padding:7px;border-radius:20px}.wk{grid-template-columns:repeat(3,minmax(0,1fr))}.wk .d{min-height:160px}.co,.ib{grid-template-columns:1fr}.ib .th{max-height:120px}.dr{width:85%}.htabs button{padding:10px 9px;font-size:10px;letter-spacing:.8px}}
+.lshort{display:none}@media(max-width:700px){.lfull{display:none}.lshort{display:inline}}
+</style>
+<section class="hero" id="hero" aria-label="Cleo Booking app preview"><div class="sec-hd" style="margin-bottom:26px"><span class="eb up">📱 Live preview</span><h2 class="up">Tap through the app</h2><p>The calendar, checkout, clients, payroll and inbox your team uses every day. Everything here is sample data.</p></div>
+  <span class="note">Sample data · tap anything</span>
+  <div class="in">
+    <div class="hs-dev"><div class="hs" id="hs">
+      <nav aria-label="App menu">
+        <div class="brand"><span><span class="lg" data-v="3"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>CLEO</b><i></i><span>BOOKING</span></span></span><small>Maison Lash &amp; Skin · 2 locations</small></span></div>
+        <div class="grp">Schedule</div>
+        <span class="off">To do</span>
+        <button data-go="calendar" class="on">Calendar</button>
+        <span class="off">Appointments</span><span class="off">Team schedule</span><span class="off">Waitlist</span>
+        <div class="grp">Money</div>
+        <button data-go="checkout"><span class="lfull">Sales &amp; checkout</span><span class="lshort">Checkout</span></button>
+        <span class="off">Cash drawer</span>
+        <button data-go="payroll">Payroll</button>
+        <div class="grp">People</div>
+        <button data-go="clients">Clients</button>
+        <span class="off">Members</span><span class="off">Staff</span>
+        <div class="grp">Communication</div>
+        <button data-go="inbox">Inbox <span class="n" id="ibn">2</span></button>
+      </nav>
+      <main>
+        <div class="top"><h4 id="htitle">Thursday, December 17</h4>
+          <div class="seg" id="seg" role="group" aria-label="Calendar view"><button data-v="day" class="on">Day</button><button data-v="week">Week</button><button data-v="month">Month</button><button data-v="agenda">Agenda</button></div>
+          <button class="pill k" id="newb">+ New appointment</button></div>
+        <div class="row2" id="row2"><span class="chip">Today <b id="cnt">14</b> appointments</span><span class="chip">Expected <b id="exp">$2,185</b></span><span class="loc" id="loc"><button data-l="all" class="on">All</button><button data-l="0">Downtown</button><button data-l="1">Westside</button></span></div>
+        <div class="body">
+          <div class="view on" id="v-day"></div>
+          <div class="view" id="v-week"></div>
+          <div class="view" id="v-month"></div>
+          <div class="view" id="v-agenda"></div>
+          <div class="view" id="v-checkout"></div>
+          <div class="view" id="v-clients"></div>
+          <div class="view" id="v-payroll"></div>
+          <div class="view" id="v-inbox"></div>
+          <div class="dr" id="dr" aria-live="polite"></div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+      </main>
+    </div></div>
+  </div>
+  <div class="htabs" id="htabs" role="tablist" aria-label="Preview screens"><button data-go="calendar" class="on">Calendar</button><button data-go="checkout">Checkout</button><button data-go="clients">Clients</button><button data-go="payroll">Payroll</button><button data-go="inbox">AI inbox</button></div>
+  <div class="cap2"><span class="eb up">See the app</span><h2 class="up" style="margin:0;font-size:clamp(20px,2.3vw,30px);letter-spacing:1.8px">A whole salon day, one screen</h2><a class="btn k" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const STAFF=[{n:'Priya N.',l:0,c:'#1D1D1D'},{n:'Dana L.',l:0,c:'#8A8A8A'},{n:'Mina P.',l:0,c:'#8A8A8A'},{n:'Sofia R.',l:1,c:'#4D4D4D'},{n:'Jade K.',l:1,c:'#6E6E6E'}];
+const SV={'Volume full set':[180,'c-rose'],'Lash fill':[75,'c-sand'],'Classic set':[140,'c-rose'],'Brow lamination':[85,'c-sage'],'Signature facial':[130,'c-mist'],'Lash lift':[95,'c-sage'],'Hybrid full set':[160,'c-rose'],'Wax':[45,'c-sand'],'Brow tint':[35,'c-sage'],'K-Facial':[130,'c-mist']};
+let AP=[[0,9.5,1.5,'Ava M.','Volume full set'],[0,12,1,'Jenna K.','Lash fill'],[0,14,1.5,'Lily O.','Classic set'],[1,10,1,'Maria L.','Brow lamination'],[1,11.5,1.5,'Rae S.','Signature facial'],[1,15,1,'Ella W.','Lash lift'],[2,9,2,'Nora P.','Hybrid full set'],[2,12.5,1,'Iris K.','Lash fill'],[2,14.5,1,'Hana Y.','Wax'],[3,10.5,1,'Chloe P.','K-Facial'],[3,13,1.5,'Mia L.','Volume full set'],[3,15.5,1,'Sara M.','Brow tint'],[4,9.5,1,'Yuna C.','Lash lift'],[4,12,1.5,'Bea T.','Hybrid full set']];
+let loc='all',cur='calendar',view='day',sel=null,tip=.2;
+const fmt=h=>{const H=Math.floor(h),m=h%1?'30':'00';return (H>12?H-12:H)+':'+m+(H>=12?' PM':' AM')};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+const vis=()=>STAFF.map((s,i)=>({...s,i})).filter(s=>loc==='all'||s.l==+loc);
+function stats(){const ids=vis().map(s=>s.i);const a=AP.filter(x=>ids.includes(x[0]));$('cnt').textContent=a.length;$('exp').textContent='$'+a.reduce((t,x)=>t+SV[x[4]][0],0).toLocaleString()}
+function day(){
+  const v=vis(),body=$('v-day');const hh=Math.max(46,(body.clientHeight-70)/8);
+  let groups=[[0,'Downtown'],[1,'Westside']].filter(g=>v.some(s=>s.l===g[0]));
+  let h=`<div class="dg" style="--n:${v.length};--hh:${hh}px"><span></span>`+groups.map(g=>`<span class="lh" style="--span:${v.filter(s=>s.l===g[0]).length}">${g[1]}</span>`).join('');
+  h+='<span></span>'+v.map(s=>`<span class="sh"><span class="av" style="background:${s.c}">${s.n[0]}</span>${s.n}</span>`).join('');
+  h+=`<div class="tc" style="height:${hh*8}px">`+[9,10,11,12,1,2,3,4].map((x,k)=>`<span style="top:${k*hh+2}px">${x}</span>`).join('')+'</div>';
+  h+=v.map(s=>`<div class="col" style="height:${hh*8}px">`+AP.map((a,k)=>[a,k]).filter(([a])=>a[0]===s.i).map(([a,k])=>`<button class="ap2 ${SV[a[4]][1]}${a.n?' new':''}" data-k="${k}" style="top:${(a[1]-9)*hh+2}px;height:${a[2]*hh-4}px">${a[3]}<small>${fmt(a[1])} · ${a[4]}</small></button>`).join('')+'</div>').join('');
+  body.innerHTML=h+'</div>';
+}
+function week(){const D=['Mon 14','Tue 15','Wed 16','Thu 17','Fri 18','Sat 19','Sun 20'];const cl=['c-rose','c-sage','c-sand','c-mist'];
+  $('v-week').innerHTML='<div class="wk">'+D.map((d,i)=>{const n=i===0?0:[0,6,8,7,9,11,5][i];const p=d.split(' ');return `<div class="d${i===3?' t':''}"><h5>${p[0]}<span>${p[1]}</span></h5>`+(i===0?'<small style="color:#999999;font-size:9px">Closed</small>':Array.from({length:Math.min(n,6)},(_,k)=>`<div class="e ${cl[(k+i)%4]}">${fmt(9+k*1.5)}<br>${['Lash fill','Facial','Brow lam.','Volume set','Lash lift','Wax'][(k+i)%6]}</div>`).join('')+(n>6?`<small style="font-size:9px;color:#888888">+${n-6} more</small>`:''))+'</div>'}).join('')+'</div>'}
+function month(){let h='<div class="mo">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="wd">${w}</span>`).join('');
+  for(let i=0;i<35;i++){const d=i-0;const day=d+1;const x=day<1||day>31;const n=x?0:(day%7===0?0:[6,9,12,8,14,11,7,10,13][day%9]);
+    h+=`<div class="m${x?' x':''}${day===17?' t':''}"><span>${x?'':day}</span>${x?'':(n?`<small>${n} visits</small><div class="bar" style="--p:${Math.min(100,n*7)}%"></div>`:'<small>Closed</small>')}</div>`}
+  $('v-month').innerHTML=h+'</div>'}
+function agenda(){const ids=vis().map(s=>s.i);const a=AP.filter(x=>ids.includes(x[0])).sort((p,q)=>p[1]-q[1]);
+  $('v-agenda').innerHTML='<div class="lst" style="--cols:70px 1fr 1fr 90px 60px"><div class="r h"><span>Time</span><span>Client</span><span>Service</span><span>Artist</span><span>Price</span></div>'+a.map(x=>`<div class="r"><span>${fmt(x[1])}</span><span>${x[3]}</span><span>${x[4]}</span><span>${STAFF[x[0]].n}</span><span>$${SV[x[4]][0]}</span></div>`).join('')+'</div>'}
+function checkout(k){const a=AP[k!=null?k:0];const p=SV[a[4]][0];const addon=15;const sub=p+addon;const t=Math.round(sub*tip);const dep=50;
+  $('v-checkout').innerHTML=`<div class="co"><div class="card2"><h6>Ticket · ${a[3]}</h6><div class="li"><span>${a[4]} · ${STAFF[a[0]].n}</span><span>$${p}</span></div><div class="li"><span>Lash bath add-on</span><span>$${addon}</span></div><div class="li"><span>Tip</span><span>$${t}</span></div><div class="li"><span>Deposit paid online</span><span>−$${dep}</span></div><div class="li tot"><span>Due</span><span>$${sub+t-dep}</span></div>
+  <div class="tips" role="group" aria-label="Tip">${[0,.15,.2,.25].map(v=>`<button data-tip="${v}" class="${v===tip?'on':''}">${v?Math.round(v*100)+'%':'No tip'}</button>`).join('')}</div><button class="paybtn" id="pay">Charge card · $${sub+t-dep}</button>
+  <div class="paid" id="paid"><div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1D1D" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></div><b>Paid</b><p style="font-size:10.5px;color:#777777;margin:6px 0 0">Receipt texted to ${a[3]}. Tip added to ${STAFF[a[0]].n}'s payroll.</p></div></div>
+  <div class="card2"><h6>Today's sales</h6><div class="li"><span>Services</span><span>$1,840</span></div><div class="li"><span>Retail</span><span>$212</span></div><div class="li"><span>Tips</span><span>$318</span></div><div class="li"><span>Card fees (pass-through)</span><span>$61</span></div><div class="li tot"><span>Net</span><span>$2,309</span></div><p style="font-size:9.5px;color:#999999;margin:10px 0 0">0% added by Cleo on card processing.</p></div></div>`;
+  $('v-checkout').dataset.k=k!=null?k:0}
+function clients(){const C=[['Ava M.','Volume full set','Every 3 wks','vip','Member'],['Jenna K.','Lash fill','Every 2 wks','ok','Active'],['Maria L.','Brow lamination','Every 6 wks','ok','Active'],['Rae S.','Signature facial','Monthly','vip','Member'],['Nora P.','Hybrid full set','Every 3 wks','ok','Active'],['Chloe P.','K-Facial','Overdue 9 days','wait','Rebook'],['Mia L.','Volume full set','Every 3 wks','ok','Active'],['Hana Y.','Wax','Overdue 4 days','wait','Rebook']];
+  $('v-clients').innerHTML='<div class="lst" style="--cols:1fr 1.2fr 1fr 70px"><div class="r h"><span>Client</span><span>Usual service</span><span>Visits</span><span>Status</span></div>'+C.map(c=>`<div class="r"><span>${c[0]}</span><span>${c[1]}</span><span>${c[2]}</span><span class="tag ${c[3]}">${c[4]}</span></div>`).join('')+'</div>'}
+function payroll(){const P=[['Priya N.','38.5',1520,212],['Dana L.','32.0',1180,164],['Mina P.','36.0',1460,190],['Sofia R.','30.0',1090,142],['Jade K.','24.5',860,98]];
+  $('v-payroll').innerHTML='<div class="lst" style="--cols:1fr 60px 80px 60px 80px"><div class="r h"><span>Artist</span><span>Hours</span><span>Commission</span><span>Tips</span><span>Total</span></div>'+P.map(p=>`<div class="r"><span>${p[0]}</span><span>${p[1]}</span><span>$${p[2].toLocaleString()}</span><span>$${p[3]}</span><span><b>$${(p[2]+p[3]).toLocaleString()}</b></span></div>`).join('')+'</div><p style="font-size:9.5px;color:#999999;margin:10px 2px">Pay period Dec 1 – 14 · tips and commissions pulled from checkout automatically.</p><button class="paybtn" id="exp2" style="display:inline-block;padding:10px 18px">Export pay sheet</button>'}
+function inbox(){$('v-inbox').innerHTML=`<div class="ib"><div class="th"><div class="on"><b>(571) •••-0142</b><small>Do you have anything Saturday?</small></div><div><b>Chloe P.</b><small>Running 10 min late! 🙏</small></div><div><b>Jenna K.</b><small>Thank you, see you then 💕</small></div></div><div class="cv"><div class="bb in">Hi! Do you have anything Saturday for a lash fill?<em>7:42 PM</em></div><div class="bb ai">Hi! This is Maison's AI receptionist. Saturday we have 11:00 AM with Priya or 2:30 PM with Mina. Want me to book one? A $50 deposit holds the spot.<em>AI receptionist · 7:42 PM</em></div><div class="bb in">11 with Priya please! 🙌<em>7:43 PM</em></div><div class="bb ai">Done. You're booked Sat 11:00 AM with Priya. Here's your deposit link. Free to cancel up to 24 hours before.<em>AI receptionist · 7:43 PM</em></div><div class="bb out" style="opacity:.0" id="you"></div></div></div>`}
+function render(){stats();if(view==='day')day();else if(view==='week')week();else if(view==='month')month();else agenda()}
+function go(t,k){cur=t;document.querySelectorAll('#hs nav button,#htabs button').forEach(b=>{const on=b.dataset.go===t;b.classList.toggle('on',on);if(b.parentNode.id==='htabs')b.setAttribute('aria-selected',on)});
+  document.querySelectorAll('.hs .view').forEach(v=>v.classList.remove('on'));$('dr').classList.remove('on');
+  const cal=t==='calendar';$('seg').style.display=cal?'':'none';$('newb').style.display=cal?'':'none';$('row2').style.display=cal?'':'none';
+  $('htitle').textContent={calendar:'Thursday, December 17',checkout:'Sales & checkout',clients:'Clients',payroll:'Payroll',inbox:'Inbox'}[t];
+  if(cal){$('v-'+view).classList.add('on');render()}else{({checkout:()=>checkout(k),clients,payroll,inbox})[t]();$('v-'+t).classList.add('on');if(t==='inbox')$('ibn').style.display='none'}}
+function openAp(k){const a=AP[k];sel=k;const d=$('dr');d.innerHTML=`<button class="x" aria-label="Close">×</button><h5>${a[3]}</h5><div class="kv"><span>Service</span><b>${a[4]}</b></div><div class="kv"><span>Artist</span><b>${STAFF[a[0]].n}</b></div><div class="kv"><span>Time</span><b>${fmt(a[1])}</b></div><div class="kv"><span>Price</span><b>$${SV[a[4]][0]}</b></div><div class="kv"><span>Deposit</span><b>$50 paid</b></div><button class="paybtn" data-co="${k}">Check out</button><button class="pill" id="rem" style="text-align:center">Text reminder</button>`;d.classList.add('on')}
+function openNew(){const d=$('dr');d.innerHTML=`<button class="x" aria-label="Close">×</button><h5>New appointment</h5><label for="nc">Client</label><input id="nc" value="Grace H."><label for="ns">Service</label><select id="ns">${Object.keys(SV).map(s=>`<option>${s}</option>`).join('')}</select><label for="na">Artist</label><select id="na">${STAFF.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('')}</select><label for="nt">Time</label><select id="nt">${[9,10,11,12,13,14,15].map(h=>`<option value="${h}">${fmt(h)}</option>`).join('')}</select><button class="paybtn" id="book">Book it</button>`;d.classList.add('on')}
+document.getElementById('hs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)go(b.dataset.go);
+  else if(b.parentNode.id==='seg'){view=b.dataset.v;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hs .view').forEach(v=>v.classList.remove('on'));$('v-'+view).classList.add('on');render()}
+  else if(b.parentNode.id==='loc'){loc=b.dataset.l;document.querySelectorAll('#loc button').forEach(x=>x.classList.toggle('on',x===b));render()}
+  else if(b.classList.contains('ap2'))openAp(+b.dataset.k);
+  else if(b.classList.contains('x'))$('dr').classList.remove('on');
+  else if(b.dataset.co!=null)go('checkout',+b.dataset.co);
+  else if(b.id==='rem'){toast('Reminder text sent (sample)');$('dr').classList.remove('on')}
+  else if(b.id==='newb')openNew();
+  else if(b.id==='book'){const a=+$('na').value,t=+$('nt').value,s=$('ns').value,c=$('nc').value||'New client';AP.push(Object.assign([a,t,1,c,s],{n:1}));$('dr').classList.remove('on');if(view!=='day'){view='day';document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x.dataset.v==='day'));document.querySelectorAll('.hs .view').forEach(v=>v.classList.remove('on'));$('v-day').classList.add('on')}render();toast('Booked ✨ confirmation text sent (sample)');AP[AP.length-1].n=0}
+  else if(b.dataset.tip!=null){tip=+b.dataset.tip;checkout(+$('v-checkout').dataset.k)}
+  else if(b.id==='pay'){b.style.display='none';b.previousElementSibling.style.display='none';$('paid').style.display='block';toast('Paid 🤍 (sample, no real charge)')}
+  else if(b.id==='exp2')toast('Pay sheet exported (sample)');
+});
+$('htabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
+new ResizeObserver(()=>{if(cur==='calendar'&&view==='day')day()}).observe($('v-day'));
+go('calendar');
+})();
+</script>
+
+
+<style>
+/* ===== Feature sections (black & white) ===== */
+.fs{padding:100px 24px;position:relative;overflow:hidden}
+.fs.w{background:#fff}.fs.g{background:#F4F4F4}.fs.k{background:#000;color:#fff}
+.fs .cta{display:flex;justify-content:center;margin-top:36px}
+/* --- booking: desktop + phone --- */
+.bk-stage{max-width:1180px;margin:0 auto;position:relative;padding-bottom:40px}
+.bk-tabs{display:flex;justify-content:center;margin:0 auto 26px;border:1px solid #000;width:max-content}
+.bk-tabs button{all:unset;cursor:pointer;font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;padding:13px 22px}
+.bk-tabs button+button{border-left:1px solid #000}
+.bk-tabs button.on{background:#000;color:#fff}
+.lap{width:79%;background:#1a1a1a;border-radius:18px 18px 6px 6px;padding:12px 12px 0;box-shadow:0 50px 80px -40px rgba(0,0,0,.45)}
+.lap .bar{display:flex;align-items:center;gap:6px;background:#2a2a2a;border-radius:8px 8px 0 0;padding:8px 12px}
+.lap .bar i{width:9px;height:9px;border-radius:50%;background:#555;display:block}
+.lap .bar span{margin-left:12px;flex:1;background:#3a3a3a;border-radius:5px;color:#bbb;font-size:11px;padding:4px 10px;font-family:'Archivo',sans-serif;letter-spacing:.2px}
+.lap .scn{background:#fff;aspect-ratio:16/8.4;display:grid;grid-template-rows:auto 1fr;font-family:'Archivo',sans-serif;font-weight:400;letter-spacing:0;color:#1d1d1d;overflow:hidden}
+.lap .base{height:14px;background:linear-gradient(#cfcfcf,#9a9a9a);border-radius:0 0 14px 14px;width:110%;margin-left:-5%}
+.bkd-top{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;font-size:11px}
+.bkd-top .lg{font-size:15px}
+.bkd{display:grid;grid-template-columns:1.15fr 1.2fr .9fr;gap:0;min-height:0}
+.bkd>div{padding:18px 20px;border-right:1px solid #eee;overflow:hidden}
+.bkd h6{margin:0 0 12px;font:600 9.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;color:#777}
+.bkd .sv{display:flex;justify-content:space-between;padding:10px 12px;border:1px solid #e6e6e6;margin-bottom:7px;font-size:12px}
+.bkd .sv.on{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.bkd .sv small{display:block;color:#888;font-size:10.5px}
+.bkd .mo{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center;margin-bottom:12px}
+.bkd .mo span{padding:6px 0}
+.bkd .mo .x{color:#ccc}.bkd .mo .on{background:#000;color:#fff}
+.bkd .tm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bkd .tm span{border:1px solid #e3e3e3;text-align:center;padding:8px 0;font-size:11.5px}
+.bkd .tm .on{background:#000;color:#fff;border-color:#000}
+.bkd .sm{background:#F7F7F7;border-right:0}.bkd .art{display:flex;gap:8px}.bkd .art span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;padding:6px 8px;border:1px solid transparent}.bkd .art span.on{border-color:#000}.bkd .art i{width:30px;height:30px;border-radius:50%;background:#e8e8e8;display:grid;place-items:center;font-style:normal;font-size:11px}.bkd .art .on i{background:#000;color:#fff}
+.bkd .sm .r{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid #e8e8e8}
+.bkd .sm .go{margin-top:14px;background:#000;color:#fff;text-align:center;padding:12px;font:600 10px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.3px;text-transform:uppercase}
+.bkd .sm p{font-size:10.5px;color:#777;margin:10px 0 0}
+.ph2{position:absolute;right:0;bottom:0;width:23%;min-width:190px;aspect-ratio:9/19;background:#000;border-radius:38px;padding:9px;box-shadow:0 50px 80px -30px rgba(0,0,0,.55)}
+.ph2 .sc{width:100%;height:100%;background:#fff;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;font-family:'Archivo',sans-serif;letter-spacing:0;font-weight:400;color:#1d1d1d}
+.ph2 .tp{background:#000;color:#fff;text-align:center;padding:26px 0 10px}
+.ph2 .tp .lg{font-size:12px}
+.ph2 .bd{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:11px;flex:1}
+.ph2 .bd b{font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1px;text-transform:uppercase}
+.ph2 .sv{display:flex;justify-content:space-between;border:1px solid #000;padding:8px}
+.ph2 .dy{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:10px}
+.ph2 .dy span{border:1px solid #e3e3e3;padding:5px 0}.ph2 .dy .on{background:#000;color:#fff;border-color:#000}
+.ph2 .tm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;font-size:10.5px}
+.ph2 .tm span{border:1px solid #e3e3e3;padding:6px 0}.ph2 .tm .on{background:#000;color:#fff}
+.ph2 .go{margin-top:auto;background:#000;color:#fff;text-align:center;padding:10px;font:600 9px 'Archivo',sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.bk-stage[data-v="phone"] .lap{opacity:.12;filter:grayscale(1)}
+.bk-stage[data-v="phone"] .ph2{right:50%;transform:translateX(50%) scale(1.25);transform-origin:bottom center}
+.bk-stage[data-v="desktop"] .ph2{opacity:0;pointer-events:none}
+.bk-stage .lap,.bk-stage .ph2{transition:all .5s ease}
+.bk-notes{max-width:1180px;margin:30px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#e2e2e2;border:1px solid #e2e2e2}
+.bk-notes div{background:#fff;padding:18px 18px;font-size:13px}
+.bk-notes b{display:block;font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}
+/* --- receipt --- */
+.rc-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.rc-copy .eb{font-size:12px;letter-spacing:.7px;color:#555}
+.rc-copy h2{margin:10px 0 16px;font-size:clamp(20px,2.3vw,30px);letter-spacing:1.8px;line-height:1.25}
+.rc-copy p{font-size:14px;color:#444;margin:0 0 18px}
+.rc-copy ul{list-style:none;padding:0;margin:0 0 26px;border-top:1px solid #000}
+.rc-copy li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #ddd;font-size:13.5px}
+.rc-copy li b{font-weight:600}
+.tipb{display:flex;gap:0;border:1px solid #000;width:max-content;margin-bottom:8px}
+.tipb button{all:unset;cursor:pointer;padding:12px 16px;font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1px}
+.tipb button+button{border-left:1px solid #000}.tipb button.on{background:#000;color:#fff}
+.rc{position:relative;justify-self:center;width:340px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.18))}
+.rc .paper{background:#fff;padding:34px 30px 30px;font-family:'Archivo',sans-serif;font-weight:400;letter-spacing:0;color:#111;
+  -webkit-mask:radial-gradient(circle 7px at 7px 0,#0000 98%,#000) -7px 0/14px 51% repeat-x,radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) -7px 100%/14px 51% repeat-x;
+          mask:radial-gradient(circle 7px at 7px 0,#0000 98%,#000) -7px 0/14px 51% repeat-x,radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) -7px 100%/14px 51% repeat-x}
+.rc .lg{font-size:20px;display:flex;justify-content:center}
+.rc .ctr{text-align:center;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#666;margin:8px 0 2px}
+.rc .dash{border-top:1px dashed #bbb;margin:16px 0}
+.rc .r{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.rc .r.s{color:#777;font-size:12px}
+.rc .tot{display:flex;justify-content:space-between;align-items:baseline;font:600 13px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase}
+.rc .tot b{font:500 30px 'Archivo',sans-serif;letter-spacing:-.5px;font-stretch:100%}
+.rc .paid{display:inline-block;border:1.5px solid #000;padding:5px 10px;font:600 10px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2px;transform:rotate(-6deg);position:absolute;right:22px;top:62px;opacity:0;transition:opacity .3s .9s}
+.rc.on .paid{opacity:1}
+.rc .bc{height:44px;margin:18px auto 6px;width:80%;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 5px,#fff 5px 8px,#000 8px 11px,#fff 11px 12px)}
+.rc .ty{text-align:center;font-size:11px;color:#666;line-height:1.6}
+.rc .print{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.3,.7,.2,1)}
+.rc.on .print{clip-path:inset(0 0 0 0)}
+.rc .slot{position:absolute;left:-14px;right:-14px;top:-12px;height:14px;background:#111;border-radius:7px}
+/* --- AI video --- */
+.ai-wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:60px;align-items:center}
+.ai-copy .stat{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#333;border:1px solid #333;margin:26px 0}
+.ai-copy .stat div{background:#000;padding:22px}
+.ai-copy .stat b{display:block;font:300 42px/1 'Archivo',sans-serif;font-stretch:125%}
+.ai-copy .stat span{font-size:12px;color:#aaa}
+.ai-copy ul{padding-left:18px;margin:0;font-size:14px;line-height:1.8;color:#ddd}
+.ai-copy .src2{font-size:11px;color:#888;margin-top:16px}
+.vid{position:relative;background:#111;border:1px solid #333;padding:14px;border-radius:44px}
+.vid .scr2{height:640px;background:#fff;border-radius:32px;overflow:hidden;position:relative;color:#111;font-family:'Archivo',sans-serif;letter-spacing:0;font-weight:400}
+.vid .scene{position:absolute;inset:0;padding:54px 18px 70px;display:flex;flex-direction:column;opacity:0;transition:opacity .5s}
+.vid .scene.on{opacity:1}
+.call{align-items:center;text-align:center;background:#000;color:#fff;justify-content:flex-start}
+.call .av{width:86px;height:86px;border-radius:50%;border:1px solid #444;display:grid;place-items:center;margin:40px auto 14px;position:relative}
+.call .av::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid #555;animation:ring 1.4s infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.call h5{margin:0;font-size:20px;font-weight:500}
+.call p{margin:6px 0 0;color:#aaa;font-size:13px}
+.call .ai{margin-top:auto;border:1px solid #fff;padding:12px 16px;font:600 10px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase}
+.tr2{gap:10px;justify-content:flex-start}
+.tr2 .hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#777;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:4px}
+.tr2 .hd b{color:#111;font-weight:600}
+.wave{display:flex;gap:3px;align-items:center;height:18px}
+.wave i{width:3px;background:#111;border-radius:2px;animation:wv .9s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
+@keyframes wv{0%,100%{height:4px}50%{height:16px}}
+.ln{max-width:86%;padding:10px 12px;font-size:12.5px;line-height:1.45;border-radius:16px;opacity:0;transform:translateY(8px);transition:all .4s}
+.ln.on{opacity:1;transform:none}
+.ln.c{background:#F0F0F0;align-self:flex-start;border-bottom-left-radius:4px}
+.ln.a{background:#000;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ln small{display:block;font-size:9px;letter-spacing:1px;text-transform:uppercase;opacity:.55;margin-bottom:3px}
+.sms{background:#F4F4F4;gap:10px}
+.sms .hd{text-align:center;font-size:11px;color:#777;margin-bottom:6px}
+.sms .hd b{display:block;font-size:14px;color:#111}
+.sum{gap:12px;justify-content:center}
+.sum .card{border:1px solid #111;padding:18px}
+.sum .card h6{margin:0 0 10px;font:600 10px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase}
+.sum .kv{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px solid #eee}
+.sum .chip{align-self:flex-start;background:#000;color:#fff;font:600 10px 'Archivo',sans-serif;letter-spacing:1.4px;text-transform:uppercase;padding:6px 10px}
+.vc{position:absolute;left:14px;right:14px;bottom:14px;height:64px;border-radius:0 0 32px 32px;background:linear-gradient(transparent,rgba(0,0,0,.08));display:flex;align-items:center;gap:12px;padding:0 22px}
+.vc button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;flex:none}
+.vc button:focus-visible{outline:2px solid #888}
+.vc .pg{flex:1;height:3px;background:#ddd;position:relative}
+.vc .pg i{position:absolute;inset:0 auto 0 0;background:#000;width:0}
+.vc span{font-size:10px;color:#555;min-width:34px;text-align:right;font-family:'Archivo',sans-serif}
+.vid .cc{position:absolute;left:0;right:0;top:-34px;text-align:center;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#888}
+/* --- payroll iPad --- */
+.ipd{max-width:1080px;margin:0 auto;background:#0d0d0d;border-radius:40px;padding:18px;box-shadow:0 60px 90px -40px rgba(0,0,0,.5),0 0 0 1px #2a2a2a}
+.ipd .s{background:#fff;border-radius:24px;overflow:hidden;font-family:'Archivo',sans-serif;letter-spacing:0;font-weight:400;color:#111;display:grid;grid-template-columns:180px minmax(0,1fr);min-height:560px}
+.ipd nav{background:#000;color:#cfcfcf;padding:20px 14px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.ipd nav .lg{color:#fff;font-size:13px;margin-bottom:18px}
+.ipd nav span{padding:8px 10px}.ipd nav span.on{background:#fff;color:#000;font-weight:600}
+.ipd main{padding:22px 26px;min-width:0;overflow-x:auto}
+.ipd .h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ipd .h h5{margin:0;font-size:20px;font-weight:600}
+.ipd .h small{color:#777;font-size:12px;display:block;margin-top:2px}
+.ipd .h .bts{display:flex;gap:8px}
+.ipd .h .bts span{border:1px solid #111;padding:9px 14px;font:600 10px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.2px;text-transform:uppercase}
+.ipd .h .bts span.k{background:#000;color:#fff}
+.ipd .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.ipd .kp div{border:1px solid #e5e5e5;padding:14px}
+.ipd .kp span{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#777}
+.ipd .kp b{display:block;font:500 24px 'Archivo',sans-serif;margin-top:4px}
+.ipd table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ipd th{font:600 9.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.2px;text-transform:uppercase;color:#777;text-align:left;padding:8px 10px;border-bottom:1px solid #111}
+.ipd td{padding:11px 10px;border-bottom:1px solid #eee}
+.ipd td:first-child{white-space:nowrap}
+.ipd .av{width:26px;height:26px;border-radius:50%;background:#000;color:#fff;display:inline-grid;place-items:center;font-size:10px;margin-right:10px;vertical-align:middle}
+.ipd .ok{font-size:10px;border:1px solid #111;padding:3px 8px;letter-spacing:.8px;text-transform:uppercase}
+.ipd tfoot td{font-weight:600;border-bottom:0;border-top:1px solid #111}
+@media(max-width:900px){.rc-wrap,.ai-wrap{grid-template-columns:1fr;gap:40px}.vid{max-width:360px;margin:0 auto;width:100%}.bk-notes{grid-template-columns:1fr 1fr}.ipd .s{grid-template-columns:1fr}.ipd nav{display:none}.ipd .kp{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.fs{padding:70px 14px}.lap{width:100%}.bkd{grid-template-columns:1fr}.bkd>div:nth-child(2),.bkd .sm{display:none}.ph2{position:relative;margin:24px auto 0;right:auto;width:200px}.bk-stage[data-v="phone"] .ph2{right:auto;transform:none}.bk-stage{padding-bottom:0}.rc{width:100%;max-width:320px}.ipd{padding:8px;border-radius:22px}.ipd main{padding:14px}.ipd table{font-size:11px}.ipd th:nth-child(3),.ipd td:nth-child(3){display:none}.vid .scr2{height:560px}}
+</style>
+
+<div class="ftabs" id="ftabs"><span class="eb up">See it work</span><h2 class="up">Pick a feature</h2><div role="tablist" aria-label="Features"><button role="tab" data-f="booking" class="on" aria-selected="true">Online booking</button><button role="tab" data-f="checkout" aria-selected="false">Checkout</button><button role="tab" data-f="receptionist" aria-selected="false">AI receptionist</button><button role="tab" data-f="payroll" aria-selected="false">Payroll</button></div></div>
+<!-- BOOK ONLINE -->
+<section class="fs w" id="booking" aria-label="Online booking">
+  <div class="sec-hd"><span class="eb up">💅 Online booking · What your clients see</span><h2 class="up">Booked online, on their phone or desktop</h2><p>Your own booking page with deposits, policies and add-ons. Clients pick a service, an artist and a time in under a minute.</p></div>
+  <div class="bk-tabs" role="group" aria-label="Show booking on"><button data-v="both" class="on">Both</button><button data-v="phone">Phone</button><button data-v="desktop">Desktop</button></div>
+  <div class="bk-stage" id="bkst" data-v="both">
+    <div class="lap"><div class="bar"><i></i><i></i><i></i><span>book.maisonlash.com</span></div>
+      <div class="scn"><div class="bkd-top"><span class="lg" data-v="3"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>MAISON</b><i></i><span>LASH &amp; SKIN</span></span></span><span>Downtown · Westside</span></div>
+        <div class="bkd">
+          <div><h6>1 · Choose a service</h6><div class="sv on"><span>Volume full set<small>2 hr · with Priya N.</small></span><b>$180</b></div><div class="sv"><span>Lash fill<small>1 hr</small></span><b>$75</b></div><div class="sv"><span>Lash lift &amp; tint<small>1 hr</small></span><b>$95</b></div><div class="sv"><span>Signature facial<small>75 min</small></span><b>$130</b></div><h6 style="margin-top:16px">Add-ons</h6><div class="sv on"><span>Lash bath</span><b>+$15</b></div><div class="sv"><span>Brow tint</span><b>+$35</b></div></div>
+          <div><h6>2 · Pick a time · December</h6><div class="mo"><span class="x">M</span><span class="x">T</span><span class="x">W</span><span class="x">T</span><span class="x">F</span><span class="x">S</span><span class="x">S</span><span class="x">14</span><span>15</span><span>16</span><span class="on">17</span><span>18</span><span>19</span><span>20</span></div><div class="tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><h6 style="margin-top:18px">Artist</h6><div class="art"><span class="on"><i>P</i>Priya</span><span><i>D</i>Dana</span><span><i>M</i>Mina</span><span><i>+</i>Any</span></div><h6 style="margin-top:18px">Waitlist</h6><div class="sv"><span>Want an earlier time?<small>We text you if a spot opens</small></span><b>Join</b></div></div>
+          <div class="sm"><h6>Your visit</h6><div class="r"><span>Volume full set</span><span>$180</span></div><div class="r"><span>Lash bath</span><span>$15</span></div><div class="r"><span>Thu, Dec 17 · 11:00</span><span></span></div><div class="r"><b>Deposit today</b><b>$50</b></div><div class="go">Confirm booking</div><p>Free to cancel up to 24 hours before.</p><p style="margin-top:28px;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase">Powered by Cleo Booking</p></div>
+        </div></div></div>
+    <div class="lap base" aria-hidden="true" style="display:none"></div>
+    <div class="ph2"><div class="sc"><div class="tp"><span class="lg" data-v="3"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>MAISON</b><i></i><span>LASH</span></span></span></div>
+      <div class="bd"><b>Book a visit 💅</b><div class="sv"><span>Volume full set</span><span>$180</span></div><div class="dy"><span>Tue 15</span><span>Wed 16</span><span class="on">Thu 17</span><span>Fri 18</span></div><div class="tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><div class="sv" style="border-color:#e3e3e3"><span>Artist · Priya N.</span><span>›</span></div><div class="sv" style="border-color:#e3e3e3"><span>+ Lash bath</span><span>$15</span></div><span style="font-size:10px;color:#777">$50 deposit · free to cancel 24 hrs before</span><div class="go">Confirm · $50 deposit</div></div></div></div>
+  </div>
+  <div class="bk-notes"><div><b>Deposits</b>Hold the spot with a card, set per service.</div><div><b>Policies</b>Cancellation rules shown before they book.</div><div><b>Waitlist</b>Full day? Clients join the waitlist in one tap.</div><div><b>Your domain</b>Use your own web address and logo.</div></div>
+  <div class="cta"><a class="btn k" href="booking.html">Try the booking page</a></div>
+</section>
+
+<!-- CHECKOUT RECEIPT -->
+<section class="fs g" id="checkout" aria-label="Checkout">
+  <div class="rc-wrap">
+    <div class="rc-copy">
+      <span class="eb up">🧾 Checkout and card processing</span>
+      <h2 class="up">Checked out in one tap</h2>
+      <p>Build a ticket and watch the receipt print.</p>
+      <div class="cko">
+        <div><span class="cl">Service</span><div class="chips" id="cks"><button data-v="0" class="on">Volume full set · $180</button><button data-v="1">Lash fill · $75</button><button data-v="2">K-Facial · $130</button></div></div>
+        <div><span class="cl">Add-ons and retail</span><div class="chips" id="cka"><button data-v="0" aria-pressed="true">Lash bath +$15</button><button data-v="1" aria-pressed="false">Brow tint +$35</button><button data-v="2" aria-pressed="false">Aftercare serum $28</button></div></div>
+        <div><span class="cl">Tip</span><div class="tipb" id="tipb" role="group" aria-label="Tip"><button data-t="0">No tip</button><button data-t=".15">15%</button><button data-t=".2" class="on">20%</button><button data-t=".25">25%</button></div></div>
+        <div><span class="cl">Deposits, members and gift cards</span><div class="chips" id="ckx"><button data-v="dep" aria-pressed="true">$50 deposit paid</button><button data-v="mem" aria-pressed="false">Member 10% off</button><button data-v="gift" aria-pressed="false">$25 gift card</button></div></div>
+        <div><span class="cl">Pay with</span><div class="chips" id="ckp"><button data-v="Visa •••• 4242 · Tap" class="on">Tap card</button><button data-v="Apple Pay">Apple Pay</button><button data-v="Cash">Cash</button></div></div>
+        <button class="btn k" id="ckgo" type="button">Charge $184.00</button>
+      </div>
+    </div>
+    <div class="rcw"><div class="rc" id="rc"><div class="slot" aria-hidden="true"></div><div class="print"><div class="paper">
+      <span class="lg" data-v="1"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"></span></span>
+      <div class="ctr">Maison Lash &amp; Skin · Downtown</div><div class="ctr" style="letter-spacing:.6px;text-transform:none">Thu, Dec 17, 2026 · 1:02 PM</div>
+      <div class="dash"></div>
+      <div class="r s"><span>Client</span><span>Ava M.</span></div><div class="r s"><span>Artist</span><span>Priya N.</span></div>
+      <div class="dash"></div>
+      <div id="rlines"></div>
+      <div class="dash"></div>
+      <div class="tot"><span>Total</span><b id="rtot">$184.00</b></div>
+      <div class="r s" style="margin-top:8px"><span id="rpay">Visa •••• 4242 · Tap</span><span>Approved</span></div>
+      <div class="bc" aria-hidden="true"></div>
+      <div class="ty">Thank you, Ava 🤍 See you in 3 weeks.<br>Next visit: Thu, Jan 7 · 11:00 AM</div>
+    </div></div><span class="paid">Paid</span></div><div class="rsms" id="rsms" role="status"></div></div>
+  </div>
+</section>
+
+<!-- AI RECEPTIONIST VIDEO -->
+<section class="fs k" id="receptionist" aria-label="AI receptionist">
+  <div class="ai-wrap">
+    <div class="ai-copy">
+      <div class="sec-hd lt" style="text-align:left;align-items:flex-start;margin:0"><span class="eb up">🤖 AI receptionist · calls and texts</span><h2 class="up">Picks up when you can't</h2><p>It answers on your business number, books and moves appointments, sends the confirmation text and writes a note for the team.</p></div>
+      <div class="stat"><div><b>7 of 10</b><span>calls answered by the AI on a busy day at a two-studio lash salon running Cleo</span></div><div><b>$49</b><span>a month, 150 minutes included</span></div></div>
+      <ul><li>Reschedules, offers the waitlist and keeps the deposit</li><li>Answers hours, prices and directions after closing</li><li>Flags urgent calls and texts the team right away</li><li>Every call gets a written summary on the client</li></ul>
+      <p class="src2">Calls in this video are based on real calls the AI answered at a Cleo salon. Names and numbers are changed.</p>
+    </div>
+    <div class="vid" id="vid" aria-label="AI receptionist video">
+      <div class="scr2">
+        <div class="scene call on" data-s="0"><div class="av"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h5>(571) ••• ••42</h5><p>Incoming call · Maison Lash &amp; Skin</p><p style="margin-top:20px;font-size:12px">Thursday · 7:48 PM · studio closed</p><span class="ai">AI receptionist answering</span></div>
+        <div class="scene tr2" data-s="1"><div class="hd"><span><b>Live call</b> · AI receptionist</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="ln a"><small>AI</small>Hi, thanks for calling Maison Lash &amp; Skin. How can I help?</div>
+          <div class="ln c"><small>Caller</small>Can I move my lash fill to Wednesday?</div>
+          <div class="ln a"><small>AI</small>Wednesday is fully booked. I can put you on the waitlist, or Saturday at 11 with Priya is open.</div>
+          <div class="ln c"><small>Caller</small>Saturday at 11 works.</div>
+          <div class="ln a"><small>AI</small>Done. You're moved to Saturday at 11:00 and your deposit carries over. I'll text you the details.</div></div>
+        <div class="scene sms" data-s="2"><div class="hd"><b>Maison Lash &amp; Skin</b>Text message · now</div>
+          <div class="ln a"><small>Sent by AI</small>Hi Ava, your lash fill is moved to Sat, Dec 19 at 11:00 AM with Priya. Your $50 deposit carries over. Reply C to confirm.</div>
+          <div class="ln c"><small>Ava</small>C 🤍 thank you!</div>
+          <div class="ln a"><small>Sent by AI</small>Confirmed ✨ See you Saturday!</div></div>
+        <div class="scene sum" data-s="3"><span class="chip">Booked ✓</span><div class="card"><h6>Call summary</h6><div class="kv"><span>Client</span><b>Ava M.</b></div><div class="kv"><span>What happened</span><b>Rescheduled</b></div><div class="kv"><span>New time</span><b>Sat 11:00 · Priya</b></div><div class="kv"><span>Deposit</span><b>Carried over</b></div><div class="kv"><span>Length</span><b>0:53</b></div></div><p style="font-size:12px;color:#555;margin:0">The team sees this in Calls tomorrow morning. Nobody had to pick up the phone.</p></div>
+      </div>
+      <div class="vc"><button id="vp" aria-label="Pause">❚❚</button><span class="pg"><i id="vbar"></i></span><span id="vt">0:00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYROLL IPAD -->
+<section class="fs g" id="payroll" aria-label="Payroll">
+  <div class="sec-hd"><span class="eb up">💸 Schedules, time clock and payroll</span><h2 class="up">The pay sheet, done</h2><p>Hours from the time clock, commission and tips from checkout. Review, export to Excel and send pay stubs.</p></div>
+  <div class="ipd"><div class="s">
+    <nav><span class="lg" data-v="3"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>CLEO</b><i></i><span>BOOKING</span></span></span><span>Calendar</span><span>Sales &amp; checkout</span><span>Time clock</span><span class="on">Payroll</span><span>Staff</span><span>Reports</span></nav>
+    <main>
+      <div class="h"><div><h5>Pay sheet</h5><small>Dec 1 – 14, 2026 · Maison Lash &amp; Skin</small></div><div class="bts"><span>Export Excel</span><span class="k">Send pay stubs</span></div></div>
+      <div class="kp"><div><span>Total payroll</span><b>$6,914</b></div><div><span>Commission</span><b>$6,110</b></div><div><span>Tips</span><b>$804</b></div><div><span>Hours</span><b>161</b></div></div>
+      <table><thead><tr><th>Artist</th><th>Hours</th><th>Services</th><th>Commission</th><th>Tips</th><th>Total</th><th></th></tr></thead>
+      <tbody><tr><td><span class="av">P</span>Priya N.</td><td>38.5</td><td>$3,040</td><td>$1,520</td><td>$212</td><td><b>$1,732</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">D</span>Dana L.</td><td>32.0</td><td>$2,360</td><td>$1,180</td><td>$164</td><td><b>$1,344</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">M</span>Mina P.</td><td>36.0</td><td>$2,920</td><td>$1,460</td><td>$190</td><td><b>$1,650</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">S</span>Sofia R.</td><td>30.0</td><td>$2,180</td><td>$1,090</td><td>$142</td><td><b>$1,232</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">J</span>Jade K.</td><td>24.5</td><td>$1,720</td><td>$860</td><td>$96</td><td><b>$956</b></td><td><span class="ok">Ready</span></td></tr></tbody>
+      <tfoot><tr><td>Total</td><td>161</td><td>$12,220</td><td>$6,110</td><td>$804</td><td>$6,914</td><td></td></tr></tfoot></table>
+    </main></div></div>
+  <div class="cta"><a class="btn k" href="#tools">See every tool</a></div>
+</section>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  // booking toggle
+  const st=$('bkst');document.querySelector('.bk-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.dataset.v=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  // receipt
+  const rc=$('rc');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rc.classList.add('on')}}),{threshold:.35});io.observe(rc);
+  // video
+  const sc=[...document.querySelectorAll('#vid .scene')],D=[3500,9000,6500,5000],T=D.reduce((a,b)=>a+b,0);let t=0,play=true,last=performance.now(),seen=false;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(now){const dt=now-last;last=now;if(play&&seen){t=(t+dt)%T}
+    let acc=0,idx=0;for(let i=0;i<D.length;i++){if(t<acc+D[i]){idx=i;break}acc+=D[i]}
+    sc.forEach((s,i)=>s.classList.toggle('on',i===idx));
+    const lt=t-acc;sc[idx].querySelectorAll('.ln').forEach((l,k)=>l.classList.toggle('on',lt>400+k*(idx===1?1650:1700)));
+    $('vbar').style.width=(t/T*100)+'%';const s=Math.floor(t/1000);$('vt').textContent='0:'+String(s).padStart(2,'0');
+    requestAnimationFrame(frame)}
+  if(reduce){play=false;t=T-1}
+  new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting})).observe($('vid'));
+  $('vp').onclick=()=>{play=!play;$('vp').textContent=play?'❚❚':'▶';$('vp').setAttribute('aria-label',play?'Pause':'Play')};
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</main>
+
+<style>
+.intro{max-width:760px;margin:0 auto;padding:110px 24px 60px;text-align:center}
+.intro .eb{font-size:12px;letter-spacing:.7px}
+.intro h2{margin:14px 0 18px;font-size:clamp(22px,2.3vw,30px);letter-spacing:1.8px;line-height:1.27}
+.intro p{font-size:15px;line-height:1.7;color:#4A4A4A;margin:0}
+#tools .grid{max-width:1440px;margin:0 auto;padding:0 32px 110px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.tile{background:var(--soft);aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;position:relative;text-decoration:none;color:#000;overflow:hidden}
+.tile .ic{position:absolute;top:50%;left:50%;transform:translate(-50%,-70%);width:72px;height:72px}
+.tile .eb{font-size:11px;letter-spacing:.7px;color:var(--mut)}
+.tile b{font-size:14px;letter-spacing:1px;margin-top:6px;line-height:1.3}
+.tile p{margin:8px 0 0;font-size:13px;color:#555;line-height:1.5}
+.tile:hover{background:#E9E9E9}
+@media(max-width:1000px){#tools .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#tools .grid{grid-template-columns:1fr;padding:0 16px 80px}.tile{aspect-ratio:auto;min-height:260px}}
+</style>
+<section id="tools">
+  <div class="intro"><span class="eb up">What's inside</span><h2 class="up">Thirteen tools. One login.</h2><p>One account in place of eight apps. Tap a circle to see it on the phone.</p></div>
+  <div class="orb"><div class="orb-c" id="orbl"></div><div class="orb-d"><div class="orb-ph"><div class="orb-sc" id="orbs" aria-live="polite"></div></div><span class="cap">Sample screens</span></div><div class="orb-c" id="orbr"></div></div>
+</section>
+
+<style>
+#switching{background:#000;color:#fff;padding:110px 0}
+#switching .intro{padding-top:0}
+#switching .intro p{color:#BDBDBD}
+#switching ol{list-style:none;margin:0 auto;padding:0 32px;max-width:1440px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;counter-reset:n}
+#switching li{background:#111;padding:34px 26px 40px;min-height:280px;display:flex;flex-direction:column;gap:12px;counter-increment:n}
+#switching li::before{content:counter(n);font-size:48px;font-weight:300;font-stretch:125%;line-height:1}
+#switching li b{font-size:13px;letter-spacing:1px}
+#switching li p{margin:0;font-size:14px;color:#BDBDBD;line-height:1.6}
+#switching .note{max-width:900px;margin:40px auto 0;padding:0 24px;text-align:center;font-size:13px;color:#8F8F8F;line-height:1.7}
+@media(max-width:900px){#switching ol{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#switching ol{grid-template-columns:1fr;padding:0 16px}}
+</style>
+<style>
+/* ===== Compare: savings-first (black & white) ===== */
+#compare{background:#fff;padding:0 0 90px}
+.cv-top{background:#000;color:#fff;padding:90px 24px 70px;text-align:center}
+.cv-top .eb{font-size:12px;letter-spacing:.7px;color:#aaa}
+.cv-top h2{margin:10px 0 10px;font-size:clamp(20px,2.3vw,30px);letter-spacing:1.8px}
+.cv-top p{margin:0 auto;max-width:620px;font-size:14px;color:#bbb}
+.cv-vs{display:flex;justify-content:center;margin:28px auto 0;border:1px solid #fff;width:max-content}
+.cv-vs button{all:unset;cursor:pointer;font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;padding:14px 22px;color:#fff}
+.cv-vs button+button{border-left:1px solid #fff}
+.cv-vs button.on{background:#fff;color:#000}
+.cv-big{margin-top:34px}
+.cv-big .lbl{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#aaa}
+.cv-big b{display:block;font:300 clamp(52px,8vw,96px)/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-1px;margin:10px 0 6px}
+.cv-big small{font-size:14px;color:#bbb}
+.cv-body{max-width:1160px;margin:-30px auto 0;display:grid;grid-template-columns:380px minmax(0,1fr);background:#fff;border:1px solid #d9d9d9;position:relative;z-index:2;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.cv-in{padding:30px 28px;border-right:1px solid #e5e5e5;display:flex;flex-direction:column;gap:22px}
+.cv-in h3,.cv-out h3{margin:0;font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase}
+.cv-q span{display:block;font-size:12.5px;color:#555;margin-bottom:8px}
+.seg2{display:flex;border:1px solid #000;flex-wrap:wrap}
+.seg2 button{all:unset;cursor:pointer;flex:1;text-align:center;font:600 11px 'Archivo',sans-serif;letter-spacing:.6px;padding:11px 4px;min-width:52px}
+.seg2 button+button{border-left:1px solid #000}
+.seg2 button.on{background:#000;color:#fff}
+.cnt{display:flex;align-items:center;border:1px solid #000;width:max-content}
+.cnt button{all:unset;cursor:pointer;width:44px;height:42px;display:grid;place-items:center;font-size:18px}
+.cnt output{min-width:80px;text-align:center;font:600 12px 'Archivo',sans-serif;letter-spacing:.6px;border-left:1px solid #000;border-right:1px solid #000;line-height:42px}
+.tgs{display:flex;flex-wrap:wrap;gap:8px}
+.tgs button{all:unset;cursor:pointer;font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1px;text-transform:uppercase;padding:11px 12px;border:1px solid #000}
+.tgs button[aria-pressed=true]{background:#000;color:#fff}
+.seg2 button:focus-visible,.cnt button:focus-visible,.tgs button:focus-visible,.cv-vs button:focus-visible{outline:2px solid #888;outline-offset:2px}
+.cv-out{padding:30px 32px;display:flex;flex-direction:column;gap:20px}
+.cv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#e5e5e5;border:1px solid #e5e5e5}
+.cv-cols>div{background:#fff;padding:22px}
+.cv-cols>div.me{background:#000;color:#fff}
+.cv-cols .nm{font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase}
+.cv-cols .tt{font:500 40px/1.1 'Archivo',sans-serif;margin:12px 0 2px}
+.cv-cols .tt small{font-size:14px;font-weight:300}
+.cv-cols .ln2{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px solid #eee}
+.cv-cols .me .ln2{border-color:#262626}
+.cv-cols .ln2 span:first-child{color:#777}.cv-cols .me .ln2 span:first-child{color:#aaa}
+.cv-bars{display:grid;gap:10px}
+.cv-bars .b{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:12.5px}
+.cv-bars .tr{height:14px;background:#efefef;position:relative}
+.cv-bars .tr i{position:absolute;inset:0 auto 0 0;background:#9a9a9a;transition:width .4s}
+.cv-bars .b.me .tr i{background:#000}
+.cv-bars .b .nm{font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.2px;text-transform:uppercase}
+.cv-bars .b b{text-align:right}
+.cv-note{font-size:11px;color:#888;line-height:1.6;margin:0}
+/* reasons */
+.why{max-width:1160px;margin:70px auto 0;padding:0 24px}
+.why-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#e2e2e2;border:1px solid #e2e2e2}
+.why-g div{background:#fff;padding:30px 26px;display:flex;flex-direction:column;gap:8px;min-height:210px}
+.why-g div:nth-child(1){background:#000;color:#fff}
+.why-g b{font:300 44px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.5px}
+.why-g h4{margin:8px 0 0;font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.5px;text-transform:uppercase}
+.why-g p{margin:0;font-size:13.5px;color:#555}.why-g div:nth-child(1) p{color:#bbb}
+.why-g .vs{margin-top:auto;font-size:11.5px;color:#888;border-top:1px solid #eee;padding-top:10px}.why-g div:nth-child(1) .vs{border-color:#333}
+/* full table */
+.ft{max-width:1160px;margin:44px auto 0;padding:0 24px}
+.ft-btn{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;border:1px solid #000;padding:18px 22px;font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase}
+.ft-btn:focus-visible{outline:2px solid #888}
+.ft-btn i{font-style:normal;font-size:18px;transition:transform .3s}
+.ft-btn[aria-expanded=true] i{transform:rotate(45deg)}
+.ft table{width:100%;border-collapse:collapse;font-size:13.5px;border:1px solid #e2e2e2;border-top:0}
+.ft table[hidden]{display:none}
+.ft th,.ft td{padding:14px 18px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.ft thead th{font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;border-bottom:1px solid #000}
+.ft thead th.me{background:#000;color:#fff}
+.ft td.me{background:#F6F6F6;font-weight:500}
+.ft tbody th{font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.2px;text-transform:uppercase;color:#555;width:22%}
+.honest{max-width:1160px;margin:30px auto 0;padding:0 24px;font-size:13px;color:#555;line-height:1.7}
+.honest b{color:#111}
+#compare .src{max-width:1160px;margin:16px auto 0;padding:0 24px;font-size:11px;color:#8a8a8a;line-height:1.6}
+#compare .src a{color:#6b6b6b}
+@media(max-width:900px){.cv-body{grid-template-columns:1fr;margin:-20px 14px 0}.cv-in{border-right:0;border-bottom:1px solid #e5e5e5}.why-g{grid-template-columns:1fr}.cv-cols .tt{font-size:30px}.ft table{font-size:12px}.ft th,.ft td{padding:10px 8px}.cv-vs button{padding:12px 12px;font-size:10px}}
+</style>
+<section id="compare" aria-label="Cleo Booking compared with Vagaro and Mangomint">
+  <div class="cv-top">
+    <span class="eb up">🎀 Switch and save</span>
+    <h2 class="up">What you'd keep with Cleo</h2>
+    <p>Set up your salon below. We add up the software and the card fees so you can see the real difference.</p>
+    <div class="cv-vs" role="group" aria-label="Compare Cleo with" id="cvvs"><button data-c="v" class="on">vs Vagaro</button><button data-c="m">vs Mangomint</button></div>
+    <div class="cv-big" aria-live="polite"><span class="lbl" id="cvl">You'd save with Cleo every year</span><b id="cvsave">$0</b><small id="cvsub"></small><div class="cash" id="cash" aria-hidden="true"></div></div>
+  </div>
+  <div class="cv-body">
+    <div class="cv-in">
+      <h3>Your salon</h3>
+      <div class="cv-q"><span>Active staff</span><div class="cnt"><button id="cs-" aria-label="Fewer staff">−</button><output id="cvs">4 staff</output><button id="cs+" aria-label="More staff">+</button></div></div>
+      <div class="cv-q"><span>Card sales a month</span><div class="seg2" id="cvv"><button data-v="10000">$10k</button><button data-v="20000" class="on">$20k</button><button data-v="40000">$40k</button><button data-v="80000">$80k</button></div></div>
+      <div class="cv-q"><span>Average ticket</span><div class="seg2" id="cvt"><button data-v="60">$60</button><button data-v="120" class="on">$120</button><button data-v="200">$200</button></div></div>
+      <div class="cv-q"><span>What you use</span><div class="tgs"><button id="cvp" aria-pressed="true">Payroll</button><button id="cvm" aria-pressed="true">Text marketing</button><button id="cva" aria-pressed="false">AI receptionist</button></div></div>
+    </div>
+    <div class="cv-out">
+      <h3>Per month</h3>
+      <div class="cv-cols"><div class="me"><span class="nm">Cleo Booking</span><div class="tt" id="c0t"></div><div id="c0d"></div></div><div><span class="nm" id="c1n">Vagaro</span><div class="tt" id="c1t"></div><div id="c1d"></div></div></div>
+      <div class="vch" id="vch" aria-label="Monthly cost by company"></div>
+      <div class="cv-bars"><div class="b me"><span class="nm">Cleo</span><span class="tr"><i id="cb0"></i></span><b id="cb0t"></b></div><div class="b"><span class="nm">Vagaro</span><span class="tr"><i id="cb1"></i></span><b id="cb1t"></b></div><div class="b"><span class="nm">Mangomint</span><span class="tr"><i id="cb2"></i></span><b id="cb2t"></b></div></div>
+      <p class="cv-note" id="cvnote"></p>
+    </div>
+  </div>
+
+  <div class="why">
+    <div class="sec-hd"><span class="eb up">🤍 Why salons switch</span><h2 class="up">Six things Cleo does better</h2></div>
+    <div class="why-g">
+      <div><b>All in</b><h4>One price, every tool 🎁</h4><p>Payroll, forms, email and text campaigns, loyalty, inventory and reports come with every account.</p><span class="vs">Vagaro and Mangomint sell several of these as add-ons.</span></div>
+      <div><b>0%</b><h4>Added on card payments 💳</h4><p>Cleo takes nothing on processing. Use Stax wholesale rates or your own Stripe account.</p><span class="vs">Vagaro from 2.2% + 19¢ · Mangomint 2.45% + 15¢</span></div>
+      <div><b>$49</b><h4>AI receptionist 📞</h4><p>Answers, books, reschedules and texts back, with 150 minutes included.</p><span class="vs">Mangomint Mira Plus from $300 · Vagaro not listed</span></div>
+      <div><b>$0</b><h4>Payroll add-on 💸</h4><p>Hours, commission and tips land on the pay sheet automatically.</p><span class="vs">Vagaro $34 + $5 per employee · Mangomint $50 + $8 per worker</span></div>
+      <div><b>Free</b><h4>Inactive staff 🌙</h4><p>Pay only for artists who are working, so seasonal and part-time staff don't cost you all year.</p><span class="vs">Mangomint charges every user, front desk included</span></div>
+      <div><b>30</b><h4>Days free, no card 🎀</h4><p>Try everything for a month. If you don't add a card, nothing is charged and your data is kept.</p><span class="vs">No contract on any of the three</span></div>
+    </div>
+  </div>
+
+  <div class="ft">
+    <button class="ft-btn" id="ftb" aria-expanded="false" aria-controls="ftt">See the full comparison <i>+</i></button>
+    <table id="ftt" hidden><thead><tr><th><span class="sr">Item</span></th><th class="me">Cleo</th><th>Vagaro</th><th>Mangomint</th></tr></thead><tbody>
+      <tr><th>Starting price</th><td class="me">$15 · 1 location, 1 staff</td><td>$30 list ($23.99 promo) · 1 calendar</td><td>$120 per location</td></tr>
+      <tr><th>Each extra staff</th><td class="me">$10 · inactive staff free</td><td>$10 per bookable calendar</td><td>$10 per user, front desk too</td></tr>
+      <tr><th>Extra location</th><td class="me">$29</td><td>Custom quote</td><td>$120</td></tr>
+      <tr><th>Payroll</th><td class="me">Included</td><td>$34 + $5 per employee</td><td>$50 + $8 per worker</td></tr>
+      <tr><th>Forms &amp; waivers</th><td class="me">Included</td><td>$10 add-on</td><td>Included</td></tr>
+      <tr><th>Text marketing</th><td class="me">Included · 2¢ per text after 100</td><td>From $20</td><td>From $30</td></tr>
+      <tr><th>Business phone line</th><td class="me">$15 · 100 texts &amp; calls</td><td>Not listed</td><td>$70 per line</td></tr>
+      <tr><th>AI receptionist</th><td class="me">$49 · 150 min included</td><td>Not listed</td><td>From $300</td></tr>
+      <tr><th>In-person cards</th><td class="me">0% added · Stax interchange + 8¢</td><td>2.2% + 19¢ (2.6% + 10¢ under $4k/mo)</td><td>2.45% + 15¢</td></tr>
+      <tr><th>Online cards</th><td class="me">Stax interchange + 15¢ or Stripe 2.9% + 30¢</td><td>3.5% + 15¢</td><td>2.9% + 30¢</td></tr>
+      <tr><th>Client marketplace</th><td class="me">Not yet</td><td>Yes</td><td>No</td></tr>
+      <tr><th>App-store app</th><td class="me">Browser app · store app coming</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th>Contract · trial</th><td class="me">None · 30 days, no card</td><td>None · free trial</td><td>None · trial account</td></tr>
+    </tbody></table>
+  </div>
+  <p class="honest"><b>Where they're ahead today:</b> Vagaro brings in new clients through its marketplace, and Mangomint has years of reviews (4.9 on Capterra and G2) with a dedicated onboarding manager. Both have app-store apps. If a marketplace matters most to you, Vagaro is a strong pick. If you want everything included for less, Cleo is.</p>
+  <p class="src">Sources, checked December 2026: <a href="https://cleobooking.com/pricing">cleobooking.com/pricing</a> · <a href="https://www.mangomint.com/pricing/">mangomint.com/pricing</a> · <a href="https://www.vagaro.com/pro/pricing">vagaro.com/pro/pricing</a> · <a href="https://www.vagaro.com/pro/payroll">vagaro.com/pro/payroll</a> · <a href="https://staxpayments.com/pricing/">staxpayments.com/pricing</a>. Card fees are estimates: Stax passes through interchange at cost, which we estimate at 1.8% for a typical salon card mix, plus 8¢ a sale and a $99 monthly membership (or $139 over $150k a year). Vagaro adds $10 a month on accounts over $4,000. Your own rates depend on your cards. Vagaro and Mangomint are trademarks of their owners; Cleo Booking isn't affiliated with either.</p>
+</section>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  let s=4,vol=20000,tk=120,vs='v';
+  const on=id=>$(id).getAttribute('aria-pressed')==='true';
+  const f=n=>'$'+Math.round(n).toLocaleString();
+  function calc(){
+    const p=on('cvp'),m=on('cvm'),a=on('cva'),n=vol/tk;
+    $('cvs').textContent=s+(s>1?' staff':' person');
+    // software
+    const cS=15+(s-1)*10+(a?64:0);
+    const vS=Math.min(30+(s-1)*10,90)+10+(m?20:0)+(p?34+5*s:0);
+    const mS=120+10*s+(p?50+8*s:0)+(m?30:0)+(a?370:0);
+    // card fees
+    const cP=vol*0.018+n*0.08+(vol*12>150000?139:99);
+    const vP=vol<4000?vol*0.026+n*0.10:vol*0.022+n*0.19+10;
+    const mP=vol*0.0245+n*0.15;
+    const C=[cS+cP,vS+vP,mS+mP];
+    const o=vs==='v'?1:2,O=[[0,0],[vS,vP],[mS,mP]][o];
+    $('c1n').textContent=vs==='v'?'Vagaro':'Mangomint';
+    $('c0t').innerHTML=f(C[0])+'<small>/mo</small>';$('c1t').innerHTML=f(C[o])+'<small>/mo</small>';
+    const row=(l,v)=>`<div class="ln2"><span>${l}</span><span>${v}</span></div>`;
+    $('c0d').innerHTML=row('Software',f(cS))+row('Card fees',f(cP));
+    $('c1d').innerHTML=row('Software',f(O[0]))+row('Card fees',f(O[1]));
+    const mx=Math.max(...C);C.forEach((c,i)=>{$('cb'+i).style.width=(c/mx*100)+'%';$('cb'+i+'t').textContent=f(c)+'/mo'});window.cvLast={C,o,d:(C[o]-C[0])*12};window.cvDraw&&window.cvDraw();
+    const d=(C[o]-C[0])*12;
+    if(d>0){$('cvl').textContent="You'd save with Cleo every year";$('cvsave').textContent=f(d);$('cvsub').textContent='That is '+f(d/12)+' a month compared with '+(vs==='v'?'Vagaro':'Mangomint')+'.'}
+    else{$('cvl').textContent='About the same as '+(vs==='v'?'Vagaro':'Mangomint');$('cvsave').textContent=f(Math.abs(d));$('cvsub').textContent='a year difference at this size. Turn on payroll or the AI receptionist to see where Cleo pulls ahead.'}
+    $('cvnote').textContent='Cleo: $15 + $10 per extra staff'+(a?' + $15 number + $49 AI':'')+', everything else included. Card fees use Stax: est. 1.8% interchange + 8¢ a sale + membership. Vagaro: calendars (capped at 7) + $10 forms'+(m?' + $20 texts':'')+(p?' + $34 payroll + $5/employee':'')+'; cards 2.2% + 19¢ + $10. Mangomint: $120 + $10/user'+(p?' + $50 payroll + $8/worker':'')+(m?' + $30 marketing':'')+(a?' + $70 line + $300 Mira Plus':'')+'; cards 2.45% + 15¢.';
+  }
+  $('cs-').onclick=()=>{if(s>1){s--;calc()}};$('cs+').onclick=()=>{if(s<30){s++;calc()}};
+  const seg=(id,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b);calc()});
+  seg('cvv',b=>vol=+b.dataset.v);seg('cvt',b=>tk=+b.dataset.v);seg('cvvs',b=>vs=b.dataset.c);
+  ['cvp','cvm','cva'].forEach(id=>$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!on(id));calc()});
+  $('ftb').onclick=()=>{const t=$('ftt'),x=t.hidden;t.hidden=!x;$('ftb').setAttribute('aria-expanded',x)};
+  calc();
+})();
+</script>
+
+
+
+<section id="switching">
+  <div class="intro"><span class="eb up">Switching</span><h2 class="up">Bring everything. Run both until you're sure.</h2><p>Clients, upcoming appointments, services, staff and hours, products with stock, packages, memberships, gift cards and promo codes come with you.</p></div>
+  <ol>
+    <li><b class="up">Export</b><p>Download clients, services and appointments from your current software, then upload them as CSV or Excel under Settings → Import, with a preview first.</p></li>
+    <li><b class="up">We load the rest</b><p>During your trial we import staff and hours, packages, memberships, gift card balances, products and stock, and promo codes.</p></li>
+    <li><b class="up">Run both</b><p>Keep your old system open for a week or two. Nothing texts or emails your clients until you turn it on.</p></li>
+    <li><b class="up">Switch the link</b><p>Put the new booking link on Instagram and Google, or point your own domain at it. There is no contract.</p></li>
+  </ol>
+  <p class="note">What does not move: saved card details, photos, signed forms and reviews stored in your old system, and marketing text consent. Clients re-add a card and opt in again on their next visit.</p>
+</section>
+
+<style>
+#pricing{padding:96px 0 110px;background:#fff}.pr-hd{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 24px}.pr-hd .eb{font-size:12px;letter-spacing:.7px;color:#555}.pr-hd h2{margin:0;font-size:clamp(20px,2.3vw,30px);letter-spacing:1.8px}.pr-card{margin:18px 0 10px;border:1px solid #000;padding:26px 54px;display:flex;flex-direction:column;align-items:center;gap:6px}.pr-card .from{font-size:10.5px;letter-spacing:1.6px;color:#777}.pr-card .amt{font:300 54px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-1px}.pr-card .amt small{font-size:14px;letter-spacing:.4px;margin-left:6px;font-stretch:100%}.pr-card .inc{font-size:12.5px;color:#555}
+#pricing .pan{margin-bottom:0}
+#pricing .wrap{max-width:1100px;margin:0 auto;padding:60px 24px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
+#pricing .list div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+#pricing .list div b{white-space:nowrap}
+#pricing .list .eb{display:block;font-size:12px;letter-spacing:.7px;padding-bottom:14px;border-bottom:1px solid #000}
+.calc{background:var(--soft);padding:34px;display:flex;flex-direction:column;gap:18px}
+.calc .eb{font-size:12px;letter-spacing:.7px}
+.calc .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #D9D9D9}
+.stp{display:inline-flex;align-items:center}
+.stp button{width:44px;height:44px;border:1px solid #000;background:#fff;font:400 18px 'Archivo',sans-serif;cursor:pointer}
+.stp output{min-width:48px;text-align:center;font-size:15px}
+.calc label.chk{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #D9D9D9;cursor:pointer}
+.calc input[type=checkbox]{width:20px;height:20px;accent-color:#000}
+.calc .tot{display:flex;justify-content:space-between;align-items:baseline}
+.calc .tot b{font-size:56px;font-weight:300;font-stretch:125%;line-height:1}
+#brk{font-size:13px;color:var(--mut)}
+@media(max-width:860px){#pricing .wrap{grid-template-columns:1fr}}
+</style>
+<section id="pricing">
+  <div class="pr-hd"><span class="eb up">Pricing</span><h2 class="up">One plan. Everything in it.</h2><p class="pr-sub">Starting price a month</p></div>
+  <div class="pr-vs">
+    <div class="pv me"><span class="nm">Cleo Booking</span><b>$15</b><span class="bar"><i style="--w:12.5%"></i></span><small>Every tool included · 1 location, 1 active staff</small><a class="btn" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
+    <div class="pv"><span class="nm">Vagaro</span><b>$30</b><span class="bar"><i style="--w:25%"></i></span><small>1 calendar · payroll and forms extra</small></div>
+    <div class="pv"><span class="nm">Mangomint</span><b>$120</b><span class="bar"><i style="--w:100%"></i></span><small>Per location · payroll extra</small></div>
+  </div>
+  <div class="wrap2">
+    <div class="pr-inc"><h3 class="up">Included in $15</h3><ul><li>Online booking</li><li>Checkout</li><li>Payroll</li><li>Forms &amp; waivers</li><li>Text &amp; email campaigns</li><li>Loyalty &amp; referrals</li><li>Gift cards &amp; memberships</li><li>Inventory</li><li>Reports</li><li>Kiosk &amp; time clock</li><li>Photo gallery</li><li>Automations</li></ul><p class="pr-fine">0% added on card processing · 30 days free · no card · no contract</p></div>
+    <div class="calc" id="calc">
+      <h3 class="up">Build your plan</h3>
+      <div class="row"><span>Active staff<small>$10 each after the first · inactive free</small></span><span class="stp"><button type="button" data-k="s" data-d="-1" aria-label="Fewer staff">−</button><output id="os">3</output><button type="button" data-k="s" data-d="1" aria-label="More staff">+</button></span></div>
+      <div class="row"><span>Locations<small>$29 each extra</small></span><span class="stp"><button type="button" data-k="l" data-d="-1" aria-label="Fewer locations">−</button><output id="ol">1</output><button type="button" data-k="l" data-d="1" aria-label="More locations">+</button></span></div>
+      <label class="tg"><input type="checkbox" id="ot" checked><span><b>Business number</b><small>$15 a month · 100 texts included, then 2¢</small></span></label>
+      <div class="row"><span>Texts a month</span><span class="stp"><button type="button" data-k="x" data-d="-100" aria-label="Fewer texts">−</button><output id="ox">300</output><button type="button" data-k="x" data-d="100" aria-label="More texts">+</button></span></div>
+      <label class="tg"><input type="checkbox" id="oa"><span><b>AI receptionist</b><small>$49 a month · 150 minutes included, then 25¢</small></span></label>
+      <div class="row"><span>AI minutes</span><span class="stp"><button type="button" data-k="m" data-d="-50" aria-label="Fewer minutes">−</button><output id="om">150</output><button type="button" data-k="m" data-d="50" aria-label="More minutes">+</button></span></div>
+      <div class="tot"><span class="up" style="font-size:12px;letter-spacing:.7px">Your price a month</span><b id="ototal">$54</b></div>
+      <p id="brk" style="margin:0"></p>
+      <a class="btn k" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#000;color:#fff;padding:56px 0 26px}
+footer .mid{display:flex;justify-content:center;padding-bottom:40px}
+footer .mid .lg{font-size:20px}
+footer .cols{max-width:1240px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+footer h4{margin:0 0 10px;font-size:10px;letter-spacing:.7px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#B5B5B5}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline;color:#fff}
+footer .bot{max-width:1240px;margin:34px auto 0;padding:0 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;color:#8A8A8A}
+@media(max-width:760px){footer{padding:36px 0 20px}footer .mid{padding-bottom:26px}footer .mid .lg{font-size:16px}footer .cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 14px}footer h4{font-size:8.5px;letter-spacing:.4px;margin-bottom:8px}footer ul{font-size:9.5px;gap:5px}footer .bot{margin-top:22px;padding:0 14px;font-size:9.5px}}
+</style>
+<footer>
+  <div class="mid"><a class="lg" data-v="1" href="#top"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>CLEO</b><i></i><span>BOOKING</span></span></a></div>
+  <div class="cols">
+    <div><h4 class="up">Explore</h4><ul><li><a href="#booking">Online booking</a></li><li><a href="#checkout">Checkout</a></li><li><a href="#receptionist">AI receptionist</a></li><li><a href="#payroll">Payroll</a></li><li><a href="#tools">All tools</a></li></ul></div>
+    <div><h4 class="up">Get started</h4><ul><li><a href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></li><li><a href="https://app.cleobooking.com/demo/demo-twosites">Try the demo</a></li><li><a href="#compare">Compare</a></li><li><a href="#switching">Switching</a></li><li><a href="#pricing">Pricing</a></li><li><a href="booking.html">Sample booking page</a></li></ul></div>
+    <div><h4 class="up">Help</h4><ul><li><a href="https://cleobooking.com/faq">FAQ</a></li><li><a href="https://cleobooking.com/faq#contact">Contact</a></li><li><a href="https://app.cleobooking.com/help">Help center</a></li><li><a href="https://app.cleobooking.com/developers">API</a></li></ul></div>
+    <div><h4 class="up">The company</h4><ul><li><a href="#tools">Built by a salon owner</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 Cleo Booking</span><span>cleobooking.com</span></div>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  // tiles
+  const ic=p=>`<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="1.2" aria-hidden="true">${p}</svg>`;
+  const T=[['Booking','Booked online','Your own booking page with deposits, waitlist, classes and your own domain.','<rect x="8" y="10" width="32" height="30"/><path d="M8 18h32M16 6v8M32 6v8"/>','#booking'],
+   ['Checkout','One-tap checkout','Tips, packages, memberships, gift cards and a cash drawer.','<rect x="8" y="12" width="32" height="24"/><path d="M8 20h32"/>','#checkout'],
+   ['Card processing','Lower fees with Stax','Wholesale card pricing on terminals clients tap or insert. 0% added by us.','<rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 14h16M16 30h16"/>','#pricing'],
+   ['Calls and texts','Every call, logged','Calls ring the desk, missed calls get a text back, all on the client.','<path d="M14 8l6 2-2 8 8 8 8-2 2 6-6 6C18 36 12 30 8 14z"/>','#receptionist'],
+   ['AI receptionist','Picks up when you can\u2019t','Answers, books, reschedules and takes messages after hours.','<path d="M8 12h32v20H22l-8 7v-7H8z"/>','#receptionist'],
+   ['Kiosk and time clock','Check in at the door','Clients check in with their phone number; staff clock in with a PIN or QR.','<rect x="12" y="6" width="24" height="30"/><path d="M18 42h12M24 36v6"/>','#tools'],
+   ['Automations','Messages that send themselves','Reminders, aftercare, form reminders and rebook nudges with consent rules.','<path d="M24 8v8M24 32v8M8 24h8M32 24h8"/><circle cx="24" cy="24" r="8"/>','#tools'],
+   ['Campaigns','Counted in bookings','Email and text campaigns and booking-page deals, with results in dollars.','<path d="M8 20l28-10v28L8 28z"/><path d="M14 28l2 10h6l-2-8"/>','#tools'],
+   ['Loyalty and referrals','Regulars earn','Points, referral codes and promo codes on every client.','<path d="M24 8l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>','#tools'],
+   ['Photo gallery','Before and after, on file','Photos on the client, with consent to share recorded.','<rect x="8" y="10" width="32" height="28"/><path d="M8 32l10-10 8 8 6-6 8 8"/>','#tools'],
+   ['Schedules and inventory','Who\u2019s in, what\u2019s left','Staff hours and desk coverage; stock per location and reorders.','<path d="M8 40V18l16-10 16 10v22z"/><path d="M18 40V28h12v12"/>','#tools'],
+   ['Reports and payroll','The numbers, done','Sales by date, staff and category, then pay sheets and the Excel workbook.','<path d="M10 40V24M20 40V14M30 40V20M40 40V8"/>','#payroll']];
+  const M=[
+   '<div class="m-g"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><div class="m-r"><span>Deposit</span><b>$50</b></div><div class="m-k">Confirm booking</div>',
+   '<div class="m-r"><span>Volume full set</span><b>$180</b></div><div class="m-r"><span>Gift card</span><b>−$25</b></div><div class="m-r"><span>Tip</span><b>$36</b></div><div class="m-ok">Paid $191</div>',
+   '<div class="m-big">$0<small>Cleo fees this month</small></div><div class="m-r"><span>Card sales</span><b>$20,140</b></div><div class="m-r"><span>Stax interchange</span><b>at cost</b></div>',
+   '<div class="m-r"><span>Chloe P. · answered</span><b>2:14</b></div><div class="m-r"><span>(571) ···-0142 · missed</span><b>Texted back</b></div><div class="m-r"><span>Jenna K. · answered</span><b>0:48</b></div>',
+   '<div class="m-b c">Open Sunday?</div><div class="m-b a">We open at 10. Want 11:30 with Mina?</div><div class="m-b c">Yes!</div><div class="m-ok">Booked by AI</div>',
+   '<div class="m-big">Welcome<small>Check in with your phone number</small></div><div class="m-g"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>',
+   '<div class="m-r"><span>Reminder · 24 hrs before</span><b class="sw on"></b></div><div class="m-r"><span>Aftercare text</span><b class="sw on"></b></div><div class="m-r"><span>Rebook nudge · 3 wks</span><b class="sw on"></b></div><div class="m-r"><span>Birthday offer</span><b class="sw"></b></div>',
+   '<div class="m-big">$2,480<small>booked from the holiday campaign</small></div><div class="m-r"><span>Sent</span><b>640</b></div><div class="m-r"><span>Booked</span><b>31</b></div>',
+   '<div class="m-big">820<small>points · 180 to a free fill</small></div><div class="m-bar"><i style="width:82%"></i></div><div class="m-r"><span>Referral code</span><b>AVA15</b></div>',
+   '<div class="m-ph"><span>Before</span><span>After</span><span>Before</span><span>After</span></div><div class="m-r"><span>Consent to share</span><b>Yes</b></div>',
+   '<div class="m-r"><span>Lash glue</span><b>4 left</b></div><div class="m-bar"><i style="width:20%"></i></div><div class="m-r"><span>Eye pads</span><b>120 left</b></div><div class="m-bar"><i style="width:75%"></i></div>',
+   '<div class="m-ch"><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:92%"></i></div><div class="m-r"><span>Payroll ready</span><b>$6,914</b></div>'];
+  const cb=(t,i)=>`<button type="button" class="orb-b" data-i="${i}" aria-pressed="false"><span>${ic(t[3])}</span><b>${t[0]}</b></button>`;
+  $('orbl').innerHTML=T.slice(0,6).map((t,i)=>cb(t,i)).join('');
+  $('orbr').innerHTML=T.slice(6).map((t,i)=>cb(t,i+6)).join('');
+  const ob=[...document.querySelectorAll('.orb-b')],ored=matchMedia('(prefers-reduced-motion: reduce)').matches;let oi=0,oauto=!ored,ovis=false;
+  const oshow=i=>{oi=i;ob.forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));const t=T[i];$('orbs').innerHTML=`<div class="os-h">${t[0]}</div><h5>${t[1]}</h5>${M[i]}<p>${t[2]}</p><a href="${t[4]}">See more ›</a>`};
+  document.querySelector('.orb').addEventListener('click',e=>{const b=e.target.closest('.orb-b');if(b){oauto=false;oshow(+b.dataset.i)}});
+  const oio=new IntersectionObserver(es=>{ovis=es[0].isIntersecting});oio.observe($('orbs'));
+  setInterval(()=>{if(oauto&&ovis)oshow((oi+1)%T.length)},3500);
+  oshow(0);
+  // header slims on scroll
+  addEventListener('scroll',()=>$('hdr').classList.toggle('slim',scrollY>120),{passive:true});
+  // calculator
+  const st={s:3,l:1,x:300,m:150},lim={s:[1,50],l:[1,10],x:[0,5000],m:[0,2000]};
+  const calc=()=>{const t=$('ot').checked,a=$('oa').checked,xs=st.s-1,xl=st.l-1,tx=t?Math.max(0,st.x-100)*0.02:0,am=a?Math.max(0,st.m-150)*0.25:0;
+    const tot=15+xs*10+xl*29+(t?15:0)+tx+(a?49:0)+am;
+    $('os').textContent=st.s;$('ol').textContent=st.l;$('ox').textContent=st.x;$('om').textContent=st.m;$('ototal').textContent='$'+tot.toFixed(2).replace(/\.00$/,'');
+    const p=['$15 base'];if(xs)p.push(`${xs} staff × $10`);if(xl)p.push(`${xl} location${xl>1?'s':''} × $29`);if(t)p.push('$15 business number');if(tx)p.push(`${st.x-100} texts × 2¢`);if(a)p.push('$49 AI receptionist');if(am)p.push(`${st.m-150} min × 25¢`);
+    $('brk').textContent=p.join(' + ');};
+  $('calc').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;st[k]=Math.min(lim[k][1],Math.max(lim[k][0],st[k]+ +b.dataset.d));calc()});
+  $('ot').addEventListener('change',calc);$('oa').addEventListener('change',calc);calc();
+}
+</script>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Subscribe to Cleo news"><div class="in">
+  <button class="x" aria-label="Close" id="sx"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#000" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 class="up">Subscribe to the Cleo newsletter 💌</h3>
+  <p>Salon tips, new features and launch offers, straight from the team.<br>No spam. Unsubscribe anytime from the link in each email.<br>All fields are required.</p>
+  <form id="nf"><label><span class="sr">First name</span><input required name="f" placeholder="First Name" autocomplete="given-name"></label><label><span class="sr">Last name</span><input required name="l" placeholder="Last Name" autocomplete="family-name"></label><label><span class="sr">Email</span><input required type="email" name="e" placeholder="Enter your email address" autocomplete="email"></label>
+  <div class="fine">By clicking "subscribe," you agree to the Cleo Booking privacy policy and terms.</div>
+  <button class="sub up" type="submit">Subscribe</button></form>
+  <div class="done" id="nd">Thank you 🤍 (Sample form: this preview is not connected to a mailing list yet.)</div>
+</div></div>
+<script>
+(function(){
+  const m=document.getElementById('mnav'),b=document.getElementById('mbtn');
+  b.onclick=()=>{m.classList.add('open');b.setAttribute('aria-expanded','true')};
+  document.getElementById('mx').onclick=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')};
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('open')));
+  const sh=document.getElementById('sheet'),dim=document.getElementById('dim');
+  let seen=false;try{seen=sessionStorage.getItem('cleoNews')==='1'}catch(e){}
+  const close=()=>{sh.classList.remove('show');dim.classList.remove('show');try{sessionStorage.setItem('cleoNews','1')}catch(e){}};
+  const open=()=>{if(seen)return;seen=true;sh.classList.add('show');dim.classList.add('show')};
+  addEventListener('scroll',()=>{if(scrollY>innerHeight*1.4)open()},{passive:true});
+  document.getElementById('sx').onclick=close;dim.onclick=close;
+  addEventListener('keydown',e=>{if(e.key==='Escape'){close();m.classList.remove('open')}});
+  document.getElementById('nf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';document.getElementById('nd').style.display='block';setTimeout(close,2500)};
+})();
+</script>
+<style>
+/* ===== Phone fit (compact) ===== */
+@media(max-width:700px){
+ body{font-size:13px}
+ .sec-hd{margin-bottom:22px;gap:6px}.sec-hd .eb{font-size:10px}.sec-hd h2{font-size:17px;letter-spacing:1.2px}.sec-hd p{font-size:12.5px;line-height:1.55}
+ .fs{padding:52px 14px}.fs .cta{margin-top:24px}.btn{min-height:42px;font-size:10px;padding:8px 14px}
+ .bnr h1{font-size:22px;letter-spacing:1.4px}.bnr p{font-size:13px}.bnr .eb{font-size:10px}.bnr .btn{min-width:0;width:220px}
+ .hero{padding:50px 10px 50px}.hero .note{font-size:9px;top:8px;right:10px}
+ .htabs{flex-wrap:nowrap;gap:0;margin-top:16px;overflow-x:auto}.htabs button{padding:10px 7px;font-size:9px;letter-spacing:.6px;white-space:nowrap}
+ .hero .cap2{margin-top:18px}.hero .cap2 h2{font-size:16px!important}.hero .cap2 .eb{font-size:10px}
+ .hs{height:470px;min-height:0}.hs .top{padding:8px 10px 6px;gap:6px}.hs .top h4{font-size:13px}.hs .seg button,.hs .pill{font-size:9px;padding:4px 7px}.hs .row2{padding:0 10px 6px}.hs .chip,.hs .loc button{font-size:8.5px;padding:3px 6px}.hs .view{padding:0 8px 10px}
+ .bk-tabs button{padding:10px 14px;font-size:9.5px}
+ .lap{width:900px!important;zoom:.4;margin:0 auto}.bkd{grid-template-columns:1.15fr 1.2fr .9fr!important}.bkd>div:nth-child(2),.bkd .sm{display:block!important}
+ .bk-stage{display:flex;flex-direction:column;align-items:center}
+ .ph2{width:168px;min-width:0;border-radius:28px;padding:7px;margin-top:18px}.ph2 .sc{border-radius:22px}.ph2 .tp{padding:16px 0 7px}.ph2 .bd{padding:9px;gap:6px;font-size:9.5px}.ph2 .bd b{font-size:10px}.ph2 .sv{padding:6px}.ph2 .dy,.ph2 .tm{font-size:8.5px}.ph2 .go{font-size:8px;padding:8px}
+ .bk-stage[data-v="phone"] .lap{display:none}.bk-stage[data-v="desktop"] .ph2{display:none}.bk-stage[data-v="phone"] .ph2{transform:none;width:200px}
+ .bk-notes{margin-top:20px}.bk-notes div{padding:12px;font-size:11.5px}.bk-notes b{font-size:9.5px}
+ .rc-copy h2{font-size:17px}.rc-copy p{font-size:12.5px}.rc-copy li{font-size:12px;padding:10px 0}.rc-copy .eb{font-size:10px}.tipb button{padding:9px 11px;font-size:10px}
+ .rc{max-width:280px}.rc .slot{left:-6px;right:-6px}.rc .paper{padding:24px 20px 22px}.rc .r{font-size:11.5px}.rc .r.s{font-size:10.5px}.rc .tot b{font-size:23px}.rc .ctr{font-size:9px}.rc .ty{font-size:10px}.rc .bc{height:34px}.rc .paid{right:14px;top:50px}
+ .ai-copy .stat b{font-size:26px}.ai-copy .stat div{padding:14px}.ai-copy .stat span{font-size:10.5px}.ai-copy ul{font-size:12.5px}
+ .vid{max-width:290px;border-radius:34px;padding:9px}.vid .scr2{height:500px;border-radius:26px}.vid .scene{padding:40px 12px 60px}.ln{font-size:11px;padding:8px 10px}.call .av{width:64px;height:64px;margin-top:24px}.call h5{font-size:16px}.call p{font-size:11px}.call .ai{font-size:8.5px;padding:9px 10px}.sum .kv{font-size:11px}.vc{height:54px;padding:0 16px}.vc button{width:28px;height:28px;font-size:10px}
+ .ipd .h h5{font-size:15px}.ipd .h small{font-size:10px}.ipd .h .bts span{font-size:8.5px;padding:7px 9px}.ipd .kp{gap:6px}.ipd .kp div{padding:9px}.ipd .kp b{font-size:16px}.ipd .kp span{font-size:8.5px}
+ .ipd table{font-size:10.5px}.ipd th{font-size:8px;padding:6px 5px}.ipd td{padding:8px 5px}.ipd th:nth-child(4),.ipd td:nth-child(4),.ipd th:nth-child(7),.ipd td:nth-child(7){display:none}.ipd .av{width:20px;height:20px;font-size:8px;margin-right:6px}
+ .cv-top{padding:56px 16px 50px}.cv-top h2{font-size:17px}.cv-top p{font-size:12.5px}.cv-vs button{padding:10px 10px;font-size:9.5px}.cv-big b{font-size:48px}.cv-big small{font-size:12px}
+ .cv-in,.cv-out{padding:18px 16px;gap:14px}.seg2 button{font-size:10px;padding:9px 2px}.tgs button{font-size:9.5px;padding:9px 9px}.cnt button{width:38px;height:36px}.cnt output{line-height:36px;min-width:70px;font-size:11px}
+ .cv-cols>div{padding:14px}.cv-cols .tt{font-size:24px}.cv-cols .ln2{font-size:11px}.cv-cols .nm{font-size:9.5px}.cv-bars .b{grid-template-columns:72px minmax(0,1fr) 70px;font-size:11px}.cv-bars .b .nm{font-size:9px}.cv-note{font-size:10px}
+ .why{margin-top:46px;padding:0 14px}.why-g{grid-template-columns:1fr 1fr}.why-g div{min-height:0;padding:16px 14px;gap:5px}.why-g b{font-size:26px}.why-g h4{font-size:9.5px;letter-spacing:1px}.why-g p{font-size:11.5px}.why-g .vs{font-size:10px}
+ .ft{padding:0 14px}.ft-btn{font-size:10.5px;padding:14px 16px}.honest,#compare .src{padding:0 14px}.honest{font-size:12px}
+ .pr-card{padding:18px 30px}.pr-card .amt{font-size:40px}#pricing{padding:60px 0 70px}#pricing .wrap{padding:36px 14px 0;gap:30px}#pricing .list div{font-size:12px;padding:12px 0}.calc{padding:20px 16px;gap:12px}.calc .tot b{font-size:40px}.stp button{width:38px;height:38px}
+}
+</style>
+<style>
+/* ===== Compact everywhere ===== */
+.intro{padding:80px 24px 40px}.intro h2{font-size:clamp(20px,2vw,26px)}.intro p{font-size:14px}
+.tile{aspect-ratio:1/1;padding:18px}.tile .ic{width:54px;height:54px}.tile b{font-size:12.5px}.tile p{font-size:12px}
+#tools .grid{padding-bottom:80px}
+#switching{padding:80px 0}#switching li{min-height:200px;padding:26px 22px 28px;gap:8px}#switching li::before{font-size:36px}#switching li p{font-size:13px}
+.ann{font-size:12.5px;padding:10px 56px}
+header .row1{height:66px}header .row1 .lg{font-size:24px}header nav{padding-bottom:14px;font-size:11px;gap:28px}
+.sheet .in{padding:34px 28px 28px}.sheet h3{font-size:17px}.sheet p{font-size:12.5px;margin-bottom:18px}.sheet input{padding:10px 4px;font-size:14px;margin-bottom:8px}.sheet button.sub{padding:14px}
+@media(max-width:700px){
+ .ann{font-size:10.5px;padding:7px 40px 7px 12px}.ann button{right:8px}.ann button svg{width:16px;height:16px}
+ header .row1{height:52px}header .row1 .lg{font-size:16px!important}.mbtn svg{width:22px;height:16px}header .icons svg{width:16px;height:16px}
+ .bnr img{height:58vw}.bnr .tx{padding:20px 16px 30px;gap:10px}.bnr h1{font-size:19px}.bnr p{font-size:12px;margin-bottom:6px}.bnr .btn{width:auto;min-width:200px;white-space:nowrap}
+ .intro{padding:52px 16px 24px}.intro .eb{font-size:10px}.intro h2{font-size:17px;margin:8px 0 10px;letter-spacing:1.2px}.intro p{font-size:12.5px;line-height:1.6}
+ #tools .grid{grid-template-columns:1fr 1fr!important;padding:0 12px 52px!important}
+ .tile{aspect-ratio:auto!important;min-height:0!important;padding:14px 12px;justify-content:flex-start}.tile .ic{position:static;transform:none;width:30px;height:30px;margin-bottom:10px}.tile .eb{font-size:8.5px}.tile b{font-size:10.5px;letter-spacing:.6px}.tile p{font-size:10.5px;margin-top:5px;line-height:1.45}
+ #switching{padding:52px 0}#switching ol{grid-template-columns:1fr 1fr!important;padding:0 12px!important}#switching li{min-height:0;padding:16px 14px;gap:6px}#switching li::before{font-size:24px}#switching li b{font-size:10.5px}#switching li p{font-size:11px;line-height:1.5}#switching .note{font-size:11px;margin-top:22px}
+ .mnav a{padding:13px 0;font-size:12px}.mnav .k{padding:13px}
+ .sheet .in{padding:26px 18px 20px}.sheet h3{font-size:14px;margin-bottom:10px}.sheet p{font-size:11px;margin-bottom:12px}.sheet input{font-size:13px;padding:9px 2px;margin-bottom:4px}.sheet .fine{font-size:10px;margin:6px 0 14px}.sheet button.sub{padding:12px;font-size:10.5px}.sheet .x svg{width:18px;height:18px}
+}
+</style>
+<style>
+/* ===== Phone: edge-to-edge ===== */
+@media(max-width:700px){
+ html,body{overflow-x:hidden}
+ .fs{padding:48px 0}.sec-hd{padding:0 16px}.fs .cta{padding:0 16px}
+ .hero{padding:44px 0 40px}.hero .sec-hd{padding:0 16px}.hs-dev{border-radius:0;padding:0;box-shadow:none}.hs{border-radius:0;height:72vh;min-height:460px}
+ .bk-tabs{margin-bottom:18px}.lap{zoom:.433!important;border-radius:0;padding:0}.lap .bar{border-radius:0}
+ .ph2{width:62vw!important;max-width:260px}.bk-notes{margin:20px 0 0;border-left:0;border-right:0}
+ .rc-wrap{gap:28px}.rc-copy{padding:0 16px}.rc{max-width:none;width:88vw}
+ .ai-copy{padding:0 16px}.vid{max-width:none;width:86vw;margin:0 auto}.vid .scr2{height:150vw;max-height:640px}
+ .ipd{border-radius:0;padding:0;box-shadow:none}.ipd .s{border-radius:0}
+ #tools .grid{padding:0 0 48px!important;gap:1px}
+ #switching ol{padding:0!important;gap:1px}
+ .cv-body{margin:-20px 0 0;border-left:0;border-right:0}
+ .why{padding:0}.why .sec-hd{padding:0 16px}.why-g{border-left:0;border-right:0;gap:1px}
+ .ft{padding:0}.ft-btn{border-left:0;border-right:0}
+ #pricing .wrap{padding:30px 0 0}#pricing .list{padding:0 16px}.calc{padding:22px 16px}
+ .pr-card{width:calc(100% - 32px);box-sizing:border-box}
+ footer .cols{padding:0 16px}
+}
+</style>
+<style>
+/* ===== Phone: app preview fills the screen like a real app ===== */
+@media(max-width:700px){
+ .hs{height:calc(100svh - 64px)!important;max-height:760px;min-height:500px!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto}
+ .hs main{grid-row:1}
+ .hs nav{display:flex!important;grid-row:2;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;background:#000}
+ .hs nav .brand,.hs nav .grp,.hs nav span.off{display:none}
+ .hs nav button{flex:1;justify-content:center;text-align:center;padding:9px 2px;font-size:10px;border-radius:6px;white-space:nowrap;color:#cfcfcf}
+ .hs nav button.on{background:#fff;color:#000}
+ .hs nav .n{margin-left:3px;padding:0 5px;font-size:8px}
+ .htabs{display:none}
+ .hs .top h4{font-size:14px}
+ .hs .view{padding:0 8px 8px}
+}
+@media(max-width:360px){.hs nav button{font-size:9px}.hs .seg button,.hs .pill{font-size:8.5px;padding:4px 5px}.why-g{grid-template-columns:1fr}#tools .grid{grid-template-columns:1fr!important}}
+</style>
+<style>
+/* ===== Luxe refresh ===== */
+html{scroll-padding-top:110px}
+.btn{transition:background .3s,color .3s,transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-2px)}
+.lux{position:relative;min-height:clamp(580px,88vh,920px);overflow:hidden;background:#111;color:#fff;display:flex;align-items:flex-end}
+.lux .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-1.5%)}}
+.lux::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.3) 48%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 45%)}
+.lux .tx{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:0 max(5vw,20px) 10vh;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.lux .eb{font-size:12px;letter-spacing:2px;opacity:.85}
+.lux h1{margin:0;font-size:clamp(32px,5.2vw,70px);line-height:1.02;letter-spacing:1px;max-width:780px}
+.lux p{margin:0;font-size:17px;max-width:460px;color:#e8e8e8}
+.lux .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.lux .btn{min-width:200px}
+.lux .btn.ol{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff}.lux .btn.ol:hover{background:#fff;color:#000}
+.rise>*{opacity:0;transform:translateY(20px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.rise>*:nth-child(2){animation-delay:.15s}.rise>*:nth-child(3){animation-delay:.3s}.rise>*:nth-child(4){animation-delay:.45s}
+@keyframes rise{to{opacity:1;transform:none}}
+.nt{position:absolute;z-index:3;right:max(5vw,20px);top:12%;width:310px;display:flex;flex-direction:column;gap:12px}
+.nt div{background:rgba(255,255,255,.94);color:#111;padding:14px 16px;border-radius:14px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;font:400 13px/1.4 'Archivo',sans-serif;letter-spacing:0;box-shadow:0 24px 44px -20px rgba(0,0,0,.55);opacity:0;transform:translateX(30px);animation:nt 12s infinite}
+.nt div:nth-child(2){animation-delay:1.3s}.nt div:nth-child(3){animation-delay:2.6s}
+.nt i{width:36px;height:36px;border-radius:50%;background:#000;display:grid;place-items:center}
+.nt b{display:block;font-weight:600;font-size:13px}
+.nt small{font-size:11px;color:#ddd;text-align:right;letter-spacing:.4px}
+@keyframes nt{0%{opacity:0;transform:translateX(30px)}6%,78%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-10px)}}
+.rib{background:#000;color:#fff;overflow:hidden;border-top:1px solid #222}
+.rib div{display:flex;width:max-content;animation:mq 45s linear infinite;padding:18px 0}
+.rib span{font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;padding:0 28px;position:relative}
+.rib span::after{content:"";position:absolute;right:-3px;top:50%;width:5px;height:5px;background:#fff;transform:translateY(-50%) rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.qa{background:#fff;padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.qa-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
+.qa-ph{position:relative;overflow:hidden;background:#eee;min-height:460px}
+.qa-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}
+.qa-ph:hover img{transform:scale(1.05)}
+.qa-ph span{position:absolute;left:20px;bottom:20px;background:#fff;color:#000;padding:10px 14px;font-size:12px;letter-spacing:.6px}
+.qa-r{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.qa-r .eb{font-size:12px;letter-spacing:.7px;color:#555}
+.qa-r h2{margin:-8px 0 0;font-size:clamp(26px,3.2vw,42px);letter-spacing:1.6px;line-height:1.05}
+.qa-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.qa-q button{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid #d9d9d9;padding:16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:border-color .3s,background .3s,color .3s,transform .3s}
+.qa-q b{font:300 32px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.5px}
+.qa-q span{font-size:13.5px;letter-spacing:.2px}
+.qa-q button:hover{border-color:#000;transform:translateY(-3px)}
+.qa-q button.on{background:#000;color:#fff;border-color:#000}
+.qa-q button:focus-visible{outline:2px solid #000;outline-offset:3px}
+.qa-a{background:#F4F4F4;padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;min-height:210px;animation:fin .55s ease}
+.qa-a[hidden]{display:none}
+.qa-a .big{font:300 clamp(60px,8vw,108px)/.9 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-2px;min-width:2.2ch}
+.qa-a h3{margin:0 0 10px;font-size:14px;letter-spacing:1.4px}
+.qa-a p{margin:0 0 18px;font-size:16px;line-height:1.6;color:#333;max-width:52ch}
+.ftabs{background:#fff;padding:clamp(56px,7vw,96px) 16px 8px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.ftabs .eb{font-size:12px;letter-spacing:.7px;color:#555}
+.ftabs h2{margin:0 0 10px;font-size:clamp(26px,3.2vw,42px);letter-spacing:1.6px;line-height:1.05}
+.ftabs div{display:flex;border:1px solid #000;flex-wrap:wrap;justify-content:center}
+.ftabs button{all:unset;cursor:pointer;padding:17px 28px;font:600 11.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;transition:background .3s,color .3s}
+.ftabs button+button{border-left:1px solid #000}
+.ftabs button:hover{background:#F2F2F2}.ftabs button.on{background:#000;color:#fff}
+.ftabs button:focus-visible{outline:2px solid #000;outline-offset:3px}
+#booking,#checkout,#receptionist,#payroll{padding-top:56px}
+#booking.fs.w{padding-top:40px}
+.fhide{display:none}
+.fin{animation:fin .6s ease}
+@keyframes fin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tile{transition:background .3s,transform .3s}.tile:hover{transform:translateY(-4px)}
+.tile .ic{transition:scale .5s}.tile:hover .ic{scale:1.12}
+.tile p{max-height:0;opacity:0;overflow:hidden;margin-top:0!important;transition:max-height .45s ease,opacity .45s ease,margin .45s}
+.tile:hover p,.tile:focus-visible p{max-height:140px;opacity:1;margin-top:8px!important}
+@media(max-width:860px){.qa-in{grid-template-columns:1fr}.qa-ph{min-height:0;aspect-ratio:4/3}.qa-a{grid-template-columns:1fr;gap:12px}.nt{width:260px;top:24px;right:16px}.nt div:nth-child(3){display:none}}
+@media(max-width:700px){.lux{min-height:640px}.lux .tx{padding:0 20px 44px;align-items:flex-start;text-align:left}.lux p{font-size:14px}.lux .btn{min-width:0}.lux .bg{object-position:70% center}.nt div{font-size:11.5px;padding:10px 12px;grid-template-columns:30px minmax(0,1fr);gap:10px}.nt i{width:30px;height:30px}.nt b{font-size:12px}.qa{padding:52px 16px}.qa-q button{min-height:88px;padding:12px}.qa-q b{font-size:24px}.qa-q span{font-size:12px}.qa-a p{font-size:14px}.ftabs{padding:52px 16px 4px}.ftabs div{display:grid;grid-template-columns:1fr 1fr;width:100%}.ftabs button{padding:14px 6px;font-size:10px;text-align:center}.ftabs button+button{border-left:0}.ftabs button:nth-child(even){border-left:1px solid #000}.ftabs button:nth-child(n+3){border-top:1px solid #000}.rib span{font-size:10.5px;padding:0 20px}.rib div{padding:14px 0}}
+@media(hover:none){.tile:hover{transform:none}}
+/* notifications sit in the empty left side, clear of the model's face */
+.nt{right:auto;left:max(5vw,20px);top:9%}
+@keyframes nt{0%{opacity:0;transform:translateX(-30px)}6%,78%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-10px)}}
+.nt small{text-align:left}
+@media(max-width:860px){.nt{left:16px;right:auto;top:20px;width:min(250px,62vw)}}
+@media(max-height:900px){.nt div:nth-child(3){display:none}.nt{top:28px}}
+</style>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // quick answers
+  const qb=[...$('qaq').querySelectorAll('button')],qa=[...document.querySelectorAll('.qa-a')];
+  const count=el=>{const n=+el.dataset.n;if(el.dataset.n==null||red||!n)return;const p=el.dataset.p||'',s=el.dataset.s||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=p+Math.round(n*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const scr=[...document.querySelectorAll('#ipx .sc')],inav=[...document.querySelectorAll('#ipx aside i')];let qcur=0,qauto=!red,qvis=false;
+  const pick=i=>{qcur=+i;qb.forEach(b=>{const on=b.dataset.i==i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});qa.forEach(a=>{const on=a.dataset.i==i;a.hidden=!on;if(on)count(a.querySelector('.big'))});scr.forEach(x=>x.classList.toggle('on',x.dataset.i==i));inav.forEach(x=>x.classList.toggle('on',x.dataset.n==i))};
+  $('qaq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qauto=false;pick(b.dataset.i)}});
+  const qio=new IntersectionObserver(es=>{qvis=es[0].isIntersecting});qio.observe($('ipx'));
+  setInterval(()=>{if(qauto&&qvis)pick((qcur+1)%qb.length)},7000);
+  pick(0);
+  // feature tabs
+  const F=['booking','checkout','receptionist','payroll'],bar=$('ftabs');
+  const show=(f,go)=>{F.forEach(x=>{const s=$(x),on=x===f;s.classList.toggle('fhide',!on);if(on){s.classList.remove('fin');void s.offsetWidth;s.classList.add('fin')}});bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(go)bar.scrollIntoView({behavior:red?'auto':'smooth'})};
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f)});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const f=a.getAttribute('href').slice(1);if(F.includes(f)){e.preventDefault();show(f,true)}});
+  const h=location.hash.slice(1);show(F.includes(h)?h:'booking',F.includes(h));
+}
+</script>
+<style>
+/* ===== Round 3: simulations and visuals ===== */
+:root{--money:#0E9F6E;--mint:#3DDC97}
+.cap{font-size:12px;color:#777;letter-spacing:.3px}
+/* iPad in quick answers */
+.qa-dev{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 40%,#fafafa,#e2e2e2);padding:clamp(20px,4vw,48px) clamp(12px,3vw,32px);min-height:460px}
+.ipx{width:100%;max-width:560px;aspect-ratio:4/3;background:#0b0b0b;border-radius:30px;padding:14px;box-shadow:0 50px 80px -40px rgba(0,0,0,.55),0 0 0 1px #2a2a2a;animation:flt 6s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-8px)}}
+.ipx-s{height:100%;background:#fff;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:110px minmax(0,1fr);font:400 12.5px/1.4 'Archivo',Arial,sans-serif;letter-spacing:0;color:#111}
+.ipx aside{background:#000;color:#aaa;padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.ipx-lg{color:#fff;font:600 13px 'Jost',Arial,sans-serif;letter-spacing:.3em;margin:0 0 14px 6px}
+.ipx aside i{font-style:normal;padding:8px;border-radius:6px;font-size:11.5px;transition:background .3s,color .3s}
+.ipx aside i.on{background:#fff;color:#000;font-weight:600}
+.ipx-m{position:relative;padding:18px 20px;overflow:hidden;min-width:0}
+.ipx .sc{display:none;flex-direction:column;gap:8px;height:100%}
+.ipx .sc.on{display:flex}
+.ipx h5{margin:0 0 4px;font-size:16px;font-weight:600}
+.ipx .sc>*,.orb-sc>*{animation:lnin .5s both}
+.ipx .sc>:nth-child(2),.orb-sc>:nth-child(2){animation-delay:.15s}.ipx .sc>:nth-child(3),.orb-sc>:nth-child(3){animation-delay:.3s}.ipx .sc>:nth-child(4),.orb-sc>:nth-child(4){animation-delay:.45s}.ipx .sc>:nth-child(5),.orb-sc>:nth-child(5){animation-delay:.6s}.ipx .sc>:nth-child(6),.orb-sc>:nth-child(6){animation-delay:.75s}.ipx .sc>:nth-child(7),.orb-sc>:nth-child(7){animation-delay:.9s}.orb-sc>:nth-child(8){animation-delay:1.05s}
+@keyframes lnin{from{opacity:0;transform:translateY(10px)}}
+.ipx .ln{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #eee;border-radius:8px}
+.ipx .pl{display:flex;justify-content:space-between;align-items:center;background:#000;color:#fff;padding:10px 14px;border-radius:10px}
+.ipx .pl b{font:300 28px/1 'Archivo',sans-serif;font-stretch:125%}
+.ipx .tl{display:flex;justify-content:space-between;margin-top:auto;font-weight:600;font-size:15px;border-top:1px solid #111;padding-top:8px}
+.ring{position:relative;width:104px;height:104px;align-self:center}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:#eee;stroke-width:9}
+.ring .p{stroke:#000;stroke-dasharray:327;stroke-dashoffset:327;animation:ring 1.6s .3s ease forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:300 30px/1 'Archivo',sans-serif;font-stretch:125%}
+.ring small{display:block;font-size:10px;letter-spacing:.4px;margin-top:4px;font-stretch:100%}
+.ck{display:flex;gap:8px;align-items:center}
+.ck::before{content:"✓";width:20px;height:20px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.nc{font-size:11px;color:#777}
+.term{align-self:center;width:130px;height:64px;border-radius:12px;background:#1a1a1a;color:#9a9a9a;display:grid;place-items:end center;padding-bottom:8px;font-size:10.5px;position:relative;margin-top:34px}
+.term .card{position:absolute;width:72px;height:44px;border-radius:6px;background:linear-gradient(135deg,#555,#111);border:1px solid #777;left:29px;top:-42px;animation:tap 1.6s 1s ease both}
+@keyframes tap{0%{transform:translateY(-16px) rotate(-8deg);opacity:0}35%{opacity:1}70%{transform:translateY(20px) rotate(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+.ipx .ok,.m-ok{align-self:flex-start;background:var(--money);color:#fff;padding:7px 12px;border-radius:20px;font-weight:600;font-size:11.5px}
+.ipx .fee b{color:var(--money)}
+.bub{max-width:82%;padding:8px 11px;border-radius:14px}
+.bub.c{background:#f0f0f0;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.a{background:#000;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.pg{display:grid;grid-template-columns:92px minmax(0,1fr) 46px;gap:10px;align-items:center}
+.pg i{height:8px;background:#eee;border-radius:4px;position:relative;overflow:hidden}
+.pg i::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#000;animation:fill 1.3s .5s ease forwards}
+.pg b{text-align:right}
+@keyframes fill{to{width:100%}}
+/* checkout builder */
+.cko{display:flex;flex-direction:column;gap:16px;margin-top:4px}
+.cko .cl{display:block;font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.3px;text-transform:uppercase;color:#777;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:10px 14px;border:1px solid #cfcfcf;background:#fff;font-size:13px;transition:background .25s,color .25s,border-color .25s}
+.chips button:hover{border-color:#000}
+.chips button.on,.chips button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+.chips button:focus-visible{outline:2px solid #000;outline-offset:2px}
+#ckgo{align-self:flex-start;min-width:230px}
+.rcw{justify-self:center;display:flex;flex-direction:column;align-items:center}
+.rc.on .paid{opacity:0}.rc.paidon .paid{opacity:1}
+.rsms{margin-top:20px;max-width:310px;background:var(--money);color:#fff;padding:12px 16px;border-radius:18px 18px 4px 18px;font-size:13px;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.rsms.on{opacity:1;transform:none}
+/* tools: circles around a phone */
+.orb{max-width:1200px;margin:0 auto;padding:0 24px 100px;display:grid;grid-template-columns:minmax(0,1fr) 290px minmax(0,1fr);gap:40px;align-items:center}
+.orb-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;justify-items:center}
+.orb-b{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;width:124px}
+.orb-b span{width:86px;height:86px;border-radius:50%;background:#F2F2F2;display:grid;place-items:center;transition:background .3s,transform .3s,box-shadow .3s}
+.orb-b svg{width:34px;height:34px}
+.orb-b b{font:600 10.5px/1.3 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1px;text-transform:uppercase}
+.orb-b:hover span{transform:scale(1.06)}
+.orb-b[aria-pressed=true] span{background:#000;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transform:scale(1.1)}
+.orb-b[aria-pressed=true] svg{stroke:#fff}
+.orb-b:focus-visible span{outline:2px solid #000;outline-offset:3px}
+.orb-d{display:flex;flex-direction:column;align-items:center;gap:10px}
+.orb-ph{width:100%;aspect-ratio:9/18.5;background:#000;border-radius:44px;padding:11px;box-shadow:0 50px 80px -40px rgba(0,0,0,.6);animation:flt 6s ease-in-out infinite}
+.orb-sc{height:100%;background:#fff;border-radius:34px;padding:40px 16px 18px;display:flex;flex-direction:column;gap:9px;overflow:hidden;font:400 12px/1.4 'Archivo',Arial,sans-serif;letter-spacing:0;color:#111}
+.os-h{text-align:center;font:600 10px 'Archivo',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#888}
+.orb-sc h5{margin:0;font-size:17px;font-weight:600;line-height:1.2}
+.orb-sc p{margin:auto 0 0;font-size:11.5px;color:#666}
+.orb-sc a{font-size:12px;font-weight:600}
+.m-r{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid #eee;border-radius:8px;font-size:11.5px}
+.m-g{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.m-g span{border:1px solid #e3e3e3;padding:8px 0;text-align:center;border-radius:6px}
+.m-g .on{background:#000;color:#fff;border-color:#000}
+.m-k{background:#000;color:#fff;text-align:center;padding:11px;border-radius:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.m-big{font:300 34px/1 'Archivo',sans-serif;font-stretch:125%;padding:6px 0}
+.m-big small{display:block;font-size:11px;color:#777;margin-top:6px;font-stretch:100%}
+.m-b{max-width:82%;padding:8px 11px;border-radius:14px}.m-b.c{background:#f0f0f0}.m-b.a{background:#000;color:#fff;align-self:flex-end}
+.m-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden}.m-bar i{display:block;height:100%;background:#000;animation:wgrow 1s .4s ease both}
+.m-ph{display:grid;grid-template-columns:1fr 1fr;gap:5px}.m-ph span{aspect-ratio:1;background:linear-gradient(135deg,#e6e6e6,#bdbdbd);display:grid;place-items:end start;padding:6px;font-size:10px;border-radius:6px}.m-ph span:nth-child(even){background:linear-gradient(135deg,#4a4a4a,#111);color:#fff}
+.m-ch{display:flex;align-items:flex-end;gap:8px;height:110px;border-bottom:1px solid #111}.m-ch i{flex:1;background:#000;animation:grow .8s ease both;transform-origin:bottom}.m-ch i:last-child{background:var(--money)}
+.sw{width:34px;height:20px;border-radius:10px;background:#ccc;position:relative}.sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff}.sw.on{background:#000}.sw.on::after{left:17px}
+/* compare: money stack + columns */
+#cvsave{color:var(--mint)}
+.cash{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:380px;margin:20px auto 0;min-height:30px}
+.cash i{width:56px;height:28px;border-radius:4px;background:linear-gradient(135deg,#2fbf7f,#147a4f);border:1px solid #7fe0b2;position:relative;animation:bill .5s calc(var(--k)*.05s) both}
+.cash i::after{content:"$";position:absolute;inset:0;display:grid;place-items:center;color:#e6fff2;font:600 14px 'Archivo',sans-serif}
+@keyframes bill{from{opacity:0;transform:translateY(-26px) rotate(-8deg)}}
+.cv-bars{display:none}
+.vch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;height:290px;padding-top:6px}
+.vcol{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0}
+.vcol b{font:500 17px 'Archivo',sans-serif;white-space:nowrap}
+.vcol.me b{color:var(--money)}
+.vcol .col{position:relative;flex:1;width:min(96px,80%);border-bottom:1px solid #111}
+.vcol .col i{position:absolute;left:0;right:0;bottom:0;background:#d4d4d4;animation:grow .8s ease both;transform-origin:bottom}
+.vcol.vs .col i{background:#8a8a8a}.vcol.me .col i{background:#000}
+.vcol .col em{position:absolute;left:-6px;right:-6px;min-height:34px;border:2px dashed var(--money);background:rgba(14,159,110,.12);color:#0b7a55;font:600 11.5px/1.2 'Archivo',sans-serif;font-style:normal;display:grid;place-items:center;text-align:center;padding:4px;animation:grow .8s .35s ease both;transform-origin:bottom}
+.vcol small{font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.2px;text-transform:uppercase}
+@keyframes grow{from{transform:scaleY(0)}}
+/* pricing */
+.pr-sub{margin:0;color:#666;font-size:14px}
+.pr-vs{max-width:1100px;margin:34px auto 0;padding:0 24px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.pv{border:1px solid #ddd;padding:26px;display:flex;flex-direction:column;gap:12px}
+.pv .nm{font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase}
+.pv b{font:300 58px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-1px}
+.pv b::after{content:"/mo";font-size:14px;letter-spacing:.3px;margin-left:6px;font-stretch:100%}
+.pv .bar{height:10px;background:#eee}.pv .bar i{display:block;height:100%;width:var(--w);background:#9a9a9a;animation:wgrow 1.1s ease both}
+.pv.me{background:#000;color:#fff;border-color:#000}.pv.me .bar{background:#2a2a2a}.pv.me .bar i{background:var(--mint)}
+.pv small{font-size:13px;color:#777}.pv.me small{color:#bbb}
+.pv .btn{margin-top:auto;align-self:flex-start}
+@keyframes wgrow{from{width:0}}
+#pricing .wrap2{max-width:1100px;margin:14px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.pr-inc{border:1px solid #ddd;padding:26px}
+.pr-inc h3,.calc h3{margin:0 0 16px;font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px}
+.pr-inc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pr-inc li{display:flex;gap:10px;align-items:center;padding:11px 12px;background:#F4F4F4;font-size:13.5px}
+.pr-inc li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.pr-fine{margin:16px 0 0;font-size:13px;color:#555}
+.calc .row small{display:block;font-size:12px;color:#777}
+.tg{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #cfcfcf;background:#fff;cursor:pointer;transition:border-color .25s}
+.calc .tg input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:13px;background:#ccc;position:relative;flex:none;cursor:pointer;transition:background .25s;margin:0}
+.calc .tg input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .25s}
+.calc .tg input[type=checkbox]:checked{background:#000}.calc .tg input[type=checkbox]:checked::after{left:23px}
+.tg:has(input:checked){border-color:#000}
+.tg input:focus-visible{outline:2px solid #000;outline-offset:3px}
+.tg b{display:block;font-weight:600;font-size:14px}.tg small{font-size:12px;color:#777}
+@media(max-width:900px){.orb{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 0 60px}.orb-d{order:-1;max-width:270px;margin:0 auto;width:100%}.orb-c{display:flex;overflow-x:auto;gap:6px;padding:4px 16px 8px;justify-items:start}.orb-b{width:86px;flex:none}.orb-b span{width:64px;height:64px}.orb-b svg{width:26px;height:26px}.orb-b b{font-size:9px}}
+@media(max-width:860px){.pr-vs,#pricing .wrap2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ipx{aspect-ratio:auto;height:400px;padding:9px;border-radius:22px}.ipx-s{grid-template-columns:minmax(0,1fr);border-radius:15px}.ipx aside{display:none}.qa-dev{min-height:0}.vch{height:240px;gap:8px}.vcol b{font-size:13px}.vcol .col em{font-size:10px}.pr-inc ul{grid-template-columns:1fr}.pv b{font-size:46px}.cash i{width:44px;height:22px}}
+</style>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money=n=>'$'+n.toFixed(2);
+  // checkout ticket builder
+  const S=[['Volume full set',180],['Lash fill',75],['K-Facial',130]],A=[['Lash bath',15,1],['Brow tint',35,1],['Aftercare serum (retail)',28,0]];
+  const ck={s:0,a:[1,0,0],t:.2,dep:1,mem:0,gift:0,pay:'Visa •••• 4242 · Tap'};
+  const rc=$('rc');let lastTip=0;
+  const draw=re=>{
+    const rows=[[S[ck.s][0],S[ck.s][1]]];A.forEach((a,i)=>{if(ck.a[i])rows.push([a[0],a[1]])});
+    const sub=rows.reduce((t,r)=>t+r[1],0);
+    const svc=S[ck.s][1]+A.reduce((t,a,i)=>t+(ck.a[i]&&a[2]?a[1]:0),0);
+    const disc=ck.mem?Math.round(svc*10)/100:0,tip=Math.round((svc-disc)*ck.t*100)/100;lastTip=tip;
+    const tot=Math.max(0,sub-disc+tip-(ck.dep?50:0)-(ck.gift?25:0));
+    let h=rows.map(r=>`<div class="r"><span>${r[0]}</span><span>${money(r[1])}</span></div>`).join('');
+    h+=`<div class="r s"><span>Subtotal</span><span>${money(sub)}</span></div>`;
+    if(disc)h+=`<div class="r"><span>Member 10% off</span><span>−${money(disc)}</span></div>`;
+    h+=`<div class="r"><span>Tip ${Math.round(ck.t*100)}%</span><span>${money(tip)}</span></div>`;
+    if(ck.dep)h+=`<div class="r s"><span>Deposit paid online</span><span>−$50.00</span></div>`;
+    if(ck.gift)h+=`<div class="r s"><span>Gift card</span><span>−$25.00</span></div>`;
+    $('rlines').innerHTML=h;$('rtot').textContent=money(tot);$('rpay').textContent=ck.pay;$('ckgo').textContent='Charge '+money(tot);
+    $('rsms').classList.remove('on');rc.classList.remove('paidon');
+    if(re){rc.classList.remove('on');void rc.offsetWidth;rc.classList.add('on')}
+  };
+  const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn(b);draw(true)});
+  seg('cks',b=>{ck.s=+b.dataset.v;$('cks').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  seg('cka',b=>{const i=+b.dataset.v;ck.a[i]=ck.a[i]?0:1;b.setAttribute('aria-pressed',!!ck.a[i])});
+  seg('tipb',b=>{ck.t=+b.dataset.t;$('tipb').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  seg('ckx',b=>{const k=b.dataset.v;ck[k]=ck[k]?0:1;b.setAttribute('aria-pressed',!!ck[k])});
+  seg('ckp',b=>{ck.pay=b.dataset.v;$('ckp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('ckgo').addEventListener('click',()=>{rc.classList.add('on','paidon');$('rsms').textContent=`Receipt texted to Ava ✓ ${lastTip?'· $'+lastTip.toFixed(2)+' tip added to Priya\u2019s payroll':''} (sample)`;$('rsms').classList.add('on')});
+  draw(false);
+  // compare: columns and money stack
+  const N=['Cleo','Vagaro','Mangomint'],f=n=>'$'+Math.round(n).toLocaleString();
+  window.cvDraw=()=>{const L=window.cvLast;if(!L)return;const {C,o,d}=L,mx=Math.max(...C);
+    $('vch').innerHTML=C.map((c,i)=>`<div class="vcol${i===0?' me':''}${i===o?' vs':''}"><b>${f(c)}/mo</b><span class="col"><i style="height:${c/mx*100}%"></i>${i===0&&C[o]>c?`<em style="bottom:${c/mx*100}%;height:${(C[o]-c)/mx*100}%">Save ${f(C[o]-c)}/mo</em>`:''}</span><small>${N[i]}</small></div>`).join('');
+    const n=Math.max(1,Math.min(18,Math.round(Math.max(0,d)/500)));$('cash').innerHTML=Array.from({length:n},(_,k)=>`<i style="--k:${k}"></i>`).join('')};
+  window.cvDraw();
+}
+</script>
+<style>.rc .paid{top:118px;right:18px}</style>
+<style>
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.one{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}
+.one-t{display:grid;grid-template-columns:repeat(3,auto);gap:14px 18px}
+.one .o{display:flex;flex-direction:column;align-items:center;gap:7px;opacity:0;animation:oin .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.5s + var(--d))}
+.one .o i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:obob 4s ease-in-out infinite;animation-delay:var(--d)}
+.one .o em{font:600 10px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;font-style:normal;color:#eee}
+.one-ar{position:relative;width:clamp(50px,7vw,100px);height:2px;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.7))}
+.one-ar::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid #fff;border-right:0}
+.one-ar b{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 10px #3DDC97;animation:oflow 1.8s linear infinite}
+.one-app{position:relative;width:clamp(96px,10vw,128px);aspect-ratio:1;border-radius:28%;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;animation:oin .7s 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+.one-app span{font:700 clamp(18px,2vw,24px) 'Archivo',sans-serif;font-stretch:125%;letter-spacing:3px}
+.one-app small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#0E9F6E;font-weight:700}
+.one-app::before,.one-app::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #3DDC97;animation:opulse 2.4s 2.4s ease-out infinite;opacity:0}
+.one-app::after{animation-delay:3.6s}
+@keyframes oin{from{opacity:0;transform:translateY(14px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes obob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes oflow{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+@keyframes opulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+@media(max-width:600px){.one .o i{width:44px;height:44px}.one .o i svg{width:18px;height:18px}.one .o em{font-size:8px;letter-spacing:.8px}.one-t{gap:10px 10px}.one{gap:10px}.one-ar{width:34px}.one-app{width:80px}}
+@media(prefers-reduced-motion:reduce){.one .o,.one-app{opacity:1;animation:none}.one .o i,.one-ar b,.one-app::before,.one-app::after{animation:none}}
+</style>
+</body>
+</html>

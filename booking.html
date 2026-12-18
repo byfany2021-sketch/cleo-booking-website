@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleo Booking booking page</title>
+<meta name="claude:search" content="Sample client booking page made with Cleo Booking salon software. A client picks a location, a service, a provider and a time, sees the deposit and cancellation policy, enters details and gets a confirmation. Black-and-white minimal style with a sample lash and skin studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=Archivo:wdth,wght@62..125,300..700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0A0A0A;--mut:#6B6B6B;--line:#E6E6E6;--soft:#F5F5F3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 'Archivo',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2{margin:0;font-weight:300}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Chanel-style small text: light, airy, slightly tracked */
+body{font-weight:300;letter-spacing:.35px;line-height:1.65;color:#262626}
+p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacing:.4px}
+.ipad,.phone,.ticket,.chat,.pay,.scr{font-weight:400;letter-spacing:0}
+</style>
+</head>
+<body>
+
+<div style="height:6px;background:#000"></div>
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:0 auto;padding:22px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top .sal{display:flex;flex-direction:column;line-height:1.1}
+.top .sal b{font-family:'Fraunces',serif;font-weight:300;font-size:30px}
+.top .sal span{font-size:13px;color:var(--mut);letter-spacing:.06em}
+.top .back{margin-left:auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink)}
+.prog{max-width:1100px;margin:0 auto;padding:16px 20px 0;display:flex;gap:6px}
+.prog span{flex:1;height:2px;background:var(--line)}
+.prog span.on{background:var(--ink)}
+.sample{max-width:1100px;margin:8px auto 0;padding:0 20px;font-size:13px;color:var(--mut)}
+</style>
+<div class="top"><div class="in">
+  <div class="sal"><b>Maison Lash &amp; Skin</b><span>Sample studio · booking page</span></div>
+  <a class="back" href="index.html">Back to Cleo Booking</a>
+</div></div>
+<div class="prog" id="prog"><span></span><span></span><span></span><span></span><span></span></div>
+<p class="sample">This is a sample studio with made-up artists and prices. Nothing is booked or charged.</p>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+.step-t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+#title{font-family:'Archivo',Arial,sans-serif;font-stretch:125%;text-transform:uppercase;font-weight:600;letter-spacing:1.8px;font-size:clamp(22px,2.6vw,30px);margin:10px 0 26px;line-height:1.27}
+.list{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:18px 20px;min-height:64px}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt .m{display:flex;flex-direction:column;flex:1}
+.opt .m small{color:var(--mut);font-size:14px}
+.opt b{font-weight:500;white-space:nowrap}
+.av{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:22px;background:var(--soft)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scroll-snap-type:x mandatory}
+.days button{flex:0 0 74px;scroll-snap-align:start;border:1px solid var(--line);background:#fff;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.days button small{font-size:11px;letter-spacing:.14em;color:var(--mut)}
+.days button b{font-family:'Fraunces',serif;font-weight:300;font-size:24px}
+.days button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days button[aria-pressed=true] small{color:#bbb}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.times button{border:1px solid var(--line);background:#fff;min-height:48px}
+.times button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pol{border:1px solid var(--ink);padding:16px 18px;margin-bottom:20px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.wait{margin-top:14px;font-size:14px;color:var(--mut)}
+.wait button{border:0;background:none;text-decoration:underline;padding:0;font-size:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.06em;color:var(--mut)}
+form label.full{grid-column:1/-1}
+input,textarea{font:16px 'Jost',sans-serif;border:1px solid var(--line);padding:13px 14px;background:#fff;color:var(--ink);border-radius:0}
+input:focus,textarea:focus{border-color:var(--ink)}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--ink)!important}
+.chk input{width:20px;height:20px;accent-color:#0A0A0A}
+.nav{display:flex;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 22px;min-width:120px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:'Archivo',Arial,sans-serif;font-stretch:125%;font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:600}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+aside.sum{position:sticky;top:20px;border:1px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:12px}
+aside.sum .r{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+aside.sum .r span{color:var(--mut)}
+aside.sum .tot{display:flex;justify-content:space-between;align-items:baseline}
+aside.sum .tot b{font-family:'Fraunces',serif;font-weight:300;font-size:34px}
+.done{text-align:center;padding:30px 0}
+.done .ck{width:76px;height:76px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px}
+.sms{max-width:380px;margin:24px auto 0;text-align:left;background:var(--soft);padding:14px 16px;border-radius:16px 16px 16px 2px;font-size:15px}
+@media(max-width:860px){main{grid-template-columns:1fr}aside.sum{position:static}form{grid-template-columns:1fr}}
+</style>
+<main>
+  <section>
+    <span class="step-t" id="stept"></span>
+    <h1 id="title"></h1>
+    <div id="body"></div>
+    <div class="nav" id="nav"><button class="btn alt" id="back" type="button">Back</button><button class="btn" id="next" type="button">Continue</button></div>
+  </section>
+  <aside class="sum" id="sum" aria-live="polite"></aside>
+</main>
+
+<style>
+.pw{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.pw a{text-decoration:none;color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.pw b{font-weight:600;font-size:16px;letter-spacing:.32em;padding-left:.32em}
+.pw small{font-size:6px;letter-spacing:.9em;margin-top:4px;padding-left:.9em}
+</style>
+<div class="pw">Powered by <a href="index.html"><b>CLEO</b><small>BOOKING</small></a></div>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const LOC=[['Downtown','14 Main Street · open until 8 pm'],['Westside','220 Oak Avenue · open until 6 pm']];
+  const SVC=[['Classic full set','2 hr',150],['Volume full set','2 hr 15 min',180],['Lash fill','1 hr',85],['Lash lift & tint','1 hr',95],['Brow lamination','45 min',80],['Signature facial','1 hr 15 min',130]];
+  const PRO=[['Priya N.','Master lash artist','4.9',1.2,'Tomorrow 11:00'],['Dana L.','Senior lash artist','4.8',1,'Today 3:30'],['Mina P.','Esthetician','5.0',1.1,'Fri 10:00'],['Any available','First open time','',1,'Today 3:30']];
+  const S={step:0,loc:null,svc:null,pro:null,day:null,time:null};
+  const today=new Date();
+  const days=[...Array(10)].map((_,i)=>{const d=new Date(today);d.setDate(today.getDate()+i);return d});
+  const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  const price=()=>S.svc==null?0:Math.round(SVC[S.svc][2]*(S.pro==null?1:PRO[S.pro][3]));
+  const deposit=()=>Math.min(50,price());
+  const steps=['Location','Service','Provider','Time','Your details','Booked'];
+  const opt=(i,sel,inner)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${sel===i}">${inner}</button>`;
+  function times(){const d=days[S.day];if(!d)return[];const seed=d.getDate()+(S.pro||0);return['9:30','10:00','11:00','12:30','1:30','2:00','3:30','4:00','5:30'].filter((t,i)=>(i*7+seed)%3!==0)}
+  function render(){
+    const st=S.step;
+    $('prog').innerHTML=steps.slice(0,5).map((_,i)=>`<span class="${i<=Math.min(st,4)?'on':''}"></span>`).join('');
+    $('stept').textContent=st<5?`Step ${st+1} of 5 · ${steps[st]}`:'Confirmed';
+    let b='',t='';
+    if(st===0){t='Where would you like to come in?';b='<div class="list" data-k="loc">'+LOC.map((l,i)=>opt(i,S.loc,`<span class="m"><span>${l[0]}</span><small>${l[1]}</small></span>`)).join('')+'</div>'}
+    if(st===1){t='Choose a service';b='<div class="list" data-k="svc">'+SVC.map((s,i)=>opt(i,S.svc,`<span class="m"><span>${s[0]}</span><small>${s[1]}</small></span><b>from $${s[2]}</b>`)).join('')+'</div>'}
+    if(st===2){t='Choose your artist';b='<div class="list" data-k="pro">'+PRO.map((p,i)=>opt(i,S.pro,`<span class="av" aria-hidden="true">${p[0][0]}</span><span class="m"><span>${p[0]}</span><small>${p[1]}${p[2]?' · ★ '+p[2]:''} · next: ${p[4]}</small></span><b>$${Math.round(SVC[S.svc][2]*p[3])}</b>`)).join('')+'</div>'}
+    if(st===3){t='Pick a time';
+      b=`<div class="pol"><b style="font-weight:500">Before you pick</b><span>A $${deposit()} deposit is taken today and goes toward your service.</span><span>Free to cancel or move up to 24 hours before. Later than that, the deposit is kept.</span></div>`;
+      b+='<div class="days" data-k="day">'+days.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${S.day===i}" ${d.getDay()===1?'disabled':''}><small>${d.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()}</small><b>${d.getDate()}</b></button>`).join('')+'</div>';
+      const tl=times();
+      b+=S.day==null?'<p style="color:var(--mut)">Pick a day to see open times. Closed on Mondays.</p>':(tl.length?'<div class="times" data-k="time">'+tl.map(x=>`<button type="button" data-v="${x}" aria-pressed="${S.time===x}">${x}</button>`).join('')+'</div>':'')+'<p class="wait">Nothing that works? <button type="button" id="wl">Join the waitlist for this day</button></p>';}
+    if(st===4){t='Your details';b=`<form id="f" onsubmit="return false"><label>First name<input id="fn" autocomplete="given-name" required></label><label>Last name<input id="ln" autocomplete="family-name"></label><label>Mobile<input id="ph" type="tel" autocomplete="tel" required></label><label>Email<input id="em" type="email" autocomplete="email"></label><label class="full">Notes for your artist<textarea id="nt" rows="3" placeholder="Allergies, the look you want…"></textarea></label><label class="full">Photo of the look you want (optional)<input id="ph2" type="file" accept="image/*"></label><label class="full chk"><input type="checkbox" id="tx" checked> Text me reminders about this booking</label></form><p style="font-size:13px;color:var(--mut);margin-top:12px">In the real booking page the $${deposit()} deposit is paid here by card. This sample doesn't take payment.</p>`}
+    if(st===5){const n=($('fn')?.value||S.name||'there');t='You\u2019re booked.';b=`<div class="done"><div class="ck" aria-hidden="true">✓</div><p>${SVC[S.svc][0]} with ${PRO[S.pro][0]}<br>${fmt(days[S.day])} at ${S.time} · ${LOC[S.loc][0]}</p><div class="sms">Hi ${escapeHtml(S.name||'there')}! You're booked for ${SVC[S.svc][0]} with ${PRO[S.pro][0]} on ${fmt(days[S.day])} at ${S.time}. Reply C to confirm. — Maison Lash &amp; Skin</div><p style="margin-top:14px;font-size:13px;color:var(--mut)">This is the confirmation text a client would get. Nothing was sent.</p></div>`}
+    $('title').textContent=t;$('body').innerHTML=b;
+    $('back').style.visibility=st>0&&st<5?'visible':'hidden';
+    $('next').textContent=st===4?'Book appointment':st===5?'Book another':'Continue';
+    $('next').disabled=!ready();
+    // summary
+    const r=(k,v)=>`<div class="r"><span>${k}</span><b style="font-weight:500;text-align:right">${v}</b></div>`;
+    $('sum').innerHTML='<span class="step-t">Your booking</span>'+r('Location',S.loc==null?'—':LOC[S.loc][0])+r('Service',S.svc==null?'—':SVC[S.svc][0])+r('Artist',S.pro==null?'—':PRO[S.pro][0])+r('When',S.time?`${fmt(days[S.day])}, ${S.time}`:'—')+`<div class="tot"><span>Total</span><b>$${price()}</b></div>`+(S.svc!=null?`<span style="font-size:14px;color:var(--mut)">$${deposit()} deposit today · rest at the studio</span>`:'');
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function ready(){const st=S.step;return st===0?S.loc!=null:st===1?S.svc!=null:st===2?S.pro!=null:st===3?!!S.time:st===4?(($('fn')?.value||'').trim()&&($('ph')?.value||'').trim()):true}
+  $('body').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='wl'){b.parentElement.textContent='You\u2019re on the waitlist for this day. The studio will text you if a spot opens. (Sample only.)';return}
+    const k=b.closest('[data-k]')?.dataset.k;if(!k)return;
+    if(k==='time')S.time=b.dataset.v;else{S[k]=+b.dataset.i;if(k==='day')S.time=null;if(k==='pro'||k==='svc'){S.day=S.day;S.time=S.time}}
+    const y=scrollY;render();scrollTo(0,y);
+  });
+  $('body').addEventListener('input',()=>{$('next').disabled=!ready()});
+  $('next').addEventListener('click',()=>{if(S.step===4)S.name=$('fn').value.trim();if(S.step===5){Object.assign(S,{step:0,loc:null,svc:null,pro:null,day:null,time:null,name:''});render();return}if(ready()){S.step++;render();scrollTo(0,0)}});
+  $('back').addEventListener('click',()=>{if(S.step>0){S.step--;render()}});
+  render();
+}
+</script>
+</body>
+</html>
