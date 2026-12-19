@@ -2123,9 +2123,9 @@ window.cvDraw=function(){o();up()};up();})();
 var tpl=document.querySelector('.tpl'),ds=document.getElementById('ds');if(!tpl||!ds)return;
 var FONTS={Modern:["'Archivo',sans-serif","'Archivo',sans-serif","125%",600],Elegant:["'Cormorant Garamond',serif","'Jost',sans-serif","100%",600],Luxe:["'Bodoni Moda',serif","'Jost',sans-serif","100%",600],Classic:["'Lora',serif","'Lora',serif","100%",600],Friendly:["'Nunito',sans-serif","'Nunito',sans-serif","100%",800],Bold:["'Montserrat',sans-serif","'Montserrat',sans-serif","100%",800],Chic:["'Italiana',serif","'Jost',sans-serif","100%",400]};
 var BG={White:['#FFFFFF','#111111'],Cream:['#F7F2EA','#1d1a17'],'Light gray':['#F2F2F2','#111111'],'Brand tint':[null,'#111111'],Dark:['#141414','#F5F5F5']};
-var COLORS=['#111111','#C9798F','#B08D57','#6F8F7E','#2B4A6F','#E2725B','#7A5CC9'];
+var COLORS=['#111111','#C99AA0','#B08D57','#6F8F7E','#2B4A6F','#C27D63','#6B5444'];
 var CORN={Sharp:[0,0],Rounded:[8,8],'Extra round':[14,999]};
-var LOOKS={Standard:['#111111','White','Modern','Sharp','Wordmark'],Blush:['#C9798F','Cream','Elegant','Extra round','Script'],Minimal:['#111111','White','Chic','Sharp','Wordmark'],'Luxe night':['#C9A96E','Dark','Luxe','Sharp','Monogram'],Spa:['#6F8F7E','Cream','Classic','Rounded','Script'],Studio:['#2B4A6F','Light gray','Bold','Rounded','Wordmark'],Playful:['#E2725B','Cream','Friendly','Extra round','Monogram']};
+var LOOKS={Standard:['#111111','White','Modern','Sharp','Wordmark'],Blush:['#C99AA0','Cream','Elegant','Extra round','Script'],Minimal:['#111111','White','Chic','Sharp','Wordmark'],'Luxe night':['#C9A96E','Dark','Luxe','Sharp','Monogram'],Spa:['#6F8F7E','Cream','Classic','Rounded','Script'],Studio:['#2B4A6F','Light gray','Bold','Rounded','Wordmark'],Playful:['#C27D63','Cream','Friendly','Extra round','Monogram']};
 var st={look:'Standard',color:'#111111',font:'Modern',bg:'White',corner:'Sharp',logo:'Wordmark',img:null};
 function lum(h){h=h.replace('#','');var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (0.299*r+0.587*g+0.114*b)/255}
 function logoHTML(){if(st.logo==='Upload'&&st.img)return '<img src="'+st.img+'" alt="Your logo">';
@@ -2145,7 +2145,7 @@ function btn(k,v,html,cls){var b=document.createElement('button');b.type='button
 var O={};ds.querySelectorAll('.ds-o').forEach(function(o){O[o.dataset.k]=o});
 Object.keys(LOOKS).forEach(function(n){O.look.appendChild(btn('look',n,n))});
 COLORS.forEach(function(c){var b=btn('color',c,'','sw');b.style.background=c;b.setAttribute('aria-label','Color '+c);O.color.appendChild(b)});
-var cl=document.createElement('label');cl.className='sw';cl.title='Your own color';cl.innerHTML='<input type="color" value="#C9798F" aria-label="Your own color">';cl.querySelector('input').oninput=function(e){st.color=e.target.value;st.look='';apply()};O.color.appendChild(cl);
+var cl=document.createElement('label');cl.className='sw';cl.title='Your own color';cl.innerHTML='<input type="color" value="#C99AA0" aria-label="Your own color">';cl.querySelector('input').oninput=function(e){st.color=e.target.value;st.look='';apply()};O.color.appendChild(cl);
 Object.keys(FONTS).forEach(function(n){var b=btn('font',n,'<b>Aa</b>'+n,'fb');b.querySelector('b').style.fontFamily=FONTS[n][0];O.font.appendChild(b)});
 ['Wordmark','Script','Monogram'].forEach(function(n){O.logo.appendChild(btn('logo',n,n))});
 var up=document.createElement('label');up.className='up';up.innerHTML='Upload your logo<input type="file" accept="image/*">';
