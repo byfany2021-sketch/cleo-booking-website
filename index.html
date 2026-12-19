@@ -2344,6 +2344,73 @@ function sync(){var r=[].slice.call(document.querySelectorAll('#calc .row'));r.f
 if(ot&&oa){ot.addEventListener('change',sync);oa.addEventListener('change',sync);sync()}
 })();
 </script>
+<style id="m1s">
+/* mobile one-screen v2 */
+.mf-btn{display:none}
+@media(max-width:860px){
+#ask,.love,#booking,#tools,#templates,.why,#pricing{padding-top:40px!important;padding-bottom:40px!important}
+section .sec-hd,section .intro,section .pr-hd{margin-bottom:18px!important}
+#ask h2.up,.love h2.up,#hero h2.up,#booking h2.up,#tools h2.up,#templates h2.up,.why h2.up,#pricing h2.up{font-size:19px!important;line-height:1.25!important;letter-spacing:2px!important}
+section .eb{margin-bottom:8px!important}
+.mo-btn{margin:8px auto 0!important;width:26px!important;height:26px!important}
+/* ask */
+#ask .ipx{height:230px!important}
+#ask .qa-dev{padding:12px 8px!important}
+#ask .qa-in{gap:14px!important}
+#ask .qa-q button,#ask .qa-q>*{min-height:0!important;padding:10px 12px!important}
+#ask .qa-a{padding:16px 18px!important;min-height:0!important;gap:8px!important}
+#ask .qa-a b,#ask .qa-a .big,#ask .qa-a strong{font-size:38px!important}
+/* love */
+.love-g div{padding:16px 14px!important;gap:6px!important}
+.love-g h4{font-size:10.5px!important}
+.love-g p{font-size:12px!important;line-height:1.45!important}
+.love-qw{margin-top:12px!important}
+.love-qw .love-q{padding:16px 18px!important;font-size:15px!important;line-height:1.5!important}
+/* hero app demo */
+#hero .hs{height:500px!important;min-height:0!important}
+#hero .cap2{padding:18px 16px!important;gap:10px!important}
+#hero .cap2 .eb,#hero .cap2 h2{display:none!important}
+/* booking: phone only */
+#booking .bk-stage{transform:scale(.78)!important;margin-bottom:-120px!important}
+/* tools */
+#tools .orb-d{max-width:158px!important}
+#tools .orb-sc{padding:26px 10px 12px!important;font-size:10px!important;gap:6px!important}
+#tools .orb-c{flex-wrap:nowrap!important;display:flex!important;overflow-x:auto!important;gap:2px!important;padding-top:0!important;padding-bottom:2px!important}
+#tools .orb-b{width:66px!important;gap:5px!important}
+#tools .orb-b span{width:46px!important;height:46px!important}
+#tools .orb-b svg{width:20px!important;height:20px!important}
+#tools .orb-b b{font-size:8px!important;letter-spacing:.6px!important}
+#tools .orb{gap:10px!important;padding-bottom:0!important}
+#tools .intro{padding-top:0!important;margin-bottom:14px!important}
+#compare{padding-bottom:36px!important}
+#compare .sbs{margin-top:22px!important;text-align:center}
+#compare .why{margin-top:10px!important;padding-top:20px!important}
+#compare .why .sec-hd{margin-bottom:8px!important}
+/* templates */
+#templates .tp,#templates .tpl-g>*{max-height:300px}
+#templates .tpl-g{transform:scale(.88);transform-origin:top left;margin-bottom:-40px}
+/* compare: full table and "six things" behind buttons */
+#compare #sbs .fold:not(.open){max-height:0!important}
+#compare #sbs .fold:not(.open)::after{display:none}
+.mfold:not(.open){display:none!important}
+.mf-btn{display:flex;all:unset;box-sizing:border-box;margin:6px auto 0;padding:12px 20px;border:1px solid #111;font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2px;text-transform:uppercase;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;width:fit-content}
+.mf-btn::after{content:"+";font-weight:400;font-size:15px;transition:transform .3s}
+.mf-btn[aria-expanded=true]::after{transform:rotate(45deg)}
+/* pricing */
+#pricing .calc .row{padding:9px 0!important}
+#pricing .stp button{width:34px!important;height:34px!important}
+#pricing .tot{padding-top:10px!important}
+}
+</style>
+<script>
+(function(){
+ var mq=matchMedia('(max-width:860px)');
+ function mf(el,label){if(!el||el.classList.contains('mfold'))return;el.classList.add('mfold');var b=document.createElement('button');b.className='mf-btn';b.type='button';b.textContent=label;b.setAttribute('aria-expanded','false');el.parentNode.insertBefore(b,el);b.onclick=function(){var o=el.classList.toggle('open');b.setAttribute('aria-expanded',o)}}
+ mf(document.querySelector('.why .why-g, .why-g'),'Six reasons owners switch');
+ mf(document.querySelector('.love-qw'),'What owners say');
+ if(mq.matches){var t=document.querySelector('#booking .bk-tabs button[data-v="phone"]');t&&t.click();}
+})();
+</script>
 </body>
 
 
