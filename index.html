@@ -480,6 +480,40 @@ section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;w
  .bk-stage{transform:scale(.86);transform-origin:top center;margin-bottom:-70px}
  .orb-d{max-width:230px!important}.orb-ph{aspect-ratio:9/13!important}.orb .orb-d .cap,.orb-d>small{display:none}
 }
+
+/* one-screen mobile: tabs for calculator + pricing */
+.mtabs{display:none}
+@media(max-width:860px){
+ .mtabs{display:flex;gap:0;margin:0 0 0;border-bottom:1px solid #e5e5e5;background:#fff;position:relative;z-index:2}
+ .mtabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:14px 6px;font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;color:#999;border-bottom:2px solid transparent}
+ .mtabs button.on{color:#111;border-bottom-color:#111}
+ .mt-pane:not(.on){display:none!important}
+ #compare .cv-top{padding:40px 16px 36px}
+ #compare .cv-vs{margin-top:14px}
+ #compare .cv-big{margin-top:14px;padding-top:26px}
+ #compare .cv-big b{font-size:44px;margin:6px 0 4px}
+ #compare .cash{min-height:0;margin-top:10px}
+ #compare .cash i{width:26px!important;height:26px!important}
+ #compare .cv-body{margin-top:-16px}
+ #compare .cv-in{border-bottom:0}#compare .cv-in>h3,#compare .cv-out>h3{display:none}
+ #compare .vch{height:250px!important}
+ #compare .cv-hint{margin-top:2px}
+ #pricing .pr-hd{gap:6px}
+ #pricing .wrap2{margin-top:18px}
+ #pricing .calc{gap:8px;padding:16px!important}
+ #pricing .calc .row{padding-bottom:8px}
+ #pricing .calc .row small,#pricing .calc .tg small{font-size:10.5px}
+ #pricing .calc .tg{padding:10px 12px!important}
+ #pricing .calc .tot b{font-size:38px}
+ #pricing .calc h3{display:none}
+ #pricing .calc .row.off{display:none}
+ #pricing .pr-inc{border:0;padding:16px!important}
+ #pricing .pr-inc h3{display:none}
+ #pricing .pr-inc .fold{max-height:none!important}#pricing .pr-inc .fold::after,#pricing .pr-inc .fold-btn{display:none}
+ #pricing .pr-inc ul{grid-template-columns:1fr 1fr!important;gap:6px!important}
+ #pricing .pr-inc li{min-height:0!important;padding:10px!important;font-size:12px!important;flex-direction:row!important;align-items:center!important;gap:8px}
+ #pricing .pr-inc li::before{width:18px!important;height:18px!important;font-size:10px!important}
+}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -2292,6 +2326,22 @@ M.forEach(function(m){var sec=document.querySelector(m[0]);if(!sec)return;var el
  var b=document.createElement('button');b.type='button';b.className='mo-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Show more');b.textContent='+';w.appendChild(b);
  if(h)h.insertAdjacentElement('afterend',w);else sec.insertBefore(w,sec.firstChild);
  b.onclick=function(){var o=!sec.classList.contains('more-on');sec.classList.toggle('more-on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Show less':'Show more')}});
+})();
+</script>
+<script>
+(function(){
+function tabs(container,panes,labels){if(!container)return;var bar=document.createElement('div');bar.className='mtabs';bar.setAttribute('role','tablist');
+ panes.forEach(function(p,i){if(!p)return;p.classList.add('mt-pane');if(i===0)p.classList.add('on');var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=labels[i];if(i===0)b.classList.add('on');
+  b.onclick=function(){panes.forEach(function(q,k){q&&q.classList.toggle('on',k===i)});[].forEach.call(bar.children,function(x,k){x.classList.toggle('on',k===i)})};bar.appendChild(b)});
+ container.insertBefore(bar,container.firstChild);return bar}
+var body=document.querySelector('#compare .cv-body');if(body){var t=tabs(body,[body.querySelector('.cv-in'),body.querySelector('.cv-out')],['Your salon','Per month']);
+ /* after changing inputs on phone, nudge: show a small "See results" pulse on tab 2 */
+ body.querySelector('.cv-in').addEventListener('click',function(e){if(e.target.closest('button')&&t){var b2=t.children[1];b2.style.color='#A8823F';setTimeout(function(){b2.style.color=''},900)}})}
+var w=document.querySelector('#pricing .wrap2');if(w){tabs(w,[w.querySelector('.calc'),w.querySelector('.pr-inc')],['Build your plan','What\'s included']);w.style.position='relative'}
+/* hide minutes/texts rows when their switch is off */
+var ot=document.getElementById('ot'),oa=document.getElementById('oa');
+function sync(){var r=[].slice.call(document.querySelectorAll('#calc .row'));r.forEach(function(x){var o=x.querySelector('output');if(!o)return;if(o.id==='ox')x.classList.toggle('off',!ot.checked);if(o.id==='om')x.classList.toggle('off',!oa.checked)})}
+if(ot&&oa){ot.addEventListener('change',sync);oa.addEventListener('change',sync);sync()}
 })();
 </script>
 </body>
