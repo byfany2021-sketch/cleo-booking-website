@@ -270,6 +270,36 @@ section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;w
 .pv .btn{margin-top:auto;align-self:flex-start}
 .pv-src{max-width:1100px;margin:10px auto 0;padding:0 24px;font-size:11px;color:#999}
 .pv{transition:transform .35s,box-shadow .35s}.pv:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+
+/* side-by-side table */
+.sbs{max-width:1100px;margin:40px auto 0;padding:0 24px}
+.sbs h3{margin:0 0 16px;font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px}
+.sbs-w{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sbs table{width:100%;min-width:680px;border-collapse:collapse;font:400 13px/1.4 'Archivo',sans-serif;table-layout:fixed}
+.sbs th,.sbs td{padding:13px 16px;text-align:left;border-bottom:1px solid #EAEAEA;vertical-align:middle}
+.sbs thead th{position:sticky;top:0;background:#fff;height:64px;border-bottom:1px solid #111;z-index:1}
+.sbs thead th:first-child{width:26%}
+.sbs thead th img{height:18px;width:auto;display:block}
+.sbs .me{background:#000;color:#fff}
+.sbs thead th.me{background:#000}
+.sbs-lg{font:600 17px 'Jost',sans-serif;letter-spacing:.3em;color:#fff}
+.sbs tbody th{font-weight:400;color:#666}
+.sbs tr.g th{padding:22px 16px 8px;font:600 9.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase;color:#111;border-bottom:1px solid #111;background:#fff}
+.sbs tbody td.me{border-bottom-color:rgba(255,255,255,.12)}
+.sbs tr.tot th,.sbs tr.tot td{height:auto;padding:16px;font:300 26px/1 'Archivo',sans-serif;font-stretch:125%;border-bottom:1px solid #111;position:static}
+.sbs tr.tot th{font:600 9.5px/1.4 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase;color:#111}
+.sbs tr.tot th small{display:block;font:400 11px 'Archivo',sans-serif;letter-spacing:0;text-transform:none;color:#888;margin-top:4px}
+.sbs tr.tot td.me{color:#E9D7B8}
+.sbs tr.tot td small{font-size:12px;letter-spacing:0;color:#999;margin-left:2px}
+.sbs .sok,.sbs .sno{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;vertical-align:1px;font-style:normal;flex:none;position:relative;top:-2px}
+.sbs .sok{background:radial-gradient(circle at 32% 28%,#fff 0 22%,#F4F6FC 45%,#E6E9F6 75%,#F6DDE6 100%);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(0,0,0,.1),0 2px 5px rgba(120,130,170,.35)}
+.sbs .sok::after{content:"✓";font-size:10px;font-weight:700;color:#111}
+.sbs .sno{border:1px solid #ccc}
+.sbs .sno::after{content:"";width:8px;height:1px;background:#aaa}
+.sbs .add{display:inline-block;padding:3px 9px;border-radius:999px;background:#F3F1EE;color:#7a5a24;font-size:12px;font-weight:500}
+.sbs tbody tr:not(.g):hover td,.sbs tbody tr:not(.g):hover th{background:#FAFAF8}
+.sbs tbody tr:not(.g):hover td.me{background:#111}
+@media(max-width:700px){.sbs{padding:0 0 0 16px}.sbs th,.sbs td{padding:11px 12px;font-size:12px}.sbs tbody th,.sbs thead th:first-child{position:sticky;left:0;background:#fff;z-index:2}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -1284,9 +1314,17 @@ go('calendar');
 <section id="pricing">
   <div class="pr-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Pricing</span><h2 class="up">One plan. Everything in it.</h2><p class="pr-sub">Starting price a month</p></div>
   <div class="pr-vs">
-    <div class="pv me"><span class="pv-lg"><span class="pv-w">CLE<span class="bo" aria-hidden="true">O</span></span><small>Booking</small></span><span class="nm vh">Cleo Booking</span><b>$15</b><span class="bar"><i style="--w:12.5%"></i></span><small>Every tool included · 1 location, 1 active staff</small><ul class="pv-r"><li><span>Payroll</span><em class=ok>Included</em></li><li><span>Forms &amp; waivers</span><em class=ok>Included</em></li><li><span>Text marketing</span><em class=ok>Included</em></li><li><span>AI receptionist</span><em>$49</em></li><li><span>Card processing</span><em>0% added</em></li><li><span>Look</span><em>Calm black and white, your logo first</em></li></ul><a class="btn" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
-    <div class="pv"><span class="pv-lg"><img src="assets/vagaro-logo.svg" alt="Vagaro" height="22"></span><b>$30</b><span class="bar"><i style="--w:25%"></i></span><small>1 calendar · payroll and forms extra</small><ul class="pv-r"><li><span>Payroll</span><em>+$34 + $5/staff</em></li><li><span>Forms &amp; waivers</span><em>+$10</em></li><li><span>Text marketing</span><em>+$20</em></li><li><span>AI receptionist</span><em>Not in plan</em></li><li><span>Card processing</span><em>2.2% + 19¢</em></li><li><span>Look</span><em>Vagaro marketplace branding</em></li></ul></div>
-    <div class="pv"><span class="pv-lg"><img src="assets/mangomint-logo.svg" alt="Mangomint" height="20"></span><b>$120</b><span class="bar"><i style="--w:100%"></i></span><small>Per location · payroll extra</small><ul class="pv-r"><li><span>Payroll</span><em>+$50 + $8/staff</em></li><li><span>Forms &amp; waivers</span><em class=ok>Included</em></li><li><span>Text marketing</span><em>+$30</em></li><li><span>AI receptionist</span><em>+$370</em></li><li><span>Card processing</span><em>2.45% + 15¢</em></li><li><span>Look</span><em>Soft colors, Mangomint style</em></li></ul></div>
+    <div class="pv me"><span class="pv-lg"><span class="pv-w">CLE<span class="bo" aria-hidden="true">O</span></span><small>Booking</small></span><span class="nm vh">Cleo Booking</span><b>$15</b><span class="bar"><i style="--w:12.5%"></i></span><small>Every tool included · 1 location, 1 active staff</small><a class="btn" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
+    <div class="pv"><span class="pv-lg"><img src="assets/vagaro-logo.svg" alt="Vagaro" height="22"></span><b>$30</b><span class="bar"><i style="--w:25%"></i></span><small>1 calendar · payroll and forms extra</small></div>
+    <div class="pv"><span class="pv-lg"><img src="assets/mangomint-logo.svg" alt="Mangomint" height="20"></span><b>$120</b><span class="bar"><i style="--w:100%"></i></span><small>Per location · payroll extra</small></div>
+  </div>
+  <div class="sbs" id="sbs">
+    <h3 class="up">Side by side</h3>
+    <div class="sbs-w"><table>
+      <thead><tr><th><span class="vh">Item</span></th><th class="me"><span class="sbs-lg">CLE<span class="bo" aria-hidden="true">O</span></span></th><th><img src="assets/vagaro-logo.svg" alt="Vagaro" height="18"></th><th><img src="assets/mangomint-logo.svg" alt="Mangomint" height="17"></th></tr>
+      <tr class="tot"><th>Your salon a month<small id="sbsq">4 staff · $20k card sales</small></th><td class="me" id="sbs0">—</td><td id="sbs1">—</td><td id="sbs2">—</td></tr></thead>
+      <tbody><tr class="g"><th colspan="4">Price</th></tr><tr><th>Starting price</th><td class="me">$15 · 1 location, 1 staff</td><td>$30 · 1 calendar</td><td>$120 per location</td></tr><tr><th>Each extra staff</th><td class="me">$10 · inactive staff free</td><td>$10 per calendar</td><td>$10 per user, front desk too</td></tr><tr><th>Extra location</th><td class="me">$29</td><td>Custom quote</td><td>$120</td></tr><tr class="g"><th colspan="4">Included tools</th></tr><tr><th>Payroll</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$34 + $5/employee</span></td><td><span class="add">+$50 + $8/worker</span></td></tr><tr><th>Forms &amp; waivers</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$10</span></td><td><i class="sok" aria-hidden="true"></i>Included</td></tr><tr><th>Text marketing</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$20 and up</span></td><td><span class="add">+$30 and up</span></td></tr><tr><th>Business phone line</th><td class="me">$15 · 100 texts &amp; calls</td><td><i class="sno" aria-hidden="true"></i>Not listed</td><td><span class="add">+$70 per line</span></td></tr><tr><th>AI receptionist</th><td class="me">$49 · 150 min</td><td><i class="sno" aria-hidden="true"></i>Not listed</td><td><span class="add">+$300 and up</span></td></tr><tr class="g"><th colspan="4">Card fees</th></tr><tr><th>In-person cards</th><td class="me">0% added · interchange + 8¢</td><td>2.2% + 19¢</td><td>2.45% + 15¢</td></tr><tr><th>Online cards</th><td class="me">interchange + 15¢</td><td>3.5% + 15¢</td><td>2.9% + 30¢</td></tr><tr class="g"><th colspan="4">Design</th></tr><tr><th>Look and feel</th><td class="me">Calm black and white, your logo first</td><td>Vagaro marketplace branding</td><td>Soft colors, Mangomint style</td></tr><tr><th>Client marketplace</th><td class="me">Not yet</td><td><i class="sok" aria-hidden="true"></i>Included</td><td><i class="sno" aria-hidden="true"></i>Not listed</td></tr><tr><th>App-store app</th><td class="me">Browser app · store app coming</td><td><i class="sok" aria-hidden="true"></i>Included</td><td><i class="sok" aria-hidden="true"></i>Included</td></tr><tr class="g"><th colspan="4">Terms</th></tr><tr><th>Contract · trial</th><td class="me">None · 30 days, no card</td><td>None · free trial</td><td>None · trial account</td></tr></tbody>
+    </table></div>
   </div>
   <p class="pv-src">Add-on prices from each company's public pricing pages, December 2026. Vagaro and Mangomint are trademarks of their owners.</p>
   <div class="wrap2">
@@ -2016,6 +2054,12 @@ window.cvDraw=function(){orig();var L=window.cvLast;if(!L)return;
 document.addEventListener('click',function(){vch.querySelectorAll('.vcol.tip').forEach(function(x){x.classList.remove('tip')})});
 var started=false;if('IntersectionObserver'in window){prev=0;$('cvsave').textContent='$0';var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;io.disconnect();prev=0;window.cvDraw()}},{threshold:.4});io.observe(big)}else window.cvDraw();
 })();
+</script>
+<script>
+(function(){var f=function(n){return '$'+Math.round(n).toLocaleString()};var o=window.cvDraw;if(!o)return;
+function up(){var L=window.cvLast;if(!L)return;[0,1,2].forEach(function(i){var e=document.getElementById('sbs'+i);if(e)e.innerHTML=f(L.C[i])+'<small>/mo</small>'});
+ var st=document.getElementById('cvs'),v=document.querySelector('#cvv .on');var q=document.getElementById('sbsq');if(q&&st&&v)q.textContent=st.textContent+' · '+v.textContent+' card sales · set it in the calculator above'}
+window.cvDraw=function(){o();up()};up();})();
 </script>
 </body>
 
