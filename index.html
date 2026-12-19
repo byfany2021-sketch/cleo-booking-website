@@ -120,6 +120,24 @@ section.lux .one .o em{white-space:nowrap}
 .nt i{background:var(--bub)!important;box-shadow:inset 0 0 0 1px #fff,0 3px 8px rgba(120,130,160,.35)}
 .nt i svg{stroke:#111!important;color:#111}
 @media(max-width:600px){.mg-new{width:92px!important;height:92px!important}.mg-new b{font-size:15px}}
+
+/* bubble animations */
+@keyframes bb-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes bb-hue{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(40deg)}}
+@keyframes bb-rise{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translate(var(--dx),-115%) scale(1);opacity:0}}
+@keyframes bb-pop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.orb-b span{animation:bb-float 4.5s ease-in-out infinite,bb-hue 7s ease-in-out infinite}
+.orb-c .orb-b:nth-child(2n) span{animation-delay:-1.5s,-2s}.orb-c .orb-b:nth-child(3n) span{animation-delay:-3s,-4s}
+
+section.lux .one-app{animation:bb-float 5s ease-in-out infinite,bb-hue 8s ease-in-out infinite!important;opacity:1!important}
+.mg-new{animation:bb-float 4s ease-in-out infinite,bb-hue 6s ease-in-out infinite!important}
+.bu-i{animation:bb-hue 6s ease-in-out infinite}
+.pr-inc li::before{transform:scale(0)}
+.pr-inc.bb-in li::before{animation:bb-pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+.pr-inc.bb-in li:nth-child(n)::before{animation-delay:calc(var(--i,0)*70ms)}
+.bb-amb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bb-amb i{position:absolute;bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;background:var(--bubd);background-color:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);animation:bb-rise var(--t) linear infinite;animation-delay:var(--dl)}
+@media(prefers-reduced-motion:reduce){.orb-b span,section.lux .one-app,.mg-new,.bu-i,.bb-amb i,.pr-inc.bb-in li::before{animation:none!important}.pr-inc li::before{transform:none}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -1834,6 +1852,17 @@ const ol=document.querySelector('#switching ol'),mg=document.querySelector('#swi
 @media(prefers-reduced-motion:reduce){#cvsave{animation:none}}
 </style>
 <script>(function(){var d=document.getElementById('desk');if(!d)return;function set(k){d.classList.toggle('out',k==='out');d.querySelectorAll('.dk-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)})}d.addEventListener('click',function(e){var b=e.target.closest('.dk-tabs button');set(b?b.dataset.k:(d.classList.contains('out')?'in':'out'))})})();</script>
+<script>
+(function(){
+var inc=document.querySelector('.pr-inc');if(inc){inc.querySelectorAll('li').forEach(function(l,i){l.style.setProperty('--i',i)});
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){inc.classList.add('bb-in');io.disconnect()}})},{threshold:.3});io.observe(inc)}else inc.classList.add('bb-in')}
+['.cv-top','#switching','section.lux'].forEach(function(q){var h=document.querySelector(q);if(!h)return;if(getComputedStyle(h).position==='static')h.style.position='relative';
+var a=document.createElement('div');a.className='bb-amb';a.setAttribute('aria-hidden','true');
+for(var k=0;k<(q==='section.lux'?6:9);k++){var b=document.createElement('i');var r=Math.random;
+b.style.cssText='left:'+(4+r()*92)+'%;--s:'+(8+r()*26).toFixed(0)+'px;--t:'+(9+r()*9).toFixed(1)+'s;--dl:-'+(r()*14).toFixed(1)+'s;--dx:'+((r()-.5)*60).toFixed(0)+'px';a.appendChild(b)}
+h.insertBefore(a,h.firstChild);[].forEach.call(h.children,function(c){if(c!==a&&getComputedStyle(c).position==='static'){c.style.position='relative';c.style.zIndex=1}})});
+})();
+</script>
 </body>
 
 
