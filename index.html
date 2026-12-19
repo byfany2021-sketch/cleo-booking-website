@@ -26,12 +26,18 @@ p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacin
 .ipad,.phone,.ticket,.chat,.pay,.scr{font-weight:400;letter-spacing:0}
 
 @media(min-width:861px){
-section.lux{max-width:1200px;margin:28px auto 0;min-height:600px;height:600px}
-section.lux .nt{left:auto;right:40px;top:36px;width:290px}section.lux .nt small{text-align:right;color:#444}
-section.lux .tx{max-width:none;padding:0 44px 44px 44px;margin:0}
-section.lux .bg{object-position:100% 60%;animation:none}
+section.lux{max-width:none;margin:0;height:660px;min-height:0}
+section.lux .hp{position:absolute;inset:0;overflow:hidden}
+section.lux .bg{position:absolute;inset:auto;top:0;height:100%;width:auto;max-width:none;left:calc(min(50% + 560px, 100% - 60px) - 1962px);object-fit:fill;animation:none;transform:none}
+section.lux .tx{max-width:1200px;margin:0 auto;padding:0 44px 48px}
+section.lux .nt{left:auto;right:calc(max(50% - 600px, 0px) + 44px);top:40px;width:290px}
+section.lux .nt small{text-align:right;color:#444}
 }
-@media(min-width:861px) and (max-width:1260px){section.lux{margin:20px 30px 0}section.lux .one-ar,section.lux .one-app{display:none}}
+@media(min-width:861px) and (max-width:1260px){
+section.lux{height:560px}
+section.lux .bg{left:calc(min(50% + 560px, 100% - 44px) - 1665px)}
+section.lux .one-ar,section.lux .one-app{display:none}
+}
 </style>
 </head>
 <body>
@@ -188,7 +194,7 @@ header.slim nav{display:none}
 @media(max-width:760px){.bnr{height:auto;background:#EEEEEE}.bnr img{position:relative;height:64vw;object-position:80% center}.bnr .tx{padding:28px 20px 40px;align-items:center;text-align:center}.bnr p{margin:0 auto 10px}.bnr .bt{justify-content:center}}
 </style>
 <section class="lux" aria-label="Cleo Booking">
-  <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-model.jpg"><img class="bg" src="assets/hero-wide.jpg" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
+  <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-model.jpg"><img class="bg" src="assets/hero-full.jpg" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
   <div class="nt" aria-hidden="true">
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>New booking</b>Ava M. · Volume full set · Sat 11:00</span></div>
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Paid $184</b>Tip added to Priya's payroll</span></div>
