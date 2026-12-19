@@ -141,6 +141,26 @@ section.lux .one-app{animation:bb-float 5s ease-in-out infinite,bb-hue 8s ease-i
 
 .lg .one b .bo,.lg .bo{font-size:1em;letter-spacing:inherit;display:inline-block;position:relative;color:transparent}
 .lg .bo::before{content:"";position:absolute;left:-.04em;top:50%;width:.86em;height:.86em;transform:translateY(-50%);border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(40,40,60,.22),0 2px 6px rgba(120,130,160,.25);background:url(assets/bubble.svg) center/contain no-repeat;animation:bb-hue 6s ease-in-out infinite}
+
+/* big transparent bubble in gallery header */
+@keyframes bbm-float{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-6px) scale(1.02,.98)}50%{transform:translateY(-10px) scale(.98,1.02)}75%{transform:translateY(-4px) scale(1.01,.99)}}
+@keyframes bbm-spin{to{transform:rotate(360deg)}}
+@keyframes bbm-up{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.9}100%{transform:translate(calc(var(--x)*.3),-150px) scale(1);opacity:0}}
+.bbig{position:relative;width:130px;height:150px;margin:0 auto 6px}
+.bbig .bb-m{position:absolute;left:50%;bottom:0;width:120px;height:120px;margin-left:-60px;border-radius:50%;overflow:hidden;
+ background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 0 58%,rgba(255,255,255,.5) 72%,rgba(255,255,255,0) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 0 18px rgba(201,221,246,.55),inset 0 -10px 24px rgba(246,201,216,.45),0 16px 30px -18px rgba(120,130,170,.5);
+ animation:bbm-float 6s ease-in-out infinite}
+.bbig .bb-m::before{content:"";position:absolute;inset:-2px;border-radius:50%;
+ background:conic-gradient(from 0deg,rgba(246,201,216,.55),rgba(201,221,246,.55),rgba(207,240,225,.55),rgba(247,227,194,.6),rgba(220,205,250,.55),rgba(246,201,216,.55));
+ -webkit-mask:radial-gradient(circle,transparent 0 60%,#000 76%);mask:radial-gradient(circle,transparent 0 60%,#000 76%);
+ animation:bbm-spin 9s linear infinite}
+.bbig .bb-m::after{content:"";position:absolute;left:22%;top:16%;width:26%;height:14%;border-radius:50%;background:rgba(255,255,255,.95);filter:blur(1.5px);transform:rotate(-35deg);box-shadow:46px 58px 0 -4px rgba(255,255,255,.55)}
+.bbig i{position:absolute;left:50%;bottom:20px;width:var(--s);height:var(--s);margin-left:var(--x);border-radius:50%;
+ background:radial-gradient(circle at 32% 30%,#fff 0 14%,rgba(255,255,255,0) 30%),radial-gradient(circle,rgba(255,255,255,0) 0 55%,rgba(201,221,246,.6) 72%,rgba(246,201,216,.7) 88%,rgba(247,227,194,.8) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 3px rgba(120,130,170,.3);animation:bbm-up 5.5s ease-in infinite;animation-delay:var(--d)}
+@media(prefers-reduced-motion:reduce){.bbig .bb-m,.bbig .bb-m::before,.bbig i{animation:none}}
+@media(max-width:600px){.bbig{transform:scale(.8)}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -500,7 +520,7 @@ header.slim nav{display:none}
 .lshort{display:none}@media(max-width:700px){.lfull{display:none}.lshort{display:inline}}
 </style>
 <section class="gal" aria-label="Made for beauty studios">
-  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Made for beauty studios</span><h2 class="up">Lash, brow and skin, from chair to checkout</h2></div>
+  <div class="sec-hd"><div class="bbig" aria-hidden="true"><span class="bb-m"></span><i style="--x:-70px;--d:0s;--s:14px"></i><i style="--x:64px;--d:-1.6s;--s:10px"></i><i style="--x:-30px;--d:-3.1s;--s:8px"></i><i style="--x:44px;--d:-4.4s;--s:18px"></i><i style="--x:8px;--d:-2.3s;--s:6px"></i></div><span class="eb up">Made for beauty studios</span><h2 class="up">Lash, brow and skin, from chair to checkout</h2></div>
   <div class="gal-g">
     <figure class="g1"><div class="gt"><b>Lash studios</b><span>Clients pick the artist, the time and the add-ons, and pay the deposit.</span></div><div class="ui ph"><img src="assets/ui-phone.jpg" alt="Cleo booking screen on a phone: volume full set, Thursday 11:00, $50 deposit" loading="lazy"></div></figure>
     <figure class="g2"><div class="gt"><b>Skin &amp; facials</b><span>Skin profile, treatment notes and consent on every client.</span></div><div class="ui cd"><img src="assets/ui-skin.jpg" alt="Client profile with skin type, treatment notes and visits" loading="lazy"></div></figure>
