@@ -223,6 +223,31 @@ section.lux .one-app{animation:bb-float 5s ease-in-out infinite,bb-hue 8s ease-i
 .mg-new .bo,.one-app .bo,.ipx-lg .bo{font:inherit!important;font-size:1em!important;letter-spacing:inherit!important;opacity:1!important;text-transform:none!important;text-shadow:none!important}
 section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;white-space:nowrap}section.lux .eb{margin-bottom:-2px}
 @media(max-width:860px){section.lux .one-app span{font-size:13px!important;letter-spacing:2px!important}}
+
+/* compare — bubbles, motion, popups */
+.cash{gap:10px;min-height:56px;align-items:flex-end}
+.cash i{width:var(--z,40px)!important;height:var(--z,40px)!important;border:0!important;border-radius:50%!important;background:var(--bubd)!important;background-color:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 16px rgba(246,201,216,.25);animation:cvb-pop .6s cubic-bezier(.2,.9,.3,1.4) calc(var(--k)*.06s) both,bb-float 4s ease-in-out calc(var(--k)*-.37s) infinite!important}
+.cash i::after{color:#F3E2BD!important;font:500 13px 'Archivo',sans-serif!important}
+@keyframes cvb-pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+#cvsave.cv-bump{animation:cv-bump .5s cubic-bezier(.2,.9,.3,1.3),gold 4s linear infinite}
+@keyframes cv-bump{40%{transform:scale(1.06)}}
+.vcol .col i{transform-origin:bottom;animation:cv-grow .9s cubic-bezier(.2,.8,.2,1) both}
+.vcol:nth-child(2) .col i{animation-delay:.08s}.vcol:nth-child(3) .col i{animation-delay:.16s}
+@keyframes cv-grow{from{transform:scaleY(0)}}
+.vcol{cursor:pointer;position:relative}
+.vcol .col em{border:0!important;border-radius:999px!important;background:var(--bub)!important;color:#7a5a24!important;box-shadow:inset 0 0 0 1px #fff,0 8px 18px -8px rgba(120,130,170,.6)!important;height:auto!important;min-height:30px;top:auto;transform:translate(-50%,-10px);left:50%!important;width:max-content!important;padding:7px 14px!important;animation:cvb-pop .6s .7s cubic-bezier(.2,.9,.3,1.4) both,bb-float 4s 1.3s ease-in-out infinite}
+.cv-tip{position:absolute;z-index:5;left:50%;bottom:calc(100% - 30px);transform:translate(-50%,0) scale(.6);opacity:0;pointer-events:none;width:200px;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.8));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px #fff,inset 0 -10px 20px rgba(201,221,246,.35),0 20px 40px -16px rgba(40,50,80,.45);font:400 12px/1.5 'Archivo',sans-serif;color:#111;text-align:left;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .25s}
+.cv-tip::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(110deg,#F6C9D8,#C9DDF6,#CFF0E1,#F7E3C2,#F6C9D8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cv-tip h5{margin:0 0 8px;font:600 9px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase}
+.cv-tip p{margin:0;display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee}
+.cv-tip p:last-child{border:0;font-weight:600}
+.vcol.tip .cv-tip{transform:translate(-50%,0) scale(1);opacity:1}
+.cv-toast{position:absolute;left:50%;top:-6px;transform:translate(-50%,0) scale(.4);opacity:0;padding:9px 18px;border-radius:999px;white-space:nowrap;background:var(--bubd);background-color:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 20px rgba(246,201,216,.35);color:#fff;font:600 12px 'Archivo',sans-serif;letter-spacing:.4px;pointer-events:none}
+.cv-toast.on{animation:cv-toast 2.4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes cv-toast{0%{transform:translate(-50%,10px) scale(.4);opacity:0}15%{transform:translate(-50%,-14px) scale(1);opacity:1}75%{transform:translate(-50%,-22px) scale(1);opacity:1}100%{transform:translate(-50%,-40px) scale(.9);opacity:0}}
+.cv-big{position:relative;padding-top:34px}
+.cv-hint{display:block;text-align:center;font-size:11px;color:#999;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.cash i,.vcol .col i,.vcol .col em,#cvsave.cv-bump,.cv-toast.on{animation:none!important}.cash i{opacity:1}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -1185,7 +1210,7 @@ go('calendar');
     const row=(l,v)=>`<div class="ln2"><span>${l}</span><span>${v}</span></div>`;
     $('c0d').innerHTML=row('Software',f(cS))+row('Card fees',f(cP));
     $('c1d').innerHTML=row('Software',f(O[0]))+row('Card fees',f(O[1]));
-    const mx=Math.max(...C);C.forEach((c,i)=>{$('cb'+i).style.width=(c/mx*100)+'%';$('cb'+i+'t').textContent=f(c)+'/mo'});window.cvLast={C,o,d:(C[o]-C[0])*12};window.cvDraw&&window.cvDraw();
+    const mx=Math.max(...C);C.forEach((c,i)=>{$('cb'+i).style.width=(c/mx*100)+'%';$('cb'+i+'t').textContent=f(c)+'/mo'});window.cvLast={C,o,d:(C[o]-C[0])*12,S:[cS,vS,mS],P:[cP,vP,mP]};window.cvDraw&&window.cvDraw();
     const d=(C[o]-C[0])*12;
     if(d>0){$('cvl').textContent="You'd save with Cleo every year";$('cvsave').textContent=f(d);$('cvsub').textContent='That is '+f(d/12)+' a month compared with '+(vs==='v'?'Vagaro':'Mangomint')+'.'}
     else{$('cvl').textContent='About the same as '+(vs==='v'?'Vagaro':'Mangomint');$('cvsave').textContent=f(Math.abs(d));$('cvsub').textContent='a year difference at this size. Turn on payroll or the AI receptionist to see where Cleo pulls ahead.'}
@@ -1946,6 +1971,27 @@ var a=document.createElement('div');a.className='bb-amb';a.setAttribute('aria-hi
 for(var k=0;k<(q==='section.lux'?6:9);k++){var b=document.createElement('i');var r=Math.random;
 b.style.cssText='left:'+(4+r()*92)+'%;--s:'+(8+r()*26).toFixed(0)+'px;--t:'+(9+r()*9).toFixed(1)+'s;--dl:-'+(r()*14).toFixed(1)+'s;--dx:'+((r()-.5)*60).toFixed(0)+'px';a.appendChild(b)}
 h.insertBefore(a,h.firstChild);[].forEach.call(h.children,function(c){if(c!==a&&getComputedStyle(c).position==='static'){c.style.position='relative';c.style.zIndex=1}})});
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},f=function(n){return '$'+Math.round(n).toLocaleString()},N=['Cleo','Vagaro','Mangomint'];
+var big=document.querySelector('.cv-big');if(!big||!window.cvDraw)return;
+var t=document.createElement('div');t.className='cv-toast';t.setAttribute('aria-hidden','true');big.appendChild(t);
+var vch=$('vch');var h=document.createElement('small');h.className='cv-hint';h.textContent='Tap a column to see the breakdown';vch.parentNode.insertBefore(h,vch.nextSibling);
+var prev=null,raf=0,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(to){var el=$('cvsave'),from=prev==null?0:prev;prev=to;if(red){el.textContent=f(to);return}
+ cancelAnimationFrame(raf);var t0=performance.now(),D=900;(function st(n){var k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1)raf=requestAnimationFrame(st)})(t0);
+ el.classList.remove('cv-bump');void el.offsetWidth;el.classList.add('cv-bump')}
+function toast(diff){if(!diff)return;t.textContent=(diff>0?'+':'−')+f(Math.abs(diff))+' a year 🫧';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+var orig=window.cvDraw;
+window.cvDraw=function(){orig();var L=window.cvLast;if(!L)return;
+ vch.querySelectorAll('.vcol').forEach(function(c,i){var tip=document.createElement('div');tip.className='cv-tip';
+  tip.innerHTML='<h5>'+N[i]+' · per month</h5><p><span>Software</span><span>'+f(L.S[i])+'</span></p><p><span>Card fees</span><span>'+f(L.P[i])+'</span></p><p><span>Total</span><span>'+f(L.C[i])+'</span></p>';c.appendChild(tip);
+  c.onclick=function(e){e.stopPropagation();var on=c.classList.contains('tip');vch.querySelectorAll('.vcol').forEach(function(x){x.classList.remove('tip')});if(!on)c.classList.add('tip')}});
+ setTimeout(function(){var d=Math.abs(L.d),old=prev;count(d);if(old&&old!==d)toast(d-old)},0)};
+document.addEventListener('click',function(){vch.querySelectorAll('.vcol.tip').forEach(function(x){x.classList.remove('tip')})});
+var started=false;if('IntersectionObserver'in window){prev=0;$('cvsave').textContent='$0';var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;io.disconnect();prev=0;window.cvDraw()}},{threshold:.4});io.observe(big)}else window.cvDraw();
 })();
 </script>
 </body>
