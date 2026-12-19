@@ -86,6 +86,27 @@ section.lux .btn.k{background:#fff;color:#000;box-shadow:none}
 .gal .g3{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.6) 34%,rgba(255,255,255,0) 62%),url(assets/st-pay.jpg) 60% center/cover}
 .gal .g4{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.7) 32%,rgba(255,255,255,0) 56%),url(assets/st-desk.jpg) center 60%/cover}
 .bu-i{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.3em;margin-right:.4em}
+
+/* bubble look for the one-app diagram */
+section.lux .one .o i{position:relative;background:
+ radial-gradient(circle at 30% 26%,rgba(255,255,255,.85) 0 5%,rgba(255,255,255,0) 16%),
+ radial-gradient(circle at 70% 78%,rgba(255,255,255,.35) 0 4%,rgba(255,255,255,0) 12%),
+ radial-gradient(circle at 50% 50%,rgba(255,255,255,.04) 0 56%,rgba(201,221,246,.38) 70%,rgba(246,201,216,.5) 82%,rgba(207,240,225,.55) 92%,rgba(247,227,194,.7) 100%)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -10px 18px rgba(201,221,246,.18),0 10px 26px rgba(0,0,0,.18)}
+section.lux .one-ar{height:0;background:none!important;width:clamp(56px,7vw,100px)}
+section.lux .one-ar::after{display:none}
+section.lux .one-ar b{top:-7px;width:12px;height:12px;background:radial-gradient(circle at 32% 30%,#fff 0 18%,rgba(255,255,255,0) 34%),radial-gradient(circle,rgba(255,255,255,.08) 0 55%,rgba(201,221,246,.7) 72%,rgba(246,201,216,.8) 86%,rgba(247,227,194,.9) 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 12px rgba(246,201,216,.6)}
+section.lux .one-ar b:nth-child(2){width:9px;height:9px;top:-12px}section.lux .one-ar b:nth-child(3){width:15px;height:15px;top:-4px}
+section.lux .one-app{border-radius:50%;color:#fff!important;background:
+ radial-gradient(circle at 30% 24%,rgba(255,255,255,.9) 0 6%,rgba(255,255,255,0) 17%),
+ radial-gradient(circle at 72% 80%,rgba(255,255,255,.45) 0 4%,rgba(255,255,255,0) 11%),
+ radial-gradient(circle at 50% 50%,rgba(255,255,255,.10) 0 54%,rgba(201,221,246,.42) 68%,rgba(246,201,216,.55) 80%,rgba(207,240,225,.6) 91%,rgba(247,227,194,.75) 100%)!important;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 -16px 30px rgba(201,221,246,.25),0 24px 50px rgba(0,0,0,.3)}
+section.lux .one-app span{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+section.lux .one-app small{color:#fff!important;opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+section.lux .one-app::before,section.lux .one-app::after{border-radius:50%;box-shadow:0 0 0 2px rgba(246,201,216,.8),0 0 0 4px rgba(201,221,246,.45)!important}
+section.lux .one .o em{white-space:nowrap}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
