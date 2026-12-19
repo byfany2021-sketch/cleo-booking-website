@@ -1291,7 +1291,7 @@ go('calendar');
 @media(max-width:560px){#tools .grid{grid-template-columns:1fr;padding:0 16px 80px}.tile{aspect-ratio:auto;min-height:260px}}
 </style>
 <section id="tools">
-  <div class="intro"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">What's inside</span><h2 class="up">Thirteen tools. One login.</h2><p>One account in place of eight apps. Tap a circle to see it on the phone.</p></div>
+  <div class="intro"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">What's inside</span><h2 class="up">Twelve tools. One login.</h2><p>One account in place of eight apps. Tap a circle to see it on the phone.</p></div>
   <div class="orb"><div class="orb-c" id="orbl"></div><div class="orb-d"><div class="orb-ph"><div class="orb-sc" id="orbs" aria-live="polite"></div></div><span class="cap">Sample screens</span></div><div class="orb-c" id="orbr"></div></div>
 </section>
 
@@ -1397,7 +1397,7 @@ go('calendar');
     <p class="ds-n">The same settings you get in Cleo under Settings → Design. Change one and every page your clients see changes with it. Sample salon.</p>
   </div>
   <div class="tpl-g">
-    <figure><div class="tp cx"><div class="cx-hd"><span class="mlogo"></span></div><div class="cx-lb">Your visit</div><div class="cx-r"><span>Volume full set<small>Camille R. · 2 hr</small></span><b>$180</b></div><div class="cx-r"><span>Lash bath<small>Add-on</small></span><b>$15</b></div><div class="cx-lb">Date</div><div class="cx-d"><i>Mon<b>15</b></i><i class="on">Tue<b>16</b></i><i>Wed<b>17</b></i><i>Thu<b>18</b></i></div><div class="cx-t"><span>Subtotal</span><b>$195</b></div><div class="cx-t k"><span>Deposit due today</span><b>$50</b></div><div class="cx-btn">Confirm booking</div></div><figcaption>Booking page</figcaption></figure>
+    <figure><div class="tp cx"><div class="cx-hd"><span class="mlogo"></span></div><div class="cx-lb">Your visit</div><div class="cx-r"><span>Volume full set<small>Camille R. · 2 hr</small></span><b>$180</b></div><div class="cx-r"><span>Lash bath<small>Add-on</small></span><b>$15</b></div><div class="cx-lb">Date</div><div class="cx-d"><i>Mon<b>14</b></i><i>Tue<b>15</b></i><i>Wed<b>16</b></i><i class="on">Thu<b>17</b></i></div><div class="cx-t"><span>Subtotal</span><b>$195</b></div><div class="cx-t k"><span>Deposit due today</span><b>$50</b></div><div class="cx-btn">Confirm booking</div></div><figcaption>Booking page</figcaption></figure>
     <figure><div class="tp cx sm"><div class="cx-hd"><span class="mlogo"></span><small>Text message · Today 9:41 AM</small></div><div class="cx-bu">Hi Olivia, a reminder of your volume fill with Camille tomorrow at 11:00. Reply C to confirm.</div><div class="cx-bu me">C</div><div class="cx-bu">Thank you, you're confirmed. See you tomorrow.</div><div class="cx-ts">Three weeks later</div><div class="cx-bu">Time for your fill? Book in one tap: cleo.link/maison</div></div><figcaption>Reminder texts</figcaption></figure>
     <figure><div class="tp cx em2"><div class="cx-hero"></div><div class="cx-em"><span class="mlogo sm"></span><b>Holiday glow</b><p>15% off every facial this week. Book by Sunday, December 21.</p><div class="cx-btn">Book now</div><div class="cx-ft">Unsubscribe · View in browser</div></div></div><figcaption>Email campaigns</figcaption></figure>
     <figure><div class="tp cx"><div class="cx-hd">E-gift card</div><div class="cx-card"><span class="mlogo inv"></span><em>$100</em></div><div class="cx-lb">Amount</div><div class="cx-am"><i>$50</i><i class="on">$100</i><i>$150</i></div><div class="cx-f"><label>To<span>Mia</span></label><label>From<span>Olivia</span></label></div><div class="cx-btn">Send gift card</div></div><figcaption>Gift cards</figcaption></figure>
@@ -2448,6 +2448,33 @@ section.lux .btn.ol{color:#111!important;border-color:#111!important;flex:none!i
 }
 </style>
 <style>@media(max-width:860px) and (max-height:740px){section.lux .hp img{object-position:50% 82%!important}section.lux .tx{padding-top:28px!important;padding-bottom:18px!important}section.lux .tx .eb{display:none!important}section.lux .lx-more{width:24px;height:24px;font-size:15px}}</style>
+<style id="fix1218">
+/* labeled toggles instead of bare + / x circles */
+.mo-wrap button.mo-btn{width:auto!important;height:auto!important;padding:7px 14px!important;border-radius:999px!important;font-size:0!important;line-height:1!important;transform:none!important}
+.mo-wrap button.mo-btn::before{content:"Read more +";font:600 10px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase}
+.mo-wrap button.mo-btn[aria-expanded=true]::before{content:"Show less \2212"}
+section.lux button.lx-more{width:auto!important;height:auto!important;padding:8px 16px!important;border-radius:999px!important;font-size:0!important;line-height:1!important;transform:none!important}
+section.lux button.lx-more::before{content:"What's inside +";font:600 10px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase}
+section.lux button.lx-more[aria-expanded=true]::before{content:"Close \2212"}
+@media(max-width:860px){
+/* hero: no cut-off notification, readable eyebrow */
+section.lux .nt{display:none!important}
+section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,.9) 16%,rgba(244,241,236,.96))!important}
+/* tools: 3 per row, labels don't collide, icons not clipped */
+#tools .orb-c{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 6px!important;overflow:visible!important;padding:8px 14px 4px!important}
+#tools .orb-b{width:auto!important}
+#tools .orb-b b{font-size:8.5px!important;line-height:1.3!important}
+/* tools phone: content fits */
+#tools .orb-d{max-width:190px!important}
+#tools .orb-ph{aspect-ratio:9/16!important}
+#tools .orb-sc .m-big{font-size:22px!important}
+#tools .orb-sc .m-g span{padding:5px 0!important}
+/* templates: full phones, even background */
+#templates .tp,#templates .tpl-g>*{max-height:none!important}
+#templates .tpl .tp.cx,#templates .tp{aspect-ratio:auto!important;height:auto!important;min-height:330px}
+#templates .tpl-g{transform:none!important;margin-bottom:0!important}
+}
+</style>
 <script>(function(){var b=document.querySelector('.lx-more'),s=document.querySelector('section.lux');b&&(b.onclick=function(){var o=s.classList.toggle('lx-on');b.setAttribute('aria-expanded',o)})})();</script>
 <style id="mph">
 /* mobile — natural phone mockups */
@@ -2478,6 +2505,11 @@ section.lux .btn.ol{color:#111!important;border-color:#111!important;flex:none!i
 #tools .orb-ph{width:178px!important;aspect-ratio:9/19.5!important;animation:none!important}
 #tools .orb-sc{border-radius:33px!important;padding:44px 12px 14px!important;font-size:10.5px!important;gap:8px!important}
 #tools .orb-sc *{max-width:100%}
+#tools .orb .orb-c{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px 2px!important;padding:4px 4px 0!important}
+#tools .orb .orb-b span{width:40px!important;height:40px!important}
+#tools .orb .orb-b svg{width:17px!important;height:17px!important}
+#tools .orb .orb-b b{font-size:6.6px!important;letter-spacing:0!important;line-height:1.25!important;word-break:normal!important;overflow-wrap:normal!important;font-stretch:110%!important}
+#tools .orb .orb-ph{width:160px!important}#tools .orb .orb-d{width:160px!important}
 /* touchpoints: phone carousel */
 #templates .tpl-g{transform:none!important;margin:0 -16px!important;padding:4px 16px 14px!important;gap:14px!important;display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory}
 #templates .tpl-g>*{flex:0 0 184px!important;max-height:none!important;scroll-snap-align:center}
