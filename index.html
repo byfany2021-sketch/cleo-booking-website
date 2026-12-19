@@ -375,6 +375,36 @@ section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;w
 .ph2 .tp{aspect-ratio:auto!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important;gap:0;padding:26px 0 10px!important;background:#000!important;color:#fff!important;font-size:inherit;transform:none!important}
 .ipx .gt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #eee}
 @media(max-width:600px){.ds-tg{font-size:9.5px;letter-spacing:1px;padding:12px 18px;gap:8px}}
+
+/* gallery v2: bubble rims, hover taps */
+@media(min-width:861px){.gal .gal-g{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:330px 330px;gap:18px}}
+.gal figure{border-radius:24px;padding:28px 28px 0!important;isolation:isolate;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 24px 48px -32px rgba(40,40,60,.35)}
+.gal figure::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,rgba(246,201,216,.9),rgba(201,221,246,.9) 35%,rgba(207,240,225,.9) 65%,rgba(247,227,194,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;opacity:.75;transition:opacity .4s}
+.gal figure:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 34px 60px -30px rgba(40,40,60,.45)}
+.gal figure:hover::before{opacity:1}
+.gal .gt b{font-size:11.5px;letter-spacing:1.8px}
+.gal .gt span{font-size:13px;color:#555;font-weight:400;max-width:330px}
+.gal .ui.ph{border:7px solid #161616;border-bottom:0;border-radius:46px 46px 0 0;box-shadow:0 0 0 1px #3a3a3a,0 40px 70px -34px rgba(0,0,0,.55);position:relative}
+.gal .ui.ph::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:28%;height:16px;border-radius:999px;background:#0d0d0d;z-index:2}
+.gal .ui.cd{border-radius:16px 16px 0 0;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 22px 44px -20px rgba(0,0,0,.3)}
+.gal .desk .dk-scr{border-width:7px;border-color:#161616;border-radius:22px 22px 0 0;box-shadow:0 0 0 1px #3a3a3a,0 30px 60px -28px rgba(0,0,0,.5)}
+.gal .desk .dk-tabs button{border-radius:999px;padding:9px 18px}
+.gal .tapdot{position:absolute;z-index:4;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.15),0 0 0 8px rgba(201,221,246,.35);opacity:0;pointer-events:none}
+.gal figure.act .tapdot{animation:g-tap .7s ease both}
+@keyframes g-tap{0%{opacity:0;transform:scale(1.6)}35%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.8)}}
+.gal .act-ov{position:absolute;z-index:5;left:50%;bottom:22px;width:min(84%,300px);display:flex;gap:12px;align-items:center;padding:13px 16px;border-radius:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(0,0,0,.06),0 18px 40px -16px rgba(40,40,60,.45);transform:translate(-50%,140%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.2) .25s,opacity .3s .25s;font:400 12px/1.35 'Archivo',sans-serif;color:#111;pointer-events:none}
+.gal .act-ov.ph-ov{width:min(54%,270px)}
+.gal figure.act .act-ov{transform:translate(-50%,0);opacity:1}
+.gal .act-ov b{display:block;font-weight:600;font-size:12.5px}
+.gal .act-ov span{color:#666;font-size:11px}
+.gal .act-ov .ok{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 18%,#F4F6FC 45%,#E6E9F6 75%,#F6DDE6 100%);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(0,0,0,.1);display:grid;place-items:center}
+.gal .act-ov .ok::after{content:"✓";font-size:13px;font-weight:700;font-style:normal}
+.gal .hint{position:absolute;z-index:4;right:16px;top:16px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);font:600 9px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.2px;text-transform:uppercase;color:#333;transition:opacity .3s}
+.gal figure.act .hint{opacity:0}
+.gal figure.g1,.gal figure.g2,.gal figure.g3{cursor:pointer}
+@media(hover:none){.gal .hint{font-size:0}.gal .hint::after{content:"Tap";font-size:9px}}
+@media(max-width:860px){.gal .act-ov,.gal .act-ov.ph-ov{width:84%;padding:11px 13px}.gal .act-ov b{font-size:12px}.gal figure{border-radius:20px;padding:22px 22px 0!important}.gal .gal-g{gap:12px}}
+@media(prefers-reduced-motion:reduce){.gal figure,.gal .act-ov{transition:none}.gal figure.act .tapdot{animation:none}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -736,9 +766,9 @@ header.slim nav{display:none}
 <section class="gal" aria-label="Made for beauty studios">
   <div class="sec-hd"><div class="bbig" aria-hidden="true"><span class="bb-m"></span><i style="--x:-70px;--d:0s;--s:14px"></i><i style="--x:64px;--d:-1.6s;--s:10px"></i><i style="--x:-30px;--d:-3.1s;--s:8px"></i><i style="--x:44px;--d:-4.4s;--s:18px"></i><i style="--x:8px;--d:-2.3s;--s:6px"></i></div><span class="eb up">Made for beauty studios</span><h2 class="up">Lash, brow and skin, from chair to checkout</h2></div>
   <div class="gal-g">
-    <figure class="g1"><div class="gt"><b>Lash studios</b><span>Clients pick the artist, the time and the add-ons, and pay the deposit.</span></div><div class="ui ph"><img src="assets/ui-phone.jpg" alt="Cleo booking screen on a phone: volume full set, Thursday 11:00, $50 deposit" loading="lazy"></div></figure>
-    <figure class="g2"><div class="gt"><b>Skin &amp; facials</b><span>Skin profile, treatment notes and consent on every client.</span></div><div class="ui cd"><img src="assets/ui-skin.jpg" alt="Client profile with skin type, treatment notes and visits" loading="lazy"></div></figure>
-    <figure class="g3"><div class="gt"><b>One-tap checkout</b><span>Tip, deposit and tap to pay on one screen.</span></div><div class="ui cd"><img src="assets/kiosk-out.jpg" alt="Cleo checkout screen with tip choices and tap to pay" loading="lazy"></div></figure>
+    <figure class="g1"><div class="gt"><b>Lash studios</b><span>Clients pick the artist, the time and the add-ons, and pay the deposit.</span></div><div class="ui ph"><img src="assets/ui-phone.jpg" alt="Cleo booking screen on a phone: volume full set, Thursday 11:00, $50 deposit" loading="lazy"></div><i class="tapdot" style="left:50%;bottom:120px" aria-hidden="true"></i><div class="act-ov ph-ov" aria-hidden="true"><i class="ok"></i><div><b>Booked · Thu 17, 11:00</b><span>Volume full set with Camille · $50 deposit paid</span></div></div><span class="hint" aria-hidden="true">Hover to book</span></figure>
+    <figure class="g2"><div class="gt"><b>Skin &amp; facials</b><span>Skin profile, treatment notes and consent on every client.</span></div><div class="ui cd"><img src="assets/ui-skin.jpg" alt="Client profile with skin type, treatment notes and visits" loading="lazy"></div><i class="tapdot" style="right:22%;bottom:62px" aria-hidden="true"></i><div class="act-ov" aria-hidden="true"><i class="ok"></i><div><b>Consent signed</b><span>Saved to Rae's skin profile</span></div></div></figure>
+    <figure class="g3"><div class="gt"><b>One-tap checkout</b><span>Tip, deposit and tap to pay on one screen.</span></div><div class="ui cd"><img src="assets/kiosk-out.jpg" alt="Cleo checkout screen with tip choices and tap to pay" loading="lazy"></div><i class="tapdot" style="right:24%;bottom:46px" aria-hidden="true"></i><div class="act-ov" aria-hidden="true"><i class="ok"></i><div><b>Paid $184.00</b><span>Tip added to Camille's payroll</span></div></div></figure>
     <figure class="g4 desk" id="desk"><div class="gt"><b>Your front desk</b><span>Clients check themselves in and out on the iPad. Tap to switch.</span></div><div class="dk-tabs" role="tablist"><button type="button" class="on" data-k="in">Self check-in</button><button type="button" data-k="out">Self check-out</button></div><div class="ui dk-scr"><img class="d-in" src="assets/kiosk-in.jpg" alt="Cleo self check-in screen" loading="lazy"><img class="d-out" src="assets/kiosk-out.jpg" alt="Cleo self check-out screen" loading="lazy"></div></figure>
   </div>
 </section>
@@ -2167,6 +2197,15 @@ document.querySelectorAll('.fold').forEach(function(f){f.style.setProperty('--fh
  b.onclick=function(){var o=!f.classList.contains('open');f.classList.toggle('open',o);f.style.setProperty('--fh',o?f.scrollHeight+'px':(f.dataset.h+'px'));b.setAttribute('aria-expanded',String(o));b.textContent=o?b.dataset.less:b.dataset.more;
   if(!o){var r=f.getBoundingClientRect();if(r.top<0)window.scrollBy({top:r.top-120,behavior:'smooth'})}}});
 var t=document.querySelector('.ds-tg'),d=document.getElementById('ds');if(t&&d)t.onclick=function(){var o=d.hidden;d.hidden=!o;t.setAttribute('aria-expanded',String(o))};
+})();
+</script>
+<script>
+(function(){var hov=matchMedia('(hover:hover)').matches;
+document.querySelectorAll('.gal .g1,.gal .g2,.gal .g3').forEach(function(f){
+ if(hov){f.addEventListener('mouseenter',function(){f.classList.add('act')});f.addEventListener('mouseleave',function(){f.classList.remove('act')})}
+ f.addEventListener('click',function(){f.classList.toggle('act')})});
+var d=document.getElementById('desk');if(d&&hov){var set=function(o){d.classList.toggle('out',o);d.querySelectorAll('.dk-tabs button').forEach(function(b){b.classList.toggle('on',(b.dataset.k==='out')===o)})};
+ d.addEventListener('mouseenter',function(){set(true)});d.addEventListener('mouseleave',function(){set(false)})}
 })();
 </script>
 </body>
