@@ -29,17 +29,17 @@ p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacin
 @media(min-width:861px){
 section.lux{--h:clamp(560px,78vh,860px);max-width:none;margin:0;height:var(--h);min-height:0}
 section.lux .hp{position:absolute;inset:0;overflow:hidden}
-section.lux .bg{position:absolute;inset:auto;top:0;height:100%;width:auto;max-width:none;left:calc(min(50% + 560px, 100% - 60px) - var(--h) * 3.754);object-fit:fill;animation:none;transform:none}
+section.lux .bg{position:absolute;inset:auto;top:0;height:100%;width:auto;max-width:none;left:calc(min(50% + 560px, 100% - 60px) - var(--h) * 3.7465);object-fit:fill;animation:none;transform:none}
 section.lux .tx{max-width:1200px;margin:0 auto;padding:0 44px 7vh;gap:16px}
 section.lux .eb{font-size:12px;font-weight:600;letter-spacing:.7px;line-height:16px;opacity:1}
 section.lux h1.ht{margin:0;font-size:30px;font-weight:600;letter-spacing:1.8px;line-height:38px;text-transform:uppercase;max-width:560px}
 section.lux p{font-size:14px;line-height:22px;letter-spacing:.2px}
 section.lux .btn{height:48px;min-width:0;padding:0 28px;font-size:11px;font-weight:600;letter-spacing:.7px;display:inline-flex;align-items:center;justify-content:center}
 section.lux .nt{left:auto;right:calc(max(50% - 600px, 0px) + 44px);top:36px;width:290px}
-section.lux .nt small{text-align:right;color:#444}
+section.lux .nt small{text-align:right;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 }
 @media(min-width:861px) and (max-width:1260px){
-section.lux .bg{left:calc(min(50% + 560px, 100% - 44px) - var(--h) * 3.754)}
+section.lux .bg{left:calc(min(50% + 560px, 100% - 44px) - var(--h) * 3.7465)}
 section.lux .one-ar,section.lux .one-app{display:none}
 }
 
@@ -85,6 +85,7 @@ section.lux .btn.k{background:#fff;color:#000;box-shadow:none}
 .gal .g2{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.6) 34%,rgba(255,255,255,0) 62%),url(assets/st-skin.jpg) 40% center/cover}
 .gal .g3{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.6) 34%,rgba(255,255,255,0) 62%),url(assets/st-pay.jpg) 60% center/cover}
 .gal .g4{background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.7) 32%,rgba(255,255,255,0) 56%),url(assets/st-desk.jpg) center 60%/cover}
+.bu-i{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.3em;margin-right:.4em}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -154,7 +155,7 @@ header.slim nav{display:none}
 .picker button{width:34px;height:34px;border:1px solid var(--line);background:#fff;font:600 12px 'Archivo',sans-serif;cursor:pointer}
 .picker button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
 </style>
-<div class="ann" id="ann"><span>✨ Try Cleo Booking free for 30 days. No card, no contract. <a href="https://app.cleobooking.com/sign-up">Start free.</a></span><button aria-label="Close announcement" onclick="this.parentNode.remove()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="ann" id="ann"><span><img class="bu-i" src="assets/bubble-dark.svg" alt="" aria-hidden="true">Try Cleo Booking free for 30 days. No card, no contract. <a href="https://app.cleobooking.com/sign-up">Start free.</a></span><button aria-label="Close announcement" onclick="this.parentNode.remove()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="topbar"></div>
 <header id="hdr">
   <div class="row1">
@@ -279,7 +280,7 @@ header.slim nav{display:none}
       </div>
     </div><span class="cap">Sample data · tap a question to change the screen</span></div>
     <div class="qa-r">
-      <span class="eb up">What owners ask first</span>
+      <span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">What owners ask first</span>
       <h2 class="up">Tap a question</h2>
       <div class="qa-q" id="qaq" role="tablist" aria-label="Questions">
         <button role="tab" class="on" aria-selected="true" data-i="0"><b>$15</b><span>How much is it?</span></button>
@@ -313,7 +314,7 @@ header.slim nav{display:none}
 @media(max-width:700px){.love{padding:48px 0}.love-g{gap:1px;border-left:0;border-right:0}.love-g div{padding:18px 14px;gap:6px}.love-g .em{font-size:22px}.love-g h4{font-size:9.5px;letter-spacing:1px}.love-g p{font-size:11.5px}.love-q{font-size:14px;padding:0 18px;margin-top:26px}}
 </style>
 <section class="love" aria-label="Why salon owners love Cleo">
-  <div class="sec-hd"><span class="eb up">🤍 Why owners love it</span><h2 class="up">The salon app you'll want to open</h2><p>It makes you money and saves you money. From a solo studio to a team of ten, Cleo runs the whole day so you can focus on clients.</p></div>
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Why owners love it</span><h2 class="up">The salon app you'll want to open</h2><p>It makes you money and saves you money. From a solo studio to a team of ten, Cleo runs the whole day so you can focus on clients.</p></div>
   <div class="love-g">
     <div><svg class="ill" viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="6" width="92" height="60" rx="6"/><path d="M14 18h92"/><circle cx="21" cy="12" r="1.5"/><circle cx="27" cy="12" r="1.5"/><rect x="22" y="26" width="34" height="8" rx="2"/><rect x="22" y="40" width="50" height="5" rx="2" opacity=".5"/><rect x="22" y="50" width="40" height="5" rx="2" opacity=".5"/><path class="tw" d="M90 28l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="currentColor"/></svg><h4>Beautiful every time</h4><p>Clean, calm screens your team actually enjoys opening. No clutter, no hunting for buttons.</p></div>
     <div><svg class="ill" viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="8" width="64" height="56" rx="4"/><path d="M22 22h34M22 32h44M22 42h28M22 52h38"/><g class="mg"><circle cx="82" cy="38" r="16"/><path d="M94 50l12 12" stroke-width="3"/></g></svg><h4>Nothing hidden</h4><p>Every sale, tip, fee, payout and message is right there to check. No surprise charges, no guessing.</p></div>
@@ -444,7 +445,7 @@ header.slim nav{display:none}
 .lshort{display:none}@media(max-width:700px){.lfull{display:none}.lshort{display:inline}}
 </style>
 <section class="gal" aria-label="Made for beauty studios">
-  <div class="sec-hd"><span class="eb up">Made for beauty studios</span><h2 class="up">Lash, brow and skin, from chair to checkout</h2></div>
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Made for beauty studios</span><h2 class="up">Lash, brow and skin, from chair to checkout</h2></div>
   <div class="gal-g">
     <figure class="g1"><div class="gt"><b>Lash studios</b><span>Clients pick the artist, the time and the add-ons, and pay the deposit.</span></div><div class="ui ph"><img src="assets/ui-phone.jpg" alt="Cleo booking screen on a phone: volume full set, Thursday 11:00, $50 deposit" loading="lazy"></div></figure>
     <figure class="g2"><div class="gt"><b>Skin &amp; facials</b><span>Skin profile, treatment notes and consent on every client.</span></div><div class="ui cd"><img src="assets/ui-skin.jpg" alt="Client profile with skin type, treatment notes and visits" loading="lazy"></div></figure>
@@ -452,7 +453,7 @@ header.slim nav{display:none}
     <figure class="g4 desk" id="desk"><div class="gt"><b>Your front desk</b><span>Clients check themselves in and out on the iPad. Tap to switch.</span></div><div class="dk-tabs" role="tablist"><button type="button" class="on" data-k="in">Self check-in</button><button type="button" data-k="out">Self check-out</button></div><div class="ui dk-scr"><img class="d-in" src="assets/kiosk-in.jpg" alt="Cleo self check-in screen" loading="lazy"><img class="d-out" src="assets/kiosk-out.jpg" alt="Cleo self check-out screen" loading="lazy"></div></figure>
   </div>
 </section>
-<section class="hero" id="hero" aria-label="Cleo Booking app preview"><div class="sec-hd" style="margin-bottom:26px"><span class="eb up">📱 Live preview</span><h2 class="up">Tap through the app</h2><p>The calendar, checkout, clients, payroll and inbox your team uses every day. Everything here is sample data.</p></div>
+<section class="hero" id="hero" aria-label="Cleo Booking app preview"><div class="sec-hd" style="margin-bottom:26px"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Live preview</span><h2 class="up">Tap through the app</h2><p>The calendar, checkout, clients, payroll and inbox your team uses every day. Everything here is sample data.</p></div>
   <span class="note">Sample data · tap anything</span>
   <div class="in">
     <div class="hs-dev"><div class="hs" id="hs">
@@ -720,10 +721,10 @@ go('calendar');
 @media(max-width:700px){.fs{padding:70px 14px}.lap{width:100%}.bkd{grid-template-columns:1fr}.bkd>div:nth-child(2),.bkd .sm{display:none}.ph2{position:relative;margin:24px auto 0;right:auto;width:200px}.bk-stage[data-v="phone"] .ph2{right:auto;transform:none}.bk-stage{padding-bottom:0}.rc{width:100%;max-width:320px}.ipd{padding:8px;border-radius:22px}.ipd main{padding:14px}.ipd table{font-size:11px}.ipd th:nth-child(3),.ipd td:nth-child(3){display:none}.vid .scr2{height:560px}}
 </style>
 
-<div class="ftabs" id="ftabs"><span class="eb up">See it work</span><h2 class="up">Pick a feature</h2><div role="tablist" aria-label="Features"><button role="tab" data-f="booking" class="on" aria-selected="true">Online booking</button><button role="tab" data-f="checkout" aria-selected="false">Checkout</button><button role="tab" data-f="receptionist" aria-selected="false">AI receptionist</button><button role="tab" data-f="payroll" aria-selected="false">Payroll</button></div></div>
+<div class="ftabs" id="ftabs"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">See it work</span><h2 class="up">Pick a feature</h2><div role="tablist" aria-label="Features"><button role="tab" data-f="booking" class="on" aria-selected="true">Online booking</button><button role="tab" data-f="checkout" aria-selected="false">Checkout</button><button role="tab" data-f="receptionist" aria-selected="false">AI receptionist</button><button role="tab" data-f="payroll" aria-selected="false">Payroll</button></div></div>
 <!-- BOOK ONLINE -->
 <section class="fs w" id="booking" aria-label="Online booking">
-  <div class="sec-hd"><span class="eb up">💅 Online booking · What your clients see</span><h2 class="up">Booked online, on their phone or desktop</h2><p>Your own booking page with deposits, policies and add-ons. Clients pick a service, an artist and a time in under a minute.</p></div>
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Online booking · What your clients see</span><h2 class="up">Booked online, on their phone or desktop</h2><p>Your own booking page with deposits, policies and add-ons. Clients pick a service, an artist and a time in under a minute.</p></div>
   <div class="bk-tabs" role="group" aria-label="Show booking on"><button data-v="both" class="on">Both</button><button data-v="phone">Phone</button><button data-v="desktop">Desktop</button></div>
   <div class="bk-stage" id="bkst" data-v="both">
     <div class="lap"><div class="bar"><i></i><i></i><i></i><span>book.maisonlash.com</span></div>
@@ -745,7 +746,7 @@ go('calendar');
 <section class="fs g" id="checkout" aria-label="Checkout">
   <div class="rc-wrap">
     <div class="rc-copy">
-      <span class="eb up">🧾 Checkout and card processing</span>
+      <span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Checkout and card processing</span>
       <h2 class="up">Checked out in one tap</h2>
       <p>Build a ticket and watch the receipt print.</p>
       <div class="cko">
@@ -777,7 +778,7 @@ go('calendar');
 <section class="fs k" id="receptionist" aria-label="AI receptionist">
   <div class="ai-wrap">
     <div class="ai-copy">
-      <div class="sec-hd lt" style="text-align:left;align-items:flex-start;margin:0"><span class="eb up">🤖 AI receptionist · calls and texts</span><h2 class="up">Picks up when you can't</h2><p>It answers on your business number, books and moves appointments, sends the confirmation text and writes a note for the team.</p></div>
+      <div class="sec-hd lt" style="text-align:left;align-items:flex-start;margin:0"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">AI receptionist · calls and texts</span><h2 class="up">Picks up when you can't</h2><p>It answers on your business number, books and moves appointments, sends the confirmation text and writes a note for the team.</p></div>
       <div class="stat"><div><b>7 of 10</b><span>calls answered by the AI on a busy day at a two-studio lash salon running Cleo</span></div><div><b>$49</b><span>a month, 150 minutes included</span></div></div>
       <ul><li>Reschedules, offers the waitlist and keeps the deposit</li><li>Answers hours, prices and directions after closing</li><li>Flags urgent calls and texts the team right away</li><li>Every call gets a written summary on the client</li></ul>
       <p class="src2">Calls in this video are based on real calls the AI answered at a Cleo salon. Names and numbers are changed.</p>
@@ -804,7 +805,7 @@ go('calendar');
 
 <!-- PAYROLL IPAD -->
 <section class="fs g" id="payroll" aria-label="Payroll">
-  <div class="sec-hd"><span class="eb up">💸 Schedules, time clock and payroll</span><h2 class="up">The pay sheet, done</h2><p>Hours from the time clock, commission and tips from checkout. Review, export to Excel and send pay stubs.</p></div>
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Schedules, time clock and payroll</span><h2 class="up">The pay sheet, done</h2><p>Hours from the time clock, commission and tips from checkout. Review, export to Excel and send pay stubs.</p></div>
   <div class="ipd"><div class="s">
     <nav><span class="lg" data-v="3"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>CLEO</b><i></i><span>BOOKING</span></span></span><span>Calendar</span><span>Sales &amp; checkout</span><span>Time clock</span><span class="on">Payroll</span><span>Staff</span><span>Reports</span></nav>
     <main>
@@ -861,7 +862,7 @@ go('calendar');
 @media(max-width:560px){#tools .grid{grid-template-columns:1fr;padding:0 16px 80px}.tile{aspect-ratio:auto;min-height:260px}}
 </style>
 <section id="tools">
-  <div class="intro"><span class="eb up">What's inside</span><h2 class="up">Thirteen tools. One login.</h2><p>One account in place of eight apps. Tap a circle to see it on the phone.</p></div>
+  <div class="intro"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">What's inside</span><h2 class="up">Thirteen tools. One login.</h2><p>One account in place of eight apps. Tap a circle to see it on the phone.</p></div>
   <div class="orb"><div class="orb-c" id="orbl"></div><div class="orb-d"><div class="orb-ph"><div class="orb-sc" id="orbs" aria-live="polite"></div></div><span class="cap">Sample screens</span></div><div class="orb-c" id="orbr"></div></div>
 </section>
 
@@ -967,7 +968,7 @@ go('calendar');
 </section>
 <section id="compare" aria-label="Cleo Booking compared with Vagaro and Mangomint">
   <div class="cv-top">
-    <span class="eb up">🎀 Switch and save</span>
+    <span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Switch and save</span>
     <h2 class="up">What you'd keep with Cleo</h2>
     <p>Set up your salon below. We add up the software and the card fees so you can see the real difference.</p>
     <div class="cv-vs" role="group" aria-label="Compare Cleo with" id="cvvs"><button data-c="v" class="on">vs Vagaro</button><button data-c="m">vs Mangomint</button></div>
@@ -991,7 +992,7 @@ go('calendar');
   </div>
 
   <div class="why">
-    <div class="sec-hd"><span class="eb up">🤍 Why salons switch</span><h2 class="up">Six things Cleo does better</h2></div>
+    <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Why salons switch</span><h2 class="up">Six things Cleo does better</h2></div>
     <div class="why-g">
       <div><svg class="wi" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="36" height="24" rx="2"/><path d="M24 18v24M6 26h36M24 18c-4-10-14-8-10-1M24 18c4-10 14-8 10-1"/></svg><b>All in</b><h4>One price, every tool</h4><p>Payroll, forms, email and text campaigns, loyalty, inventory and reports come with every account.</p><span class="vs">Vagaro and Mangomint sell several of these as add-ons.</span></div>
       <div><svg class="wi" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="40" height="26" rx="3"/><path d="M4 20h40M10 31h10"/><text x="30" y="34" font-size="9" fill="currentColor" stroke="none" font-weight="700">0%</text></svg><b>0%</b><h4>Added on card payments</h4><p>Cleo takes nothing on processing. Use Stax wholesale rates or your own Stripe account.</p><span class="vs">Vagaro from 2.2% + 19¢ · Mangomint 2.45% + 15¢</span></div>
@@ -1065,7 +1066,7 @@ go('calendar');
 
 
 <section id="switching">
-  <div class="intro"><span class="eb up">Switching</span><h2 class="up">Bring everything. Run both until you're sure.</h2><p>Clients, upcoming appointments, services, staff and hours, products with stock, packages, memberships, gift cards and promo codes come with you.</p></div>
+  <div class="intro"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Switching</span><h2 class="up">Bring everything. Run both until you're sure.</h2><p>Clients, upcoming appointments, services, staff and hours, products with stock, packages, memberships, gift cards and promo codes come with you.</p></div>
   <div class="mig" aria-hidden="true"><div class="mg-old"><span>Your old app</span><i></i><i></i><i></i></div><div class="mg-lane"><em style="--d:0s">Clients</em><em style="--d:.8s">Appointments</em><em style="--d:1.6s">Gift cards</em><em style="--d:2.4s">Products</em><em style="--d:3.2s">Memberships</em></div><div class="mg-new"><b>CLEO</b><span>Imported ✓</span></div></div>
   <ol>
     <li><svg class="si" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><b class="up">Export</b><p>Download clients, services and appointments from your current software, then upload them as CSV or Excel under Settings → Import, with a preview first.</p></li>
@@ -1097,7 +1098,7 @@ go('calendar');
 @media(max-width:860px){#pricing .wrap{grid-template-columns:1fr}}
 </style>
 <section id="pricing">
-  <div class="pr-hd"><span class="eb up">Pricing</span><h2 class="up">One plan. Everything in it.</h2><p class="pr-sub">Starting price a month</p></div>
+  <div class="pr-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Pricing</span><h2 class="up">One plan. Everything in it.</h2><p class="pr-sub">Starting price a month</p></div>
   <div class="pr-vs">
     <div class="pv me"><span class="nm">Cleo Booking</span><b>$15</b><span class="bar"><i style="--w:12.5%"></i></span><small>Every tool included · 1 location, 1 active staff</small><a class="btn" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
     <div class="pv"><span class="nm">Vagaro</span><b>$30</b><span class="bar"><i style="--w:25%"></i></span><small>1 calendar · payroll and forms extra</small></div>
