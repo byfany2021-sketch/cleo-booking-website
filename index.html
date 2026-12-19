@@ -139,8 +139,8 @@ section.lux .one-app{animation:bb-float 5s ease-in-out infinite,bb-hue 8s ease-i
 .bb-amb i{position:absolute;bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;background:var(--bubd);background-color:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);animation:bb-rise var(--t) linear infinite;animation-delay:var(--dl)}
 @media(prefers-reduced-motion:reduce){.orb-b span,section.lux .one-app,.mg-new,.bu-i,.bb-amb i,.pr-inc.bb-in li::before{animation:none!important}.pr-inc li::before{transform:none}}
 
-.lg .one b .bo,.lg .bo{font-size:1em;letter-spacing:inherit;display:inline-block;position:relative;-webkit-text-fill-color:transparent}
-.lg .bo::before{content:"";position:absolute;left:-.04em;top:50%;width:.86em;height:.86em;transform:translateY(-50%);border-radius:50%;box-shadow:inset 0 0 0 .115em currentColor;background:radial-gradient(ellipse 22% 14% at 36% 32%,#fff 0 55%,rgba(255,255,255,0) 100%),radial-gradient(circle,rgba(201,221,246,.25) 0 40%,rgba(201,221,246,.75) 58%,rgba(246,201,216,.85) 68%,rgba(207,240,225,.85) 76%,transparent 80%);animation:bb-hue 6s ease-in-out infinite}
+.lg .one b .bo,.bo{font-size:1em;letter-spacing:inherit;display:inline-block;position:relative;-webkit-text-fill-color:transparent}
+.bo::before{content:"";position:absolute;left:-.04em;top:50%;width:.86em;height:.86em;transform:translateY(-50%);border-radius:50%;box-shadow:inset 0 0 0 .115em currentColor;background:radial-gradient(ellipse 22% 14% at 36% 32%,#fff 0 55%,rgba(255,255,255,0) 100%),radial-gradient(circle,rgba(236,240,250,.6) 0 40%,rgba(201,221,246,.8) 58%,rgba(246,201,216,.85) 68%,rgba(207,240,225,.85) 76%,transparent 80%);animation:bb-hue 6s ease-in-out infinite}
 
 /* big transparent bubble in gallery header */
 @keyframes bbm-float{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-6px) scale(1.02,.98)}50%{transform:translateY(-10px) scale(.98,1.02)}75%{transform:translateY(-4px) scale(1.01,.99)}}
@@ -209,7 +209,20 @@ section.lux .one-app{animation:bb-float 5s ease-in-out infinite,bb-hue 8s ease-i
 .fm2 .cx-btn{margin-top:auto}
 @media(prefers-reduced-motion:reduce){.cx-card::after{animation:none}}
 
-.lg .bo::after{content:"";position:absolute;left:.15em;top:50%;width:.48em;height:.48em;margin-top:-.24em;border-radius:50%;border:.06em solid transparent;border-top-color:currentColor;opacity:.4;transform:rotate(-45deg)}
+.bo::after{content:"";position:absolute;left:.15em;top:50%;width:.48em;height:.48em;margin-top:-.24em;border-radius:50%;border:.06em solid transparent;border-top-color:currentColor;opacity:.4;transform:rotate(-45deg)}
+
+/* hero notifications — bubble glass */
+.nt{animation:bb-float 6s ease-in-out infinite}
+.nt div{position:relative;overflow:hidden;border-radius:999px!important;padding:12px 22px 12px 12px!important;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42))!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 -8px 18px rgba(201,221,246,.35),inset 0 6px 14px rgba(255,255,255,.6),0 18px 36px -18px rgba(40,50,80,.45)!important}
+.nt div::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(110deg,rgba(246,201,216,.95),rgba(201,221,246,.95),rgba(207,240,225,.95),rgba(247,227,194,.95),rgba(246,201,216,.95));background-size:250% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:nt-iri 6s linear infinite;pointer-events:none}
+.nt div::after{content:"";position:absolute;left:14%;top:4px;width:40%;height:9px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(255,255,255,0));opacity:.85;pointer-events:none}
+.nt div span,.nt div i{position:relative;z-index:1}
+@keyframes nt-iri{to{background-position:-250% 0}}
+@media(max-width:860px){.nt div{padding:8px 16px 8px 8px!important}}
+@media(prefers-reduced-motion:reduce){.nt,.nt div::before{animation:none}}
+.mg-new .bo,.one-app .bo,.ipx-lg .bo{font:inherit!important;font-size:1em!important;letter-spacing:inherit!important;opacity:1!important;text-transform:none!important;text-shadow:none!important}
+section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;white-space:nowrap}section.lux .eb{margin-bottom:-2px}
+@media(max-width:860px){section.lux .one-app span{font-size:13px!important;letter-spacing:2px!important}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -381,8 +394,8 @@ header.slim nav{display:none}
   </div>
   <div class="tx rise">
     <span class="eb up">All-in-one salon software</span>
-    <h1 class="ht">The whole salon, run from one app</h1>
-    <div class="one" aria-hidden="true"><div class="one-t"><span class="o" style="--d:0.00s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><em>Booking</em></span><span class="o" style="--d:0.18s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><em>Checkout</em></span><span class="o" style="--d:0.36s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg></i><em>Payroll</em></span><span class="o" style="--d:0.54s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 4l3 1-1 4 5 5 4-1 1 3-3 3C10 19 5 14 4 7z"/></svg></i><em>AI calls</em></span><span class="o" style="--d:0.72s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg></i><em>Texts</em></span><span class="o" style="--d:0.90s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="8" width="18" height="12"/><path d="M12 8v12M3 12h18M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/></svg></i><em>Gift cards</em></span></div><div class="one-ar"><b></b><b style="animation-delay:.6s"></b><b style="animation-delay:1.2s"></b></div><div class="one-app"><span>CLEO</span><small>One app</small></div></div>
+    <h1 class="ht"><span class="hl">The whole salon,</span> <span class="hl">run from one app</span></h1>
+    <div class="one" aria-hidden="true"><div class="one-t"><span class="o" style="--d:0.00s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><em>Booking</em></span><span class="o" style="--d:0.18s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><em>Checkout</em></span><span class="o" style="--d:0.36s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg></i><em>Payroll</em></span><span class="o" style="--d:0.54s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 4l3 1-1 4 5 5 4-1 1 3-3 3C10 19 5 14 4 7z"/></svg></i><em>AI calls</em></span><span class="o" style="--d:0.72s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg></i><em>Texts</em></span><span class="o" style="--d:0.90s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="8" width="18" height="12"/><path d="M12 8v12M3 12h18M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/></svg></i><em>Gift cards</em></span></div><div class="one-ar"><b></b><b style="animation-delay:.6s"></b><b style="animation-delay:1.2s"></b></div><div class="one-app"><span>CLE<span class="bo" aria-hidden="true">O</span></span><small>One app</small></div></div>
     <p>Booking, checkout, payroll and an AI receptionist. From $15 a month.</p>
     <div class="bt"><a class="btn k" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a><a class="btn ol" href="#hero">See the app</a></div>
   </div>
@@ -393,7 +406,7 @@ header.slim nav{display:none}
   <div class="qa-in">
     <div class="qa-dev"><div class="ipx" id="ipx" role="img" aria-label="Cleo app on an iPad, changing with each question">
       <div class="ipx-s">
-        <aside><span class="ipx-lg">CLEO</span><i data-n="0">Billing</i><i data-n="1">Setup</i><i data-n="2">Checkout</i><i data-n="3">Calls</i><i data-n="4">Import</i></aside>
+        <aside><span class="ipx-lg">CLE<span class="bo" aria-hidden="true">O</span></span><i data-n="0">Billing</i><i data-n="1">Setup</i><i data-n="2">Checkout</i><i data-n="3">Calls</i><i data-n="4">Import</i></aside>
         <div class="ipx-m">
           <div class="sc" data-i="0"><h5>Plan &amp; billing</h5><div class="pl"><span>Cleo · every tool</span><b>$15</b></div><div class="ln"><span>1 location · 1 active staff</span><b>$15</b></div><div class="ln"><span>+ 2 artists</span><b>$20</b></div><div class="ln"><span>3 inactive staff</span><b>Free</b></div><div class="ln"><span>Payroll · forms · campaigns</span><b>Included</b></div><div class="gt"><span>This month</span><b>$35</b></div></div>
           <div class="sc" data-i="1"><h5>Free trial</h5><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b>30<small>days free</small></b></div><div class="ck">Clients imported</div><div class="ck">Services and prices set</div><div class="ck">Booking page live</div><div class="nc">No card on file · nothing charged</div></div>
@@ -1191,7 +1204,7 @@ go('calendar');
 
 <section id="switching">
   <div class="intro"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Switching</span><h2 class="up">Bring everything. Run both until you're sure.</h2><p>Clients, upcoming appointments, services, staff and hours, products with stock, packages, memberships, gift cards and promo codes come with you.</p></div>
-  <div class="mig" aria-hidden="true"><div class="mg-old"><span>Your old app</span><i></i><i></i><i></i></div><div class="mg-lane"><em style="--d:0s">Clients</em><em style="--d:.8s">Appointments</em><em style="--d:1.6s">Gift cards</em><em style="--d:2.4s">Products</em><em style="--d:3.2s">Memberships</em></div><div class="mg-new"><b>CLEO</b><span>Imported ✓</span></div></div>
+  <div class="mig" aria-hidden="true"><div class="mg-old"><span>Your old app</span><i></i><i></i><i></i></div><div class="mg-lane"><em style="--d:0s">Clients</em><em style="--d:.8s">Appointments</em><em style="--d:1.6s">Gift cards</em><em style="--d:2.4s">Products</em><em style="--d:3.2s">Memberships</em></div><div class="mg-new"><b>CLE<span class="bo" aria-hidden="true">O</span></b><span>Imported ✓</span></div></div>
   <ol>
     <li><svg class="si" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><b class="up">Export</b><p>Download clients, services and appointments from your current software, then upload them as CSV or Excel under Settings → Import, with a preview first.</p></li>
     <li><svg class="si" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 19h14"/></svg><b class="up">We load the rest</b><p>During your trial we import staff and hours, packages, memberships, gift card balances, products and stock, and promo codes.</p></li>
