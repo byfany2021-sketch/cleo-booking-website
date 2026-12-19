@@ -2388,7 +2388,6 @@ section .eb{margin-bottom:8px!important}
 #compare .why{margin-top:10px!important;padding-top:20px!important}
 #compare .why .sec-hd{margin-bottom:8px!important}
 /* templates */
-#templates .tp,#templates .tpl-g>*{max-height:300px}
 #templates .tpl-g{transform:scale(.88);transform-origin:top left;margin-bottom:-40px}
 /* compare: full table and "six things" behind buttons */
 #compare #sbs .fold:not(.open){max-height:0!important}
@@ -2450,6 +2449,46 @@ section.lux .btn.ol{color:#111!important;border-color:#111!important;flex:none!i
 </style>
 <style>@media(max-width:860px) and (max-height:740px){section.lux .hp img{object-position:50% 82%!important}section.lux .tx{padding-top:28px!important;padding-bottom:18px!important}section.lux .tx .eb{display:none!important}section.lux .lx-more{width:24px;height:24px;font-size:15px}}</style>
 <script>(function(){var b=document.querySelector('.lx-more'),s=document.querySelector('section.lux');b&&(b.onclick=function(){var o=s.classList.toggle('lx-on');b.setAttribute('aria-expanded',o)})})();</script>
+<style id="mph">
+/* mobile — natural phone mockups */
+@media(max-width:860px){
+/* shared bezel look */
+#booking .ph2,#tools .orb-ph{background:#141414!important;border-radius:40px!important;padding:7px!important;box-shadow:0 0 0 1px #2c2c2c,inset 0 0 0 1px #3a3a3a,0 34px 60px -30px rgba(0,0,0,.5)!important;position:relative}
+#booking .ph2::after,#tools .orb-ph::after{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:62px;height:18px;border-radius:999px;background:#000;z-index:3}
+/* booking phone */
+#booking .bk-tabs{display:none!important}
+#booking .bk-stage{transform:none!important;margin:0 auto!important}
+#booking .ph2{width:214px!important;height:468px!important;aspect-ratio:auto!important;margin:4px auto 0!important;transform:none!important}
+#booking .ph2 .sc{border-radius:33px!important}
+#booking .ph2 .tp{padding:38px 0 10px!important;flex:none!important}
+#booking .ph2 .tp .lg{font-size:11px!important}
+#booking .ph2 .bd{padding:12px 12px 10px!important;gap:8px!important;font-size:11.5px!important}
+#booking .ph2 .bd b{font-size:11px!important}
+#booking .ph2 .sv{padding:10px!important;border-radius:8px}
+#booking .ph2 .dy,#booking .ph2 .tm{font-size:11px!important;gap:5px!important}
+#booking .ph2 .dy span,#booking .ph2 .tm span{padding:7px 0!important;border-radius:8px}
+#booking .ph2 .sv{padding:8px 10px!important}
+#booking .ph2 .bd{overflow:hidden}
+#booking .ph2 .bd>small,#booking .ph2 .bd>p{display:none!important}
+#booking .ph2 .go{padding:13px!important;font-size:9.5px!important;border-radius:10px;margin:auto 0 4px!important}
+#booking .ph2 .bd>*:not(.go){border-radius:8px}
+#booking .bk-cta,#booking .btn{margin-top:16px!important}
+/* tools phone */
+#tools .orb-d{max-width:none!important;width:178px!important}
+#tools .orb-ph{width:178px!important;aspect-ratio:9/19.5!important;animation:none!important}
+#tools .orb-sc{border-radius:33px!important;padding:44px 12px 14px!important;font-size:10.5px!important;gap:8px!important}
+#tools .orb-sc *{max-width:100%}
+/* touchpoints: phone carousel */
+#templates .tpl-g{transform:none!important;margin:0 -16px!important;padding:4px 16px 14px!important;gap:14px!important;display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory}
+#templates .tpl-g>*{flex:0 0 184px!important;max-height:none!important;scroll-snap-align:center}
+#templates .tp.cx{width:184px!important;aspect-ratio:9/19.5!important;border:7px solid #141414!important;border-radius:38px!important;padding:40px 14px 14px!important;box-shadow:0 0 0 1px #2c2c2c,0 30px 50px -30px rgba(0,0,0,.45)!important;position:relative;transform:none!important;overflow:hidden}
+#templates .tp.cx::after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:56px;height:16px;border-radius:999px;background:#000}
+/* gallery phones bigger + cleaner */
+.gal .ui.ph{width:70%!important;border-width:6px!important;border-radius:40px 40px 0 0!important}
+.gal .ui.ph::before{top:7px!important;width:30%!important;height:15px!important}
+.gal .hint{display:none!important}
+}
+</style>
 </body>
 
 
