@@ -803,7 +803,7 @@ header.slim nav{display:none}
 .ap2:hover{filter:brightness(.97)}
 .ap2.new{animation:pop .5s ease}
 @keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
-.c-rose{background:#EDEDED;--a:#1D1D1D}.c-sage{background:#EDEDED;--a:#8A8A8A}.c-sand{background:#F4F4F4;--a:#8A8A8A}.c-mist{background:#E2E2E2;--a:#4D4D4D}.c-ink{background:#000000;color:#fff;--a:#1D1D1D}
+.c-rose{background:#FCE7EC;--a:#D97A96}.c-sage{background:#E4F2E9;--a:#5FA07A}.c-sand{background:#FAEFD9;--a:#C8963F}.c-mist{background:#E3EDFA;--a:#5E8CC8}.c-ink{background:#000000;color:#fff;--a:#1D1D1D}
 /* week */
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .wk .d{background:#fff;border:1px solid #e6e6e6;border-radius:10px;padding:8px;min-height:320px;display:flex;flex-direction:column;gap:5px}
@@ -928,7 +928,7 @@ header.slim nav{display:none}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const STAFF=[{n:'Camille R.',l:0,c:'#1D1D1D'},{n:'Hailey J.',l:0,c:'#8A8A8A'},{n:'Serena K.',l:0,c:'#8A8A8A'},{n:'Vivian L.',l:1,c:'#4D4D4D'},{n:'Margot S.',l:1,c:'#6E6E6E'}];
+const STAFF=[{n:'Camille R.',l:0,c:'#D97A96'},{n:'Hailey J.',l:0,c:'#5FA07A'},{n:'Serena K.',l:0,c:'#C8963F'},{n:'Vivian L.',l:1,c:'#5E8CC8'},{n:'Margot S.',l:1,c:'#9A7CC4'}];
 const SV={'Volume full set':[180,'c-rose'],'Lash fill':[75,'c-sand'],'Classic set':[140,'c-rose'],'Brow lamination':[85,'c-sage'],'Signature facial':[130,'c-mist'],'Lash lift':[95,'c-sage'],'Hybrid full set':[160,'c-rose'],'Wax':[45,'c-sand'],'Brow tint':[35,'c-sage'],'K-Facial':[130,'c-mist']};
 let AP=[[0,9,1,'Grace H.','Lash lift'],[0,10,1.5,'Jenna K.','Classic set'],[0,11.5,2,'Lily O.','Hybrid full set'],[0,13.5,2,'Maria L.','Volume full set'],[0,15.5,1.5,'Rae S.','Classic set'],[1,9,0.5,'Ella W.','Brow tint'],[1,9.5,1,'Nora P.','Lash fill'],[1,10.5,1,'Iris K.','Lash lift'],[1,11.5,1.5,'Hana Y.','K-Facial'],[1,13,2,'Chloe P.','Volume full set'],[1,15,0.5,'Mia L.','Brow tint'],[1,15.5,1.5,'Sara M.','Signature facial'],[2,9,2,'Yuna C.','Volume full set'],[2,11,1,'Bea T.','Lash fill'],[2,12,2,'Claire D.','Hybrid full set'],[2,14,2,'June A.','Hybrid full set'],[2,16,1,'Amelia F.','Lash fill'],[3,9,1,'Tessa B.','Brow lamination'],[3,10,1,'Erin G.','Lash fill'],[3,11,0.5,'Paige N.','Brow tint'],[3,11.5,2,'Leah V.','Hybrid full set'],[3,13.5,2,'Ruby Q.','Volume full set'],[3,15.5,1.5,'Stella J.','Classic set'],[4,9,1,'Faith E.','Brow lamination'],[4,10,1.5,'Quinn R.','K-Facial'],[4,11.5,2,'Hope M.','Volume full set'],[4,13.5,1.5,'Jill W.','K-Facial'],[4,15,1.5,'Kara S.','K-Facial'],[4,16.5,0.5,'Lena P.','Brow tint']];
 let loc='all',cur='calendar',view='day',sel=null,tip=.2;
@@ -2521,6 +2521,35 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 .gal .hint{display:none!important}
 }
 </style>
+<style id="cues">
+/* functional color cues inside app screens (site chrome stays B&W) */
+:root{--ok:#2E9E6A;--okb:#E3F5EC;--warn:#C98A1B;--warnb:#FBF1DC;--info:#4C7FC4;--infob:#E6EEF9;--new:#D97A96;--newb:#FCE7EC}
+.ap2{color:#1d1d1d}
+.ap2:hover{filter:brightness(.97)}
+.ab-chip,.ab-ok{background:var(--okb)!important;color:var(--ok)!important;border-color:transparent!important}
+.ab-chip.warn,.ab-chip.k{background:var(--warnb)!important;color:var(--warn)!important}
+.ab-bar i,.pg i{background:linear-gradient(90deg,#9FD3B5,var(--ok))!important}
+.ab-pay b,.ab-ok b{color:var(--ok)!important}
+.act-ov .ok,.ab-ck i{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+/* booking phone: selected states with brand accent */
+.ph2 .dy .on,.ph2 .tm .on{background:#D97A96!important;border-color:#D97A96!important;color:#fff!important}
+.ph2 .sv.on,.ph2 .sv:first-of-type{border-color:#D97A96!important;background:#FFF6F8}
+.bkd .on,.bkd .sv.on{background:#D97A96!important;border-color:#D97A96!important;color:#fff!important}
+.bkd .sv.on{background:#FFF6F8!important;color:#1d1d1d!important}
+.lg-c{display:inline-flex;gap:10px;align-items:center;margin-left:auto;font-size:9.5px;color:#555;flex-wrap:wrap}
+.lg-c i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media(max-width:860px){.lg-c{display:none}}
+/* touchpoint screens: chosen date + confirmations */
+.tp.cx .cx-d i.on{border-color:var(--b,#D97A96)!important}
+/* hero notification icons */
+.nt div:nth-of-type(1) i{background:var(--newb)!important;color:var(--new)!important}
+.nt div:nth-of-type(2) i{background:var(--okb)!important;color:var(--ok)!important}
+.nt div:nth-of-type(3) i{background:var(--infob)!important;color:var(--info)!important}
+.nt i svg{stroke:currentColor!important}
+/* tools phone time picks */
+.orb-sc .on,.orb-sc .k{background:#D97A96!important;border-color:#D97A96!important;color:#fff!important}
+</style>
+<script>(function(){var r=document.querySelector('#hero .row2');if(!r)return;var d=document.createElement('span');d.className='lg-c';d.innerHTML='<span><i style="background:#D97A96"></i>Lash sets</span><span><i style="background:#5FA07A"></i>Lift &amp; brow</span><span><i style="background:#C8963F"></i>Fills &amp; wax</span><span><i style="background:#5E8CC8"></i>Facials</span>';r.appendChild(d)})();</script>
 </body>
 
 
