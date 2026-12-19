@@ -2519,7 +2519,7 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 /* touchpoints: phone carousel */
 #templates .tpl-g{transform:none!important;margin:0 -16px!important;padding:4px 16px 14px!important;gap:14px!important;display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory}
 #templates .tpl-g>*{flex:0 0 184px!important;max-height:none!important;scroll-snap-align:center}
-#templates .tp.cx{width:184px!important;aspect-ratio:9/19.5!important;border:7px solid #141414!important;border-radius:38px!important;padding:40px 14px 14px!important;box-shadow:0 0 0 1px #2c2c2c,0 30px 50px -30px rgba(0,0,0,.45)!important;position:relative;transform:none!important;overflow:hidden}
+#templates .tp.cx{width:184px!important;aspect-ratio:9/19.5!important;border-width:7px!important;border-style:solid!important;border-radius:38px!important;padding:40px 14px 14px!important;box-shadow:0 0 0 1px #2c2c2c,0 30px 50px -30px rgba(0,0,0,.45)!important;position:relative;transform:none!important;overflow:hidden}
 #templates .tp.cx::after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:56px;height:16px;border-radius:999px;background:#000}
 /* gallery phones bigger + cleaner */
 .gal .ui.ph{width:70%!important;border-width:6px!important;border-radius:40px 40px 0 0!important}
@@ -2577,10 +2577,11 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 .tpl .tp.cx{position:relative;overflow:hidden;transition:border-color .4s,box-shadow .4s,background .4s}
 .tpl .tp.cx>*:not(.tb){position:relative;z-index:1}
 /* frames */
-.tpl.fr-brand-color .tp.cx{border-color:var(--b)!important}
-.tpl.fr-gold .tp.cx{border-color:#C9A96E!important;box-shadow:0 0 0 1px #E8D3A6,0 24px 44px -26px rgba(150,110,40,.45)!important}
-.tpl.fr-pearl .tp.cx{border-color:#FBFBFB!important;box-shadow:0 0 0 1px #E4E4E4,0 2px 0 1px #fff inset,0 26px 46px -26px rgba(0,0,0,.25)!important}
-.tpl.fr-bubble .tp.cx{border-color:transparent!important;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,#F6C9D8,#C9DDF6 30%,#CFF0E1 55%,#F7E3C2 78%,#E6D6F6) border-box!important;background-size:100% 100%,300% 300%!important;animation:frsh 8s ease-in-out infinite alternate;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 26px 50px -26px rgba(120,130,170,.45)!important}
+#templates.fr-black .tp.cx{border-color:#141414!important}
+#templates.fr-brand-color .tp.cx{border-color:var(--b)!important}
+#templates.fr-gold .tp.cx{border-color:#C9A96E!important;box-shadow:0 0 0 1px #E8D3A6,0 24px 44px -26px rgba(150,110,40,.45)!important}
+#templates.fr-pearl .tp.cx{border-color:#FBFBFB!important;box-shadow:0 0 0 1px #E4E4E4,0 2px 0 1px #fff inset,0 26px 46px -26px rgba(0,0,0,.25)!important}
+#templates.fr-bubble .tp.cx{border-color:transparent!important;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,#F6C9D8,#C9DDF6 30%,#CFF0E1 55%,#F7E3C2 78%,#E6D6F6) border-box!important;background-size:100% 100%,300% 300%!important;animation:frsh 8s ease-in-out infinite alternate;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 26px 50px -26px rgba(120,130,170,.45)!important}
 @keyframes frsh{to{background-position:0 0,100% 100%}}
 /* swatches in the picker */
 .fr-sw{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:6px;vertical-align:-2px;border:3px solid #111;box-sizing:border-box}
@@ -2593,7 +2594,15 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 .tpl.bb-lots .tb{display:block}
 .tpl.bb-lots .tb{opacity:.9}
 .tpl.bb-soft .cx-btn,.tpl.bb-lots .cx-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 16px -8px var(--b)}
-@media(prefers-reduced-motion:reduce){.tpl .tb,.tpl.fr-bubble .tp.cx{animation:none}}
+@media(prefers-reduced-motion:reduce){.tpl .tb,#templates.fr-bubble .tp.cx{animation:none}}
+</style>
+<style id="glass">
+/* lighter device frames: thin dark outline + frosted glass bezel */
+.ph2,#booking .ph2,.orb-ph,#tools .orb-ph,.ipx,.hs-dev{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(236,238,244,.6))!important;box-shadow:0 0 0 1.5px #1c1c1c,inset 0 0 0 1px rgba(255,255,255,.95),0 30px 60px -32px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.gal .ui.ph{border-color:rgba(250,250,252,.92)!important;box-shadow:0 0 0 1.5px #1c1c1c,0 30px 60px -32px rgba(0,0,0,.35)!important}
+#templates.fr-black .tp.cx{border-color:rgba(248,248,250,.95)!important;box-shadow:0 0 0 1.5px #1c1c1c,0 26px 46px -28px rgba(0,0,0,.3)!important}
+.fr-sw.fr-black{border:1.5px solid #111;background:#f4f4f4}
+#booking .ph2::after,#tools .orb-ph::after,#templates .tp.cx::after,.gal .ui.ph::before{background:#1c1c1c!important}
 </style>
 </body>
 
