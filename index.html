@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Black-and-white luxury website for Cleo Booking, all-in-one salon software from $15 a month. Opens with a full-bleed photo hero with animated booking notifications and a scrolling feature ribbon, then tap-to-answer quick questions, a live app preview, a tabbed feature showcase, a cost comparison, a price calculator and a black footer. Couture fashion-house style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Italiana&family=Lora:wght@400;600&family=Montserrat:wght@400;600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#1D1D1D;--k:#000;--mut:#767676;--line:#E5E5E5;--soft:#F2F2F2}
 *{box-sizing:border-box;min-width:0}
@@ -300,6 +301,53 @@ section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;w
 .sbs tbody tr:not(.g):hover td,.sbs tbody tr:not(.g):hover th{background:#FAFAF8}
 .sbs tbody tr:not(.g):hover td.me{background:#111}
 @media(max-width:700px){.sbs{padding:0 0 0 16px}.sbs th,.sbs td{padding:11px 12px;font-size:12px}.sbs tbody th,.sbs thead th:first-child{position:sticky;left:0;background:#fff;z-index:2}}
+
+/* design simulator */
+.tpl{--b:#111;--bt:#fff;--bg:#fff;--ink:#111;--fh:'Archivo',sans-serif;--fb:'Archivo',sans-serif;--fs:125%;--hw:600;--r:0px;--br:0px}
+.ds{max-width:1100px;margin:0 auto 34px;padding:22px 26px;background:#fff;border:1px solid #E6E3DE;display:grid;gap:12px}
+.ds-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.ds-l{font:600 9.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.5px;text-transform:uppercase;color:#111}
+.ds-o{display:flex;flex-wrap:wrap;gap:6px}
+.ds-o button{all:unset;cursor:pointer;padding:7px 12px;border:1px solid #DDD;font:400 12px 'Archivo',sans-serif;color:#333;background:#fff;transition:border-color .2s,background .2s}
+.ds-o button:hover{border-color:#111}
+.ds-o button[aria-pressed=true]{border-color:#111;box-shadow:inset 0 0 0 1px #111;color:#000}
+.ds-o button.sw{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #DDD}
+.ds-o button.sw[aria-pressed=true]{box-shadow:0 0 0 2px #111}
+.ds-o label.sw{width:26px;height:26px;border-radius:50%;cursor:pointer;background:conic-gradient(#F6C9D8,#C9DDF6,#CFF0E1,#F7E3C2,#F6C9D8);box-shadow:0 0 0 1px #DDD;position:relative;overflow:hidden}
+.ds-o label.sw input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ds-o label.up{padding:7px 12px;border:1px dashed #BBB;font:400 12px 'Archivo',sans-serif;cursor:pointer;color:#555}
+.ds-o label.up input{display:none}
+.ds-o .fb b{font-weight:600;margin-right:6px}
+.ds-n{margin:4px 0 0;font-size:11.5px;color:#888}
+.tpl .tp.cx{background:var(--bg);color:var(--ink);font-family:var(--fb);transition:background .4s,color .4s}
+.tpl .tp.cx *{transition:background-color .4s,border-color .4s,color .4s,border-radius .3s}
+.tpl .cx-hd,.tpl .cx-lb,.tpl .cx-em b,.tpl .cx-btn,.tpl .cx-f label{font-family:var(--fh);font-stretch:var(--fs)}
+.tpl .cx-hd,.tpl .cx-r,.tpl .cx-t:first-of-type,.tpl .cx-d+.cx-t{border-color:color-mix(in srgb,var(--ink) 12%,transparent)!important}
+.tpl .cx-r{border-color:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tpl .cx-r span small,.tpl .cx-hd small,.tpl .cx-ts,.tpl .cx-em p,.tpl .cx-ft,.tpl .cx-t{color:color-mix(in srgb,var(--ink) 55%,var(--bg))}
+.tpl .cx-t.k,.tpl .cx-lb,.tpl .cx-f label,.tpl .cx-r b,.tpl .cx-t b{color:var(--ink)}
+.tpl .cx-d i,.tpl .cx-am i{border-radius:var(--r);border-color:color-mix(in srgb,var(--ink) 18%,transparent);color:color-mix(in srgb,var(--ink) 65%,var(--bg))}
+.tpl .cx-d i b,.tpl .cx-am i{color:var(--ink)}
+.tpl .cx-d i.on,.tpl .cx-am i.on{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b);background:color-mix(in srgb,var(--b) 8%,var(--bg))}
+.tpl .cx-btn{background:var(--b);color:var(--bt);border-radius:var(--br)}
+.tpl .cx-bu{background:color-mix(in srgb,var(--ink) 7%,var(--bg));color:var(--ink);border-radius:calc(var(--r) + 6px) calc(var(--r) + 6px) calc(var(--r) + 6px) 3px}
+.tpl .cx-bu.me{background:var(--b);color:var(--bt);border-radius:calc(var(--r) + 6px) calc(var(--r) + 6px) 3px calc(var(--r) + 6px)}
+.tpl .cx-card{background:var(--b);color:var(--bt);border-radius:var(--r)}
+.tpl .cx-f label span{border-color:var(--ink)}
+.tpl .cx-ck i{border-color:var(--ink)}.tpl .cx-ck i::after{border-color:var(--b)}
+.tpl .cx-sig svg{stroke:var(--ink)}.tpl .cx-sig{border-color:var(--ink)}
+.tpl .cx-em b{font-weight:var(--hw)}
+.mlogo{display:block;line-height:1;background:none!important;padding:0!important}
+.mlogo .w{font-family:var(--fh);font-stretch:var(--fs);font-weight:var(--hw);font-size:11px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;display:block}
+.mlogo .t{display:block;font:400 6.5px var(--fb);letter-spacing:.4em;text-transform:uppercase;margin-top:5px;opacity:.7}
+.mlogo .sc{font:italic 500 19px 'Cormorant Garamond',serif;letter-spacing:.02em;text-transform:none}
+.mlogo .mo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid currentColor;font:500 15px/1 'Bodoni Moda',serif;padding-top:1px;box-sizing:border-box}
+.mlogo img{display:inline-block;max-height:30px;max-width:120px;object-fit:contain}
+.cx-hd .mlogo{margin-bottom:0}
+.cx-em .mlogo{margin-bottom:6px;color:color-mix(in srgb,var(--ink) 60%,var(--bg))}
+.cx-card .mlogo .w{font-size:15px}.cx-card .mlogo .sc{font-size:26px}.cx-card .mlogo .mo{width:40px;height:40px;font-size:20px}
+.cx-card .mlogo img{max-height:44px;filter:none}
+@media(max-width:700px){.ds{margin:0 16px 24px;padding:16px}.ds-row{grid-template-columns:1fr;gap:6px}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -1171,11 +1219,20 @@ go('calendar');
 </style>
 <section class="tpl" id="templates" aria-label="What your clients see">
   <div class="sec-hd"><span class="eb up">What your clients see</span><h2 class="up">Every touchpoint, already designed</h2><p>Booking page, reminders, campaigns, gift cards and forms look polished from day one.</p></div>
+  <div class="ds" id="ds" aria-label="Try the design settings">
+    <div class="ds-row"><span class="ds-l">Start from a look</span><div class="ds-o" data-k="look"></div></div>
+    <div class="ds-row"><span class="ds-l">Brand color</span><div class="ds-o" data-k="color"></div></div>
+    <div class="ds-row"><span class="ds-l">Fonts</span><div class="ds-o" data-k="font"></div></div>
+    <div class="ds-row"><span class="ds-l">Logo</span><div class="ds-o" data-k="logo"></div></div>
+    <div class="ds-row"><span class="ds-l">Background</span><div class="ds-o" data-k="bg"></div></div>
+    <div class="ds-row"><span class="ds-l">Corners</span><div class="ds-o" data-k="corner"></div></div>
+    <p class="ds-n">The same settings you get in Cleo under Settings → Design. Change one and every page your clients see changes with it. Sample salon.</p>
+  </div>
   <div class="tpl-g">
-    <figure><div class="tp cx"><div class="cx-hd">Maison Lash &amp; Skin</div><div class="cx-lb">Your visit</div><div class="cx-r"><span>Volume full set<small>Camille R. · 2 hr</small></span><b>$180</b></div><div class="cx-r"><span>Lash bath<small>Add-on</small></span><b>$15</b></div><div class="cx-lb">Date</div><div class="cx-d"><i>Mon<b>15</b></i><i class="on">Tue<b>16</b></i><i>Wed<b>17</b></i><i>Thu<b>18</b></i></div><div class="cx-t"><span>Subtotal</span><b>$195</b></div><div class="cx-t k"><span>Deposit due today</span><b>$50</b></div><div class="cx-btn">Confirm booking</div></div><figcaption>Booking page</figcaption></figure>
-    <figure><div class="tp cx sm"><div class="cx-hd">Maison Lash &amp; Skin<small>Text message · Today 9:41 AM</small></div><div class="cx-bu">Hi Olivia, a reminder of your volume fill with Camille tomorrow at 11:00. Reply C to confirm.</div><div class="cx-bu me">C</div><div class="cx-bu">Thank you, you're confirmed. See you tomorrow.</div><div class="cx-ts">Three weeks later</div><div class="cx-bu">Time for your fill? Book in one tap: cleo.link/maison</div></div><figcaption>Reminder texts</figcaption></figure>
-    <figure><div class="tp cx em2"><div class="cx-hero"></div><div class="cx-em"><small>Maison Lash &amp; Skin</small><b>Holiday glow</b><p>15% off every facial this week. Book by Sunday, December 21.</p><div class="cx-btn">Book now</div><div class="cx-ft">Unsubscribe · View in browser</div></div></div><figcaption>Email campaigns</figcaption></figure>
-    <figure><div class="tp cx"><div class="cx-hd">E-gift card</div><div class="cx-card"><b>MAISON</b><small>Lash &amp; Skin</small><em>$100</em></div><div class="cx-lb">Amount</div><div class="cx-am"><i>$50</i><i class="on">$100</i><i>$150</i></div><div class="cx-f"><label>To<span>Mia</span></label><label>From<span>Olivia</span></label></div><div class="cx-btn">Send gift card</div></div><figcaption>Gift cards</figcaption></figure>
+    <figure><div class="tp cx"><div class="cx-hd"><span class="mlogo"></span></div><div class="cx-lb">Your visit</div><div class="cx-r"><span>Volume full set<small>Camille R. · 2 hr</small></span><b>$180</b></div><div class="cx-r"><span>Lash bath<small>Add-on</small></span><b>$15</b></div><div class="cx-lb">Date</div><div class="cx-d"><i>Mon<b>15</b></i><i class="on">Tue<b>16</b></i><i>Wed<b>17</b></i><i>Thu<b>18</b></i></div><div class="cx-t"><span>Subtotal</span><b>$195</b></div><div class="cx-t k"><span>Deposit due today</span><b>$50</b></div><div class="cx-btn">Confirm booking</div></div><figcaption>Booking page</figcaption></figure>
+    <figure><div class="tp cx sm"><div class="cx-hd"><span class="mlogo"></span><small>Text message · Today 9:41 AM</small></div><div class="cx-bu">Hi Olivia, a reminder of your volume fill with Camille tomorrow at 11:00. Reply C to confirm.</div><div class="cx-bu me">C</div><div class="cx-bu">Thank you, you're confirmed. See you tomorrow.</div><div class="cx-ts">Three weeks later</div><div class="cx-bu">Time for your fill? Book in one tap: cleo.link/maison</div></div><figcaption>Reminder texts</figcaption></figure>
+    <figure><div class="tp cx em2"><div class="cx-hero"></div><div class="cx-em"><span class="mlogo sm"></span><b>Holiday glow</b><p>15% off every facial this week. Book by Sunday, December 21.</p><div class="cx-btn">Book now</div><div class="cx-ft">Unsubscribe · View in browser</div></div></div><figcaption>Email campaigns</figcaption></figure>
+    <figure><div class="tp cx"><div class="cx-hd">E-gift card</div><div class="cx-card"><span class="mlogo inv"></span><em>$100</em></div><div class="cx-lb">Amount</div><div class="cx-am"><i>$50</i><i class="on">$100</i><i>$150</i></div><div class="cx-f"><label>To<span>Mia</span></label><label>From<span>Olivia</span></label></div><div class="cx-btn">Send gift card</div></div><figcaption>Gift cards</figcaption></figure>
     <figure><div class="tp cx fm2"><div class="cx-hd">Lash consent form</div><div class="cx-f"><label>Full name<span>Olivia M.</span></label><label>Allergies<span>None</span></label></div><div class="cx-ck"><i></i>I agree to the aftercare guide</div><div class="cx-ck"><i></i>I allow before and after photos</div><div class="cx-lb">Signature</div><div class="cx-sig"><svg viewBox="0 0 100 24" fill="none" stroke="#000" stroke-width="1.2"><path class="sg" d="M4 18c8-14 12-14 10 0s10-14 16-6 6 8 14-4 10 6 18 2 12-8 20-2"/></svg></div><div class="cx-btn">Submit</div></div><figcaption>Forms &amp; waivers</figcaption></figure>
   </div>
   <p class="tpl-n">Sample designs</p>
@@ -2060,6 +2117,43 @@ var started=false;if('IntersectionObserver'in window){prev=0;$('cvsave').textCon
 function up(){var L=window.cvLast;if(!L)return;[0,1,2].forEach(function(i){var e=document.getElementById('sbs'+i);if(e)e.innerHTML=f(L.C[i])+'<small>/mo</small>'});
  var st=document.getElementById('cvs'),v=document.querySelector('#cvv .on');var q=document.getElementById('sbsq');if(q&&st&&v)q.textContent=st.textContent+' · '+v.textContent+' card sales · set it in the calculator above'}
 window.cvDraw=function(){o();up()};up();})();
+</script>
+<script>
+(function(){
+var tpl=document.querySelector('.tpl'),ds=document.getElementById('ds');if(!tpl||!ds)return;
+var FONTS={Modern:["'Archivo',sans-serif","'Archivo',sans-serif","125%",600],Elegant:["'Cormorant Garamond',serif","'Jost',sans-serif","100%",600],Luxe:["'Bodoni Moda',serif","'Jost',sans-serif","100%",600],Classic:["'Lora',serif","'Lora',serif","100%",600],Friendly:["'Nunito',sans-serif","'Nunito',sans-serif","100%",800],Bold:["'Montserrat',sans-serif","'Montserrat',sans-serif","100%",800],Chic:["'Italiana',serif","'Jost',sans-serif","100%",400]};
+var BG={White:['#FFFFFF','#111111'],Cream:['#F7F2EA','#1d1a17'],'Light gray':['#F2F2F2','#111111'],'Brand tint':[null,'#111111'],Dark:['#141414','#F5F5F5']};
+var COLORS=['#111111','#C9798F','#B08D57','#6F8F7E','#2B4A6F','#E2725B','#7A5CC9'];
+var CORN={Sharp:[0,0],Rounded:[8,8],'Extra round':[14,999]};
+var LOOKS={Standard:['#111111','White','Modern','Sharp','Wordmark'],Blush:['#C9798F','Cream','Elegant','Extra round','Script'],Minimal:['#111111','White','Chic','Sharp','Wordmark'],'Luxe night':['#C9A96E','Dark','Luxe','Sharp','Monogram'],Spa:['#6F8F7E','Cream','Classic','Rounded','Script'],Studio:['#2B4A6F','Light gray','Bold','Rounded','Wordmark'],Playful:['#E2725B','Cream','Friendly','Extra round','Monogram']};
+var st={look:'Standard',color:'#111111',font:'Modern',bg:'White',corner:'Sharp',logo:'Wordmark',img:null};
+function lum(h){h=h.replace('#','');var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (0.299*r+0.587*g+0.114*b)/255}
+function logoHTML(){if(st.logo==='Upload'&&st.img)return '<img src="'+st.img+'" alt="Your logo">';
+ if(st.logo==='Script')return '<span class="w sc">Maison</span><span class="t">Lash &amp; Skin</span>';
+ if(st.logo==='Monogram')return '<span class="mo">M</span>';
+ return '<span class="w">Maison</span><span class="t">Lash &amp; Skin</span>'}
+function apply(){var f=FONTS[st.font],b=BG[st.bg],c=CORN[st.corner];
+ var bg=b[0]||('color-mix(in srgb,'+st.color+' 10%,#fff)');
+ tpl.style.setProperty('--b',st.color);tpl.style.setProperty('--bt',lum(st.color)>.62?'#111':'#fff');
+ tpl.style.setProperty('--bg',bg);tpl.style.setProperty('--ink',b[1]);
+ tpl.style.setProperty('--fh',f[0]);tpl.style.setProperty('--fb',f[1]);tpl.style.setProperty('--fs',f[2]);tpl.style.setProperty('--hw',f[3]);
+ tpl.style.setProperty('--r',c[0]+'px');tpl.style.setProperty('--br',c[1]+'px');
+ tpl.querySelectorAll('.mlogo').forEach(function(m){m.innerHTML=logoHTML()});
+ ds.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',String(st[x.dataset.k]===x.dataset.v))})}
+function btn(k,v,html,cls){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.dataset.v=v;b.innerHTML=html;if(cls)b.className=cls;
+ b.onclick=function(){if(k==='look'){var L=LOOKS[v];st.color=L[0];st.bg=L[1];st.font=L[2];st.corner=L[3];st.logo=st.img&&st.logo==='Upload'?'Upload':L[4]}st[k]=v;if(k!=='look')st.look='';apply()};return b}
+var O={};ds.querySelectorAll('.ds-o').forEach(function(o){O[o.dataset.k]=o});
+Object.keys(LOOKS).forEach(function(n){O.look.appendChild(btn('look',n,n))});
+COLORS.forEach(function(c){var b=btn('color',c,'','sw');b.style.background=c;b.setAttribute('aria-label','Color '+c);O.color.appendChild(b)});
+var cl=document.createElement('label');cl.className='sw';cl.title='Your own color';cl.innerHTML='<input type="color" value="#C9798F" aria-label="Your own color">';cl.querySelector('input').oninput=function(e){st.color=e.target.value;st.look='';apply()};O.color.appendChild(cl);
+Object.keys(FONTS).forEach(function(n){var b=btn('font',n,'<b>Aa</b>'+n,'fb');b.querySelector('b').style.fontFamily=FONTS[n][0];O.font.appendChild(b)});
+['Wordmark','Script','Monogram'].forEach(function(n){O.logo.appendChild(btn('logo',n,n))});
+var up=document.createElement('label');up.className='up';up.innerHTML='Upload your logo<input type="file" accept="image/*">';
+up.querySelector('input').onchange=function(e){var f=e.target.files[0];if(!f)return;st.img=URL.createObjectURL(f);st.logo='Upload';apply();var u=O.logo.querySelector('[data-v=Upload]');if(!u){u=btn('logo','Upload','Your logo');O.logo.insertBefore(u,up)}apply()};O.logo.appendChild(up);
+Object.keys(BG).forEach(function(n){O.bg.appendChild(btn('bg',n,n))});
+Object.keys(CORN).forEach(function(n){O.corner.appendChild(btn('corner',n,n))});
+apply();
+})();
 </script>
 </body>
 
