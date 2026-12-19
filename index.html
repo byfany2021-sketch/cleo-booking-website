@@ -29,7 +29,7 @@ p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacin
 @media(min-width:861px){
 section.lux{--h:clamp(560px,78vh,860px);max-width:none;margin:0;height:var(--h);min-height:0}
 section.lux .hp{position:absolute;inset:0;overflow:hidden}
-section.lux .bg{position:absolute;inset:auto;top:0;height:100%;width:auto;max-width:none;left:calc(min(50% + 560px, 100% - 60px) - var(--h) * 3.7465);object-fit:fill;animation:none;transform:none}
+section.lux .bg{position:absolute;inset:auto;bottom:0;top:auto;height:auto;width:max(100%, calc(var(--h) * 2.3571));max-width:none;left:clamp(calc(100% - max(100%, calc(var(--h) * 2.3571))), calc(min(50% + 560px, 100% - 60px) - var(--h) * 1.9643), 0px);object-fit:fill;animation:none;transform:none}
 section.lux .tx{max-width:1200px;margin:0 auto;padding:0 44px 7vh;gap:16px}
 section.lux .eb{font-size:12px;font-weight:600;letter-spacing:.7px;line-height:16px;opacity:1}
 section.lux h1.ht{margin:0;font-size:30px;font-weight:600;letter-spacing:1.8px;line-height:38px;text-transform:uppercase;max-width:560px}
@@ -39,7 +39,7 @@ section.lux .nt{left:auto;right:calc(max(50% - 600px, 0px) + 44px);top:36px;widt
 section.lux .nt small{text-align:right;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 }
 @media(min-width:861px) and (max-width:1260px){
-section.lux .bg{left:calc(min(50% + 560px, 100% - 44px) - var(--h) * 3.7465)}
+section.lux .bg{left:clamp(calc(100% - max(100%, calc(var(--h) * 2.3571))), calc(min(50% + 560px, 100% - 44px) - var(--h) * 1.9643), 0px)}
 section.lux .one-ar,section.lux .one-app{display:none}
 }
 
