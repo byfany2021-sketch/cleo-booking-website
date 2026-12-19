@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Black-and-white luxury website for Cleo Booking, all-in-one salon software from $15 a month. Opens with a full-bleed photo hero with animated booking notifications and a scrolling feature ribbon, then tap-to-answer quick questions, a live app preview, a tabbed feature showcase, a cost comparison, a price calculator and a black footer. Couture fashion-house style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Italiana&family=Lora:wght@400;600&family=Montserrat:wght@400;600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Italiana&family=Lora:wght@400;600&family=Montserrat:wght@400;600;800&family=Nunito:wght@400;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#1D1D1D;--k:#000;--mut:#767676;--line:#E5E5E5;--soft:#F2F2F2}
 *{box-sizing:border-box;min-width:0}
@@ -405,6 +405,81 @@ section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;w
 @media(hover:none){.gal .hint{font-size:0}.gal .hint::after{content:"Tap";font-size:9px}}
 @media(max-width:860px){.gal .act-ov,.gal .act-ov.ph-ov{width:84%;padding:11px 13px}.gal .act-ov b{font-size:12px}.gal figure{border-radius:20px;padding:22px 22px 0!important}.gal .gal-g{gap:12px}}
 @media(prefers-reduced-motion:reduce){.gal figure,.gal .act-ov{transition:none}.gal figure.act .tapdot{animation:none}}
+
+/* iPad Q&A screens — Angelic Booking app layout */
+.ipx.ab .ipx-s{grid-template-columns:150px minmax(0,1fr);font:400 11px/1.4 'Inter',Arial,sans-serif;background:#EEF0F2}
+.ipx.ab aside{background:#334155;color:#CBD5E1;padding:12px 8px;gap:1px;overflow:hidden}
+.ab-org{display:flex;align-items:center;gap:7px;padding:2px 4px 8px}
+.ab-av{flex:none;width:22px;height:22px;border-radius:6px;background:#475569;color:#fff;display:grid;place-items:center;font-weight:700;font-size:10px}
+.ab-org b{display:block;color:#fff;font-size:10px;font-weight:600;white-space:nowrap}.ab-org small{font-size:8.5px;color:#94A3B8}
+.ab-srch{margin:2px 2px 5px;padding:5px 8px;border-radius:6px;background:#3E4C60;color:#94A3B8;font-size:9.5px}
+.ab-new{margin:0 2px 6px;padding:5px 8px;border-radius:6px;background:#1E293B;color:#fff;font-size:9.5px;font-weight:600}
+.ipx.ab aside u{text-decoration:none;font-size:7.5px;letter-spacing:.8px;text-transform:uppercase;color:#94A3B8;font-weight:600;padding:7px 8px 2px}
+.ipx.ab aside i{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:7px;font-size:10px;color:#E2E8F0}
+.ipx.ab aside i svg{width:12px;height:12px;flex:none}
+.ipx.ab aside i em{margin-left:auto;font-style:normal;background:#475569;color:#fff;border-radius:999px;padding:0 5px;font-size:8.5px}
+.ipx.ab aside i.on{background:#fff;color:#334155;font-weight:600}
+.ipx.ab aside i.on em{background:#E2E8F0;color:#334155}
+.ab-foot{margin-top:auto;padding:6px 8px 0;color:#fff;font:600 10px 'Jost',sans-serif;letter-spacing:.3em}
+.ab-foot .bo{font:inherit!important;letter-spacing:inherit!important}
+.ipx.ab .ipx-m{padding:14px 16px}
+.ipx.ab .sc{gap:9px}
+.ab-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ipx.ab h5{margin:0;font:700 15px 'Inter',sans-serif;color:#0F172A}
+.ab-chip{padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #E2E8F0;font-size:9px;color:#475569;white-space:nowrap}
+.ab-chip.g{background:#ECFDF5;border-color:#BBF7D0;color:#15803D}
+.ab-card{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:4px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ab-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #F1F5F9;color:#334155}
+.ab-row:last-child{border-bottom:0}
+.ab-row small{display:block;color:#94A3B8;font-size:9px}
+.ab-row b{font-weight:600;color:#0F172A}.ab-row b.g{color:#15803D}
+.ab-row.tot{font-weight:700}.ab-row.tot span{color:#0F172A}.ab-row.tot b{font-size:14px}
+.ab-plan{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;padding:10px 12px;border-radius:8px;background:#334155;color:#fff}
+.ab-plan b{font:600 22px/1 'Inter',sans-serif}.ab-plan small{font-size:10px;font-weight:400;opacity:.7}
+.ab-bar{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:8px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;color:#334155}
+.ab-bar i{height:5px;border-radius:9px;background:#E2E8F0;overflow:hidden}.ab-bar i s{display:block;height:100%;width:89%;background:#334155;border-radius:inherit;animation:wgrow 1s .3s both}
+.ab-bar em{grid-column:1/-1;font-style:normal;font-size:9px;color:#94A3B8}
+.ab-ck{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #F1F5F9;color:#94A3B8}
+.ab-ck:last-child{border:0}
+.ab-ck::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;border:1.5px solid #CBD5E1}
+.ab-ck.on{color:#334155}.ab-ck.on::before{background:#334155 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/9px no-repeat;border-color:#334155}
+.ab-tips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px 0;border-bottom:1px solid #F1F5F9}
+.ab-tips i{font-style:normal;text-align:center;padding:5px 0;border:1px solid #E2E8F0;border-radius:6px;font-size:9.5px;color:#475569}
+.ab-tips i.on{background:#334155;border-color:#334155;color:#fff}
+.ab-pay{background:#0F172A;color:#fff;text-align:center;padding:8px;border-radius:8px;font-weight:600;font-size:10.5px;letter-spacing:.3px}
+.ab-ok{align-self:flex-start;background:#ECFDF5;border:1px solid #BBF7D0;color:#15803D;padding:5px 10px;border-radius:999px;font-weight:600;font-size:10px}
+.ab-tbl{padding:0}
+.ab-tr{display:grid;grid-template-columns:50px minmax(0,1fr) 84px;white-space:nowrap;gap:6px;padding:6px 12px;border-bottom:1px solid #F1F5F9;color:#334155;align-items:center}
+.ab-tr.th{font-size:8px;letter-spacing:.6px;text-transform:uppercase;color:#94A3B8;font-weight:600}
+.ab-tr.hl{background:#F8FAFC}
+.ab-tr .bk{font-style:normal;margin-left:4px;background:#ECFDF5;color:#15803D;border:1px solid #BBF7D0;border-radius:999px;padding:0 5px;font-size:8.5px}
+.ab-tx{display:flex;flex-direction:column;gap:5px}
+.ipx.ab .bub{max-width:80%;padding:6px 10px;border-radius:12px;font-size:10px}
+.ipx.ab .bub.c{background:#fff;border:1px solid #E2E8F0;align-self:flex-start}
+.ipx.ab .bub.a{background:#334155;color:#fff;align-self:flex-end}
+.ipx.ab .pg{grid-template-columns:80px 1fr 40px;padding:6px 0;border-bottom:1px solid #F1F5F9}
+.ipx.ab .pg:last-child{border:0}
+.ipx.ab .pg i{background:#E2E8F0}.ipx.ab .pg i::after{background:#334155}
+@media(max-width:560px){.ipx.ab .ipx-s{grid-template-columns:minmax(0,1fr)}}
+
+/* compact: extra text behind "More" */
+.xh{display:none!important}
+.sec.more-on .xh,section.more-on .xh{display:revert!important}
+.mo-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin:2px auto 0;border-radius:50%;background:var(--bub);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(0,0,0,.14),0 4px 10px -4px rgba(120,130,170,.5);font:400 16px/1 'Archivo',sans-serif;color:#111;transition:transform .3s}
+.mo-btn[aria-expanded=true]{transform:rotate(45deg)}
+.mo-wrap{display:flex;justify-content:center;margin:6px 0 0}
+.mo-wrap.l{justify-content:flex-start}
+#compare .cv-top .mo-btn,#switching .mo-btn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 12px rgba(246,201,216,.3);color:#fff;background:var(--bubd)}
+.gal figure.act .gt span{display:block!important}
+@media(max-width:860px){
+ .ipx{height:300px!important}
+ .qa-q{display:flex!important;overflow-x:auto;gap:8px!important;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+ .qa-q button{flex:0 0 118px!important;width:118px;scroll-snap-align:start;min-height:0!important;padding:12px!important}
+ .qa-q button b{font-size:22px!important}
+ .hs{height:440px!important;min-height:0!important}
+ .bk-stage{transform:scale(.86);transform-origin:top center;margin-bottom:-70px}
+ .orb-d{max-width:230px!important}.orb-ph{aspect-ratio:9/13!important}.orb .orb-d .cap,.orb-d>small{display:none}
+}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -586,15 +661,15 @@ header.slim nav{display:none}
 
 <section class="qa" id="ask" aria-label="Quick answers">
   <div class="qa-in">
-    <div class="qa-dev"><div class="ipx" id="ipx" role="img" aria-label="Cleo app on an iPad, changing with each question">
+    <div class="qa-dev"><div class="ipx ab" id="ipx" role="img" aria-label="Cleo app on an iPad, changing with each question">
       <div class="ipx-s">
-        <aside><span class="ipx-lg">CLE<span class="bo" aria-hidden="true">O</span></span><i data-n="0">Billing</i><i data-n="1">Setup</i><i data-n="2">Checkout</i><i data-n="3">Calls</i><i data-n="4">Import</i></aside>
+        <aside><div class="ab-org"><span class="ab-av">M</span><span><b>Maison Lash &amp; Skin</b><small>Owner</small></span></div><div class="ab-srch">Search…</div><div class="ab-new">+ New</div><i data-n="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>To do<em>3</em></i><u>Schedule</u><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendar</i><u>Money</u><i data-n="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Sales &amp; checkout</i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Payroll</i><u>People</u><i data-n="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-4-5.6"/></svg>Clients</i><u>Communication</u><i data-n="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l3 1-1 4 5 5 4-1 1 3-3 3C9 18 5 14 4 7z"/></svg>Calls</i><i data-n="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</i><div class="ab-foot">CLE<span class="bo" aria-hidden="true">O</span></div></aside>
         <div class="ipx-m">
-          <div class="sc" data-i="0"><h5>Plan &amp; billing</h5><div class="pl"><span>Cleo · every tool</span><b>$15</b></div><div class="ln"><span>1 location · 1 active staff</span><b>$15</b></div><div class="ln"><span>+ 2 artists</span><b>$20</b></div><div class="ln"><span>3 inactive staff</span><b>Free</b></div><div class="ln"><span>Payroll · forms · campaigns</span><b>Included</b></div><div class="gt"><span>This month</span><b>$35</b></div></div>
-          <div class="sc" data-i="1"><h5>Free trial</h5><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b>30<small>days free</small></b></div><div class="ck">Clients imported</div><div class="ck">Services and prices set</div><div class="ck">Booking page live</div><div class="nc">No card on file · nothing charged</div></div>
-          <div class="sc" data-i="2"><h5>Checkout · Olivia M.</h5><div class="ln"><span>Volume full set</span><b>$180</b></div><div class="ln"><span>Lash bath</span><b>$15</b></div><div class="ln"><span>Tip 20%</span><b>$39</b></div><div class="term"><span class="card"></span>Tap to pay</div><div class="ok" style="animation-delay:2.4s">Approved · $184.00</div><div class="ln fee" style="animation-delay:2.8s"><span>Cleo fee on this sale</span><b>$0.00</b></div></div>
-          <div class="sc" data-i="3"><h5>Incoming call · 7:48 PM</h5><div class="bub c" style="animation-delay:.4s">Can I move my lash fill to Saturday?</div><div class="bub a" style="animation-delay:1.3s">Saturday 11:00 with Camille is open. Want it?</div><div class="bub c" style="animation-delay:2.2s">Yes please!</div><div class="bub a" style="animation-delay:3s">Done. Confirmation text sent.</div><div class="ok" style="animation-delay:3.8s">Booked · Sat 11:00</div></div>
-          <div class="sc" data-i="4"><h5>Importing from your old app</h5><div class="pg"><span>Clients</span><i></i><b>1,240</b></div><div class="pg"><span>Appointments</span><i></i><b>386</b></div><div class="pg"><span>Gift cards</span><i></i><b>58</b></div><div class="pg"><span>Memberships</span><i></i><b>74</b></div><div class="pg"><span>Products</span><i></i><b>212</b></div><div class="ok" style="animation-delay:2.6s">All moved · run both until you're sure</div></div>
+          <div class="sc" data-i="0"><div class="ab-h"><h5>Plan &amp; billing</h5><span class="ab-chip">Settings</span></div><div class="ab-card"><div class="ab-plan"><span>Cleo · every tool</span><b>$15<small>/mo</small></b></div><div class="ab-row"><span>1 location · 1 active staff</span><b>$15</b></div><div class="ab-row"><span>2 more active staff</span><b>$20</b></div><div class="ab-row"><span>3 inactive staff</span><b class="g">Free</b></div><div class="ab-row"><span>Payroll · forms · campaigns</span><b class="g">Included</b></div><div class="ab-row tot"><span>This month</span><b>$35</b></div></div></div>
+          <div class="sc" data-i="1"><div class="ab-bar"><span>Setting up · <b>8 of 9 done</b></span><i><s></s></i><em>Next: turn on two-factor sign-in</em></div><div class="ab-h"><h5>To do</h5><span class="ab-chip g">30 days free · no card</span></div><div class="ab-card"><div class="ab-ck on">Clients imported</div><div class="ab-ck on">Services and prices set</div><div class="ab-ck on">Booking page live</div><div class="ab-ck on">Card reader connected</div><div class="ab-ck">Turn on two-factor sign-in</div></div></div>
+          <div class="sc" data-i="2"><div class="ab-h"><h5>Sales &amp; checkout</h5><span class="ab-chip">Olivia M. · 11:00</span></div><div class="ab-card"><div class="ab-row"><span>Volume full set<small>Camille R.</small></span><b>$180.00</b></div><div class="ab-row"><span>Lash bath</span><b>$15.00</b></div><div class="ab-row"><span>Deposit paid</span><b>−$50.00</b></div><div class="ab-tips"><i>15%</i><i class="on">20%</i><i>25%</i><i>Custom</i></div><div class="ab-row tot"><span>Total</span><b>$184.00</b></div></div><div class="ab-pay">Tap to pay</div><div class="ab-ok" style="animation-delay:2.2s">Paid · $184.00 · tip to Camille's payroll</div></div>
+          <div class="sc" data-i="3"><div class="ab-h"><h5>Calls</h5><span class="ab-chip">Today</span></div><div class="ab-card ab-tbl"><div class="ab-tr th"><span>Time</span><span>Caller</span><span>Taken by</span></div><div class="ab-tr hl"><span>7:48 PM</span><span>Olivia M. <em class="bk">Booked</em></span><span>AI receptionist</span></div><div class="ab-tr"><span>6:12 PM</span><span>Grace H.</span><span>Front desk</span></div></div><div class="ab-tx"><div class="bub c" style="animation-delay:.9s">Can I move my lash fill to Saturday?</div><div class="bub a" style="animation-delay:1.7s">Saturday 11:00 with Camille is open. Want it?</div><div class="ab-ok" style="animation-delay:2.6s">Booked · Sat 11:00 · confirmation texted</div></div></div>
+          <div class="sc" data-i="4"><div class="ab-h"><h5>Clients</h5><span class="ab-chip">Import from your old app</span></div><div class="ab-card"><div class="pg"><span>Clients</span><i></i><b>1,240</b></div><div class="pg"><span>Appointments</span><i></i><b>386</b></div><div class="pg"><span>Gift cards</span><i></i><b>58</b></div><div class="pg"><span>Memberships</span><i></i><b>74</b></div><div class="pg"><span>Products</span><i></i><b>212</b></div></div><div class="ab-ok" style="animation-delay:2.6s">All moved · run both until you're sure</div></div>
         </div>
       </div>
     </div><span class="cap">Sample data · tap a question to change the screen</span></div>
@@ -2206,6 +2281,17 @@ document.querySelectorAll('.gal .g1,.gal .g2,.gal .g3').forEach(function(f){
  f.addEventListener('click',function(){f.classList.toggle('act')})});
 var d=document.getElementById('desk');if(d&&hov){var set=function(o){d.classList.toggle('out',o);d.querySelectorAll('.dk-tabs button').forEach(function(b){b.classList.toggle('on',(b.dataset.k==='out')===o)})};
  d.addEventListener('mouseenter',function(){set(true)});d.addEventListener('mouseleave',function(){set(false)})}
+})();
+</script>
+<script>
+(function(){
+var M=[['#ask','.cap,.qa-a p'],['.gal','.gal .gt span'],['#hero','.sec-hd p'],['#booking','.sec-hd p,.bk-notes'],['#tools','.intro p'],['#templates','.sec-hd p'],['#compare .cv-top','.cv-top>p'],['#compare .cv-out','.cv-note'],['#switching','.note'],['#pricing','.pr-sub,.pr-fine,.calc>p']];
+M.forEach(function(m){var sec=document.querySelector(m[0]);if(!sec)return;var els=[].slice.call(sec.querySelectorAll(m[1]));if(!els.length)return;
+ els.forEach(function(e){e.classList.add('xh')});if(m[0]==='.gal')return;
+ sec.classList.add('sec');var h=sec.querySelector('h2,h3');var w=document.createElement('div');w.className='mo-wrap'+(m[0]==='#ask'?' l':'');
+ var b=document.createElement('button');b.type='button';b.className='mo-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Show more');b.textContent='+';w.appendChild(b);
+ if(h)h.insertAdjacentElement('afterend',w);else sec.insertBefore(w,sec.firstChild);
+ b.onclick=function(){var o=!sec.classList.contains('more-on');sec.classList.toggle('more-on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Show less':'Show more')}});
 })();
 </script>
 </body>
