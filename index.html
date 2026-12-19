@@ -348,6 +348,13 @@ section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;w
 .cx-card .mlogo .w{font-size:15px}.cx-card .mlogo .sc{font-size:26px}.cx-card .mlogo .mo{width:40px;height:40px;font-size:20px}
 .cx-card .mlogo img{max-height:44px;filter:none}
 @media(max-width:700px){.ds{margin:0 16px 24px;padding:16px}.ds-row{grid-template-columns:1fr;gap:6px}}
+
+/* merged compare: hide duplicate boxes, notes */
+#compare .cv-cols{display:none}
+.sbs-notes{max-width:1100px;margin:18px auto 0;padding:0 24px}
+.sbs-notes p{font-size:12px;color:#777;line-height:1.6;margin:0 0 8px}
+.sbs-notes .honest{font-size:13px;color:#444}
+#compare .sbs{margin-top:60px}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -1262,6 +1269,17 @@ go('calendar');
     </div>
   </div>
 
+  <div class="sbs" id="sbs">
+    <h3 class="up">Side by side</h3>
+    <div class="sbs-w"><table>
+      <thead><tr><th><span class="vh">Item</span></th><th class="me"><span class="sbs-lg">CLE<span class="bo" aria-hidden="true">O</span></span></th><th><img src="assets/vagaro-logo.svg" alt="Vagaro" height="18"></th><th><img src="assets/mangomint-logo.svg" alt="Mangomint" height="17"></th></tr>
+      <tr class="tot"><th>Your salon a month<small id="sbsq">4 staff · $20k card sales</small></th><td class="me" id="sbs0">—</td><td id="sbs1">—</td><td id="sbs2">—</td></tr></thead>
+      <tbody><tr class="g"><th colspan="4">Price</th></tr><tr><th>Starting price</th><td class="me">$15 · 1 location, 1 staff</td><td>$30 · 1 calendar</td><td>$120 per location</td></tr><tr><th>Each extra staff</th><td class="me">$10 · inactive staff free</td><td>$10 per calendar</td><td>$10 per user, front desk too</td></tr><tr><th>Extra location</th><td class="me">$29</td><td>Custom quote</td><td>$120</td></tr><tr class="g"><th colspan="4">Included tools</th></tr><tr><th>Payroll</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$34 + $5/employee</span></td><td><span class="add">+$50 + $8/worker</span></td></tr><tr><th>Forms &amp; waivers</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$10</span></td><td><i class="sok" aria-hidden="true"></i>Included</td></tr><tr><th>Text marketing</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$20 and up</span></td><td><span class="add">+$30 and up</span></td></tr><tr><th>Business phone line</th><td class="me">$15 · 100 texts &amp; calls</td><td><i class="sno" aria-hidden="true"></i>Not listed</td><td><span class="add">+$70 per line</span></td></tr><tr><th>AI receptionist</th><td class="me">$49 · 150 min</td><td><i class="sno" aria-hidden="true"></i>Not listed</td><td><span class="add">+$300 and up</span></td></tr><tr class="g"><th colspan="4">Card fees</th></tr><tr><th>In-person cards</th><td class="me">0% added · interchange + 8¢</td><td>2.2% + 19¢</td><td>2.45% + 15¢</td></tr><tr><th>Online cards</th><td class="me">interchange + 15¢</td><td>3.5% + 15¢</td><td>2.9% + 30¢</td></tr><tr class="g"><th colspan="4">Design</th></tr><tr><th>Look and feel</th><td class="me">Calm black and white, your logo first</td><td>Vagaro marketplace branding</td><td>Soft colors, Mangomint style</td></tr><tr><th>Client marketplace</th><td class="me">Not yet</td><td><i class="sok" aria-hidden="true"></i>Included</td><td><i class="sno" aria-hidden="true"></i>Not listed</td></tr><tr><th>App-store app</th><td class="me">Browser app · store app coming</td><td><i class="sok" aria-hidden="true"></i>Included</td><td><i class="sok" aria-hidden="true"></i>Included</td></tr><tr class="g"><th colspan="4">Terms</th></tr><tr><th>Contract · trial</th><td class="me">None · 30 days, no card</td><td>None · free trial</td><td>None · trial account</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="sbs-notes"><p class="honest"><b>Where they're ahead today:</b> Vagaro brings in new clients through its marketplace, and Mangomint has years of reviews (4.9 on Capterra and G2) with a dedicated onboarding manager. Both have app-store apps. If a marketplace matters most to you, Vagaro is a strong pick. If you want everything included for less, Cleo is.</p>
+  <p class="src">Sources, checked December 2026: <a href="https://cleobooking.com/pricing">cleobooking.com/pricing</a> · <a href="https://www.mangomint.com/pricing/">mangomint.com/pricing</a> · <a href="https://www.vagaro.com/pro/pricing">vagaro.com/pro/pricing</a> · <a href="https://www.vagaro.com/pro/payroll">vagaro.com/pro/payroll</a> · <a href="https://staxpayments.com/pricing/">staxpayments.com/pricing</a>. Card fees are estimates: Stax passes through interchange at cost, which we estimate at 1.8% for a typical salon card mix, plus 8¢ a sale and a $99 monthly membership (or $139 over $150k a year). Vagaro adds $10 a month on accounts over $4,000. Your own rates depend on your cards. Vagaro and Mangomint are trademarks of their owners; Cleo Booking isn't affiliated with either.</p></div>
+
   <div class="why">
     <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Why salons switch</span><h2 class="up">Six things Cleo does better</h2></div>
     <div class="why-g">
@@ -1274,26 +1292,7 @@ go('calendar');
     </div>
   </div>
 
-  <div class="ft">
-    <button class="ft-btn" id="ftb" aria-expanded="false" aria-controls="ftt">See the full comparison <i>+</i></button>
-    <table id="ftt" hidden><thead><tr><th><span class="sr">Item</span></th><th class="me">Cleo</th><th>Vagaro</th><th>Mangomint</th></tr></thead><tbody>
-      <tr><th>Starting price</th><td class="me">$15 · 1 location, 1 staff</td><td>$30 list ($23.99 promo) · 1 calendar</td><td>$120 per location</td></tr>
-      <tr><th>Each extra staff</th><td class="me">$10 · inactive staff free</td><td>$10 per bookable calendar</td><td>$10 per user, front desk too</td></tr>
-      <tr><th>Extra location</th><td class="me">$29</td><td>Custom quote</td><td>$120</td></tr>
-      <tr><th>Payroll</th><td class="me">Included</td><td>$34 + $5 per employee</td><td>$50 + $8 per worker</td></tr>
-      <tr><th>Forms &amp; waivers</th><td class="me">Included</td><td>$10 add-on</td><td>Included</td></tr>
-      <tr><th>Text marketing</th><td class="me">Included · 2¢ per text after 100</td><td>From $20</td><td>From $30</td></tr>
-      <tr><th>Business phone line</th><td class="me">$15 · 100 texts &amp; calls</td><td>Not listed</td><td>$70 per line</td></tr>
-      <tr><th>AI receptionist</th><td class="me">$49 · 150 min included</td><td>Not listed</td><td>From $300</td></tr>
-      <tr><th>In-person cards</th><td class="me">0% added · Stax interchange + 8¢</td><td>2.2% + 19¢ (2.6% + 10¢ under $4k/mo)</td><td>2.45% + 15¢</td></tr>
-      <tr><th>Online cards</th><td class="me">Stax interchange + 15¢ or Stripe 2.9% + 30¢</td><td>3.5% + 15¢</td><td>2.9% + 30¢</td></tr>
-      <tr><th>Client marketplace</th><td class="me">Not yet</td><td>Yes</td><td>No</td></tr>
-      <tr><th>App-store app</th><td class="me">Browser app · store app coming</td><td>Yes</td><td>Yes</td></tr>
-      <tr><th>Contract · trial</th><td class="me">None · 30 days, no card</td><td>None · free trial</td><td>None · trial account</td></tr>
-    </tbody></table>
-  </div>
-  <p class="honest"><b>Where they're ahead today:</b> Vagaro brings in new clients through its marketplace, and Mangomint has years of reviews (4.9 on Capterra and G2) with a dedicated onboarding manager. Both have app-store apps. If a marketplace matters most to you, Vagaro is a strong pick. If you want everything included for less, Cleo is.</p>
-  <p class="src">Sources, checked December 2026: <a href="https://cleobooking.com/pricing">cleobooking.com/pricing</a> · <a href="https://www.mangomint.com/pricing/">mangomint.com/pricing</a> · <a href="https://www.vagaro.com/pro/pricing">vagaro.com/pro/pricing</a> · <a href="https://www.vagaro.com/pro/payroll">vagaro.com/pro/payroll</a> · <a href="https://staxpayments.com/pricing/">staxpayments.com/pricing</a>. Card fees are estimates: Stax passes through interchange at cost, which we estimate at 1.8% for a typical salon card mix, plus 8¢ a sale and a $99 monthly membership (or $139 over $150k a year). Vagaro adds $10 a month on accounts over $4,000. Your own rates depend on your cards. Vagaro and Mangomint are trademarks of their owners; Cleo Booking isn't affiliated with either.</p>
+  
 </section>
 <script>
 (function(){
@@ -1329,7 +1328,7 @@ go('calendar');
   const seg=(id,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b);calc()});
   seg('cvv',b=>vol=+b.dataset.v);seg('cvt',b=>tk=+b.dataset.v);seg('cvvs',b=>vs=b.dataset.c);
   ['cvp','cvm','cva'].forEach(id=>$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!on(id));calc()});
-  $('ftb').onclick=()=>{const t=$('ftt'),x=t.hidden;t.hidden=!x;$('ftb').setAttribute('aria-expanded',x)};
+  $('ftb')&&($('ftb').onclick=()=>{const t=$('ftt'),x=t.hidden;t.hidden=!x;$('ftb').setAttribute('aria-expanded',x)});
   calc();
 })();
 </script>
@@ -1370,20 +1369,6 @@ go('calendar');
 </style>
 <section id="pricing">
   <div class="pr-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Pricing</span><h2 class="up">One plan. Everything in it.</h2><p class="pr-sub">Starting price a month</p></div>
-  <div class="pr-vs">
-    <div class="pv me"><span class="pv-lg"><span class="pv-w">CLE<span class="bo" aria-hidden="true">O</span></span><small>Booking</small></span><span class="nm vh">Cleo Booking</span><b>$15</b><span class="bar"><i style="--w:12.5%"></i></span><small>Every tool included · 1 location, 1 active staff</small><a class="btn" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
-    <div class="pv"><span class="pv-lg"><img src="assets/vagaro-logo.svg" alt="Vagaro" height="22"></span><b>$30</b><span class="bar"><i style="--w:25%"></i></span><small>1 calendar · payroll and forms extra</small></div>
-    <div class="pv"><span class="pv-lg"><img src="assets/mangomint-logo.svg" alt="Mangomint" height="20"></span><b>$120</b><span class="bar"><i style="--w:100%"></i></span><small>Per location · payroll extra</small></div>
-  </div>
-  <div class="sbs" id="sbs">
-    <h3 class="up">Side by side</h3>
-    <div class="sbs-w"><table>
-      <thead><tr><th><span class="vh">Item</span></th><th class="me"><span class="sbs-lg">CLE<span class="bo" aria-hidden="true">O</span></span></th><th><img src="assets/vagaro-logo.svg" alt="Vagaro" height="18"></th><th><img src="assets/mangomint-logo.svg" alt="Mangomint" height="17"></th></tr>
-      <tr class="tot"><th>Your salon a month<small id="sbsq">4 staff · $20k card sales</small></th><td class="me" id="sbs0">—</td><td id="sbs1">—</td><td id="sbs2">—</td></tr></thead>
-      <tbody><tr class="g"><th colspan="4">Price</th></tr><tr><th>Starting price</th><td class="me">$15 · 1 location, 1 staff</td><td>$30 · 1 calendar</td><td>$120 per location</td></tr><tr><th>Each extra staff</th><td class="me">$10 · inactive staff free</td><td>$10 per calendar</td><td>$10 per user, front desk too</td></tr><tr><th>Extra location</th><td class="me">$29</td><td>Custom quote</td><td>$120</td></tr><tr class="g"><th colspan="4">Included tools</th></tr><tr><th>Payroll</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$34 + $5/employee</span></td><td><span class="add">+$50 + $8/worker</span></td></tr><tr><th>Forms &amp; waivers</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$10</span></td><td><i class="sok" aria-hidden="true"></i>Included</td></tr><tr><th>Text marketing</th><td class="me"><i class="sok" aria-hidden="true"></i>Included</td><td><span class="add">+$20 and up</span></td><td><span class="add">+$30 and up</span></td></tr><tr><th>Business phone line</th><td class="me">$15 · 100 texts &amp; calls</td><td><i class="sno" aria-hidden="true"></i>Not listed</td><td><span class="add">+$70 per line</span></td></tr><tr><th>AI receptionist</th><td class="me">$49 · 150 min</td><td><i class="sno" aria-hidden="true"></i>Not listed</td><td><span class="add">+$300 and up</span></td></tr><tr class="g"><th colspan="4">Card fees</th></tr><tr><th>In-person cards</th><td class="me">0% added · interchange + 8¢</td><td>2.2% + 19¢</td><td>2.45% + 15¢</td></tr><tr><th>Online cards</th><td class="me">interchange + 15¢</td><td>3.5% + 15¢</td><td>2.9% + 30¢</td></tr><tr class="g"><th colspan="4">Design</th></tr><tr><th>Look and feel</th><td class="me">Calm black and white, your logo first</td><td>Vagaro marketplace branding</td><td>Soft colors, Mangomint style</td></tr><tr><th>Client marketplace</th><td class="me">Not yet</td><td><i class="sok" aria-hidden="true"></i>Included</td><td><i class="sno" aria-hidden="true"></i>Not listed</td></tr><tr><th>App-store app</th><td class="me">Browser app · store app coming</td><td><i class="sok" aria-hidden="true"></i>Included</td><td><i class="sok" aria-hidden="true"></i>Included</td></tr><tr class="g"><th colspan="4">Terms</th></tr><tr><th>Contract · trial</th><td class="me">None · 30 days, no card</td><td>None · free trial</td><td>None · trial account</td></tr></tbody>
-    </table></div>
-  </div>
-  <p class="pv-src">Add-on prices from each company's public pricing pages, December 2026. Vagaro and Mangomint are trademarks of their owners.</p>
   <div class="wrap2">
     <div class="pr-inc"><h3 class="up">Included in $15</h3><ul><li>Online booking</li><li>Checkout</li><li>Payroll</li><li>Forms &amp; waivers</li><li>Text &amp; email campaigns</li><li>Loyalty &amp; referrals</li><li>Gift cards &amp; memberships</li><li>Inventory</li><li>Reports</li><li>Kiosk &amp; time clock</li><li>Photo gallery</li><li>Automations</li></ul><p class="pr-fine">0% added on card processing · 30 days free · no card · no contract</p></div>
     <div class="calc" id="calc">
