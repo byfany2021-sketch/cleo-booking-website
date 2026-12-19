@@ -248,6 +248,28 @@ section.lux h1.ht{max-width:none!important}section.lux h1.ht .hl{display:block;w
 .cv-big{position:relative;padding-top:34px}
 .cv-hint{display:block;text-align:center;font-size:11px;color:#999;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.cash i,.vcol .col i,.vcol .col em,#cvsave.cv-bump,.cv-toast.on{animation:none!important}.cash i{opacity:1}}
+
+/* pricing cards — logos + side-by-side */
+.pr-vs .pv{display:flex;flex-direction:column}
+.pv-lg{display:flex;align-items:center;gap:12px;height:30px;margin-bottom:18px}
+.pv-lg img{height:22px;width:auto;display:block}
+.pv.me .pv-lg{font:600 20px/1 'Jost','Archivo',sans-serif;letter-spacing:.3em;color:#fff}
+.pv.me .pv-lg small{font:400 8.5px 'Jost',sans-serif;letter-spacing:.5em;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.5);padding-left:12px;opacity:.85}
+.pv.me .pv-lg .pv-w{font-weight:600;letter-spacing:.3em}.pv.me .pv-lg .bo{font-size:1em}.pv.me .pv-r li em.ok::before{background:radial-gradient(circle at 32% 28%,#fff 0 18%,rgba(255,255,255,.85) 40%,#E8ECF7 80%)!important}
+.pv-r{list-style:none;margin:22px 0 22px;padding:0;border-top:1px solid #E6E6E6}
+.pv.me .pv-r{border-color:rgba(255,255,255,.18)}
+.pv-r li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #EEE;font-size:12.5px;line-height:1.35}
+.pv.me .pv-r li{border-color:rgba(255,255,255,.12)}
+.pv-r li span{color:#777;flex:none}
+.pv.me .pv-r li span{color:#aaa}
+.pv-r li em{font-style:normal;text-align:right;color:#111;font-weight:500}
+.pv.me .pv-r li em{color:#fff}
+.pv-r li em.ok::before{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;margin-right:7px;border-radius:50%;background:var(--bub);color:#111;font-size:9px;font-weight:700;vertical-align:-3px;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(0,0,0,.12),0 2px 5px rgba(120,130,170,.35)}
+.pv-r li:last-child em{font-weight:400;font-style:italic;color:#555}
+.pv.me .pv-r li:last-child em{color:#ddd}
+.pv .btn{margin-top:auto;align-self:flex-start}
+.pv-src{max-width:1100px;margin:10px auto 0;padding:0 24px;font-size:11px;color:#999}
+.pv{transition:transform .35s,box-shadow .35s}.pv:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -1262,10 +1284,11 @@ go('calendar');
 <section id="pricing">
   <div class="pr-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Pricing</span><h2 class="up">One plan. Everything in it.</h2><p class="pr-sub">Starting price a month</p></div>
   <div class="pr-vs">
-    <div class="pv me"><span class="nm">Cleo Booking</span><b>$15</b><span class="bar"><i style="--w:12.5%"></i></span><small>Every tool included · 1 location, 1 active staff</small><a class="btn" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
-    <div class="pv"><span class="nm">Vagaro</span><b>$30</b><span class="bar"><i style="--w:25%"></i></span><small>1 calendar · payroll and forms extra</small></div>
-    <div class="pv"><span class="nm">Mangomint</span><b>$120</b><span class="bar"><i style="--w:100%"></i></span><small>Per location · payroll extra</small></div>
+    <div class="pv me"><span class="pv-lg"><span class="pv-w">CLE<span class="bo" aria-hidden="true">O</span></span><small>Booking</small></span><span class="nm vh">Cleo Booking</span><b>$15</b><span class="bar"><i style="--w:12.5%"></i></span><small>Every tool included · 1 location, 1 active staff</small><ul class="pv-r"><li><span>Payroll</span><em class=ok>Included</em></li><li><span>Forms &amp; waivers</span><em class=ok>Included</em></li><li><span>Text marketing</span><em class=ok>Included</em></li><li><span>AI receptionist</span><em>$49</em></li><li><span>Card processing</span><em>0% added</em></li><li><span>Look</span><em>Calm black and white, your logo first</em></li></ul><a class="btn" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a></div>
+    <div class="pv"><span class="pv-lg"><img src="assets/vagaro-logo.svg" alt="Vagaro" height="22"></span><b>$30</b><span class="bar"><i style="--w:25%"></i></span><small>1 calendar · payroll and forms extra</small><ul class="pv-r"><li><span>Payroll</span><em>+$34 + $5/staff</em></li><li><span>Forms &amp; waivers</span><em>+$10</em></li><li><span>Text marketing</span><em>+$20</em></li><li><span>AI receptionist</span><em>Not in plan</em></li><li><span>Card processing</span><em>2.2% + 19¢</em></li><li><span>Look</span><em>Vagaro marketplace branding</em></li></ul></div>
+    <div class="pv"><span class="pv-lg"><img src="assets/mangomint-logo.svg" alt="Mangomint" height="20"></span><b>$120</b><span class="bar"><i style="--w:100%"></i></span><small>Per location · payroll extra</small><ul class="pv-r"><li><span>Payroll</span><em>+$50 + $8/staff</em></li><li><span>Forms &amp; waivers</span><em class=ok>Included</em></li><li><span>Text marketing</span><em>+$30</em></li><li><span>AI receptionist</span><em>+$370</em></li><li><span>Card processing</span><em>2.45% + 15¢</em></li><li><span>Look</span><em>Soft colors, Mangomint style</em></li></ul></div>
   </div>
+  <p class="pv-src">Add-on prices from each company's public pricing pages, December 2026. Vagaro and Mangomint are trademarks of their owners.</p>
   <div class="wrap2">
     <div class="pr-inc"><h3 class="up">Included in $15</h3><ul><li>Online booking</li><li>Checkout</li><li>Payroll</li><li>Forms &amp; waivers</li><li>Text &amp; email campaigns</li><li>Loyalty &amp; referrals</li><li>Gift cards &amp; memberships</li><li>Inventory</li><li>Reports</li><li>Kiosk &amp; time clock</li><li>Photo gallery</li><li>Automations</li></ul><p class="pr-fine">0% added on card processing · 30 days free · no card · no contract</p></div>
     <div class="calc" id="calc">
