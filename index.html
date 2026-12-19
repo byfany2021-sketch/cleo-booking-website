@@ -49,6 +49,36 @@ section.lux .one-ar,section.lux .one-app{display:none}
 .love .love-qw .love-q{display:flex;flex-direction:column;justify-content:center;border:1px solid #e3e3e3;padding:36px 40px;margin:0}
 @media(max-width:700px){.love .love-qw{grid-template-columns:1fr;padding:0 16px}.love .love-qw img{min-height:0;aspect-ratio:4/3}.love .love-qw .love-q{padding:24px 20px}}
 section.lux .btn.k{background:#fff;color:#000;box-shadow:none}
+
+/* gallery — product screens on soft grey tiles (Mangomint), quiet captions (Chanel) */
+.gal .gal-g{grid-template-rows:310px 310px;gap:16px}
+.gal figure{background:#f3f3f3;display:flex;flex-direction:column;padding:24px 24px 0;cursor:default}
+.gal figure:hover img{transform:none}
+.gal .gt{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.gal .gt b{font:600 12px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.4px;text-transform:uppercase}
+.gal .gt span{font-size:13px;line-height:1.5;color:#666;font-weight:300}
+.gal .ui{margin-top:auto;position:relative}
+.gal .ui img{width:100%;height:auto;display:block;transition:opacity .45s}
+.gal .ui.cd{margin:auto 0 0;box-shadow:0 18px 40px -18px rgba(0,0,0,.28);border-radius:10px 10px 0 0;overflow:hidden;background:#fff}
+.gal .ui.cd img{height:auto}
+.gal .ui.ph{align-self:center;width:62%;max-width:300px;margin-top:22px;border:8px solid #111;border-bottom:0;border-radius:38px 38px 0 0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);background:#fff}
+.gal .desk{cursor:pointer}
+.gal .desk .dk-tabs{position:static;display:flex;flex-direction:column;gap:6px;margin-top:18px;width:max-content}
+.gal .desk .dk-tabs button{flex:none;padding:8px 14px;font-size:10px}
+.gal .desk .dk-scr{position:relative;flex:none;width:min(100%,420px);aspect-ratio:1180/820;margin:14px 0 -1px auto;border:8px solid #111;border-bottom-width:0;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.4);height:auto;max-height:none}
+.gal .desk .dk-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.gal .desk .d-out{opacity:0}.gal .desk.out .d-in{opacity:0}.gal .desk.out .d-out{opacity:1}
+.gal .desk{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;column-gap:24px}
+.gal .desk .tl{grid-column:1;grid-row:1}.gal .desk .dk-tabs{grid-column:1;grid-row:2;align-self:start}.gal .desk .dk-scr{grid-column:2;grid-row:1/3;align-self:end;width:100%;margin:0 0 -1px}
+.gal figcaption{display:none}
+@media(max-width:1100px){.gal .desk{display:flex}.gal .desk .dk-scr{width:100%;margin-left:0}}
+@media(max-width:860px){.gal .gal-g{display:flex}.gal figure{flex:0 0 82%;height:400px;padding:20px 20px 0}.gal .ui.ph{width:58%}.gal .desk .dk-scr{width:100%}}
+
+/* owner quote — Chanel-style type only, no portrait */
+.love .love-qw{grid-template-columns:1fr!important;max-width:1160px}.love .love-qw .love-q{grid-column:1/-1;max-width:none;width:100%}
+.love .love-qw .love-q{border:0;border-top:1px solid #111;border-bottom:1px solid #e3e3e3;padding:48px 8% 44px;text-align:center;align-items:center;font-size:24px;line-height:1.5;font-weight:300;letter-spacing:.2px}
+.love .love-qw .love-q span{margin-top:18px;font-size:11px;letter-spacing:1.6px}
+@media(max-width:700px){.love .love-qw .love-q{font-size:18px;padding:32px 4px}}
 /* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
 @media(max-width:860px){
 section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
@@ -234,7 +264,7 @@ header.slim nav{display:none}
       <div class="ipx-s">
         <aside><span class="ipx-lg">CLEO</span><i data-n="0">Billing</i><i data-n="1">Setup</i><i data-n="2">Checkout</i><i data-n="3">Calls</i><i data-n="4">Import</i></aside>
         <div class="ipx-m">
-          <div class="sc" data-i="0"><h5>Plan &amp; billing</h5><div class="pl"><span>Cleo · every tool</span><b>$15</b></div><div class="ln"><span>1 location · 1 active staff</span><b>$15</b></div><div class="ln"><span>+ 2 artists</span><b>$20</b></div><div class="ln"><span>3 inactive staff</span><b>Free</b></div><div class="ln"><span>Payroll · forms · campaigns</span><b>Included</b></div><div class="tl"><span>This month</span><b>$35</b></div></div>
+          <div class="sc" data-i="0"><h5>Plan &amp; billing</h5><div class="pl"><span>Cleo · every tool</span><b>$15</b></div><div class="ln"><span>1 location · 1 active staff</span><b>$15</b></div><div class="ln"><span>+ 2 artists</span><b>$20</b></div><div class="ln"><span>3 inactive staff</span><b>Free</b></div><div class="ln"><span>Payroll · forms · campaigns</span><b>Included</b></div><div class="gt"><span>This month</span><b>$35</b></div></div>
           <div class="sc" data-i="1"><h5>Free trial</h5><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b>30<small>days free</small></b></div><div class="ck">Clients imported</div><div class="ck">Services and prices set</div><div class="ck">Booking page live</div><div class="nc">No card on file · nothing charged</div></div>
           <div class="sc" data-i="2"><h5>Checkout · Olivia M.</h5><div class="ln"><span>Volume full set</span><b>$180</b></div><div class="ln"><span>Lash bath</span><b>$15</b></div><div class="ln"><span>Tip 20%</span><b>$39</b></div><div class="term"><span class="card"></span>Tap to pay</div><div class="ok" style="animation-delay:2.4s">Approved · $184.00</div><div class="ln fee" style="animation-delay:2.8s"><span>Cleo fee on this sale</span><b>$0.00</b></div></div>
           <div class="sc" data-i="3"><h5>Incoming call · 7:48 PM</h5><div class="bub c" style="animation-delay:.4s">Can I move my lash fill to Saturday?</div><div class="bub a" style="animation-delay:1.3s">Saturday 11:00 with Camille is open. Want it?</div><div class="bub c" style="animation-delay:2.2s">Yes please!</div><div class="bub a" style="animation-delay:3s">Done. Confirmation text sent.</div><div class="ok" style="animation-delay:3.8s">Booked · Sat 11:00</div></div>
@@ -285,7 +315,7 @@ header.slim nav{display:none}
     <div><svg class="ill" viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="tm"><circle cx="24" cy="30" r="9"/><path d="M10 60c2-10 26-10 28 0"/><circle cx="52" cy="30" r="9" opacity=".75"/><path d="M38 60c2-10 26-10 28 0" opacity=".75"/><circle cx="80" cy="30" r="9" opacity=".5"/><path d="M66 60c2-10 26-10 28 0" opacity=".5"/><circle cx="104" cy="30" r="8" stroke-dasharray="3 3" opacity=".5"/><path d="M104 26v8M100 30h8" opacity=".5"/></g></svg><h4>Solo or a team of ten</h4><p>Start alone at $15 and add artists as you grow. Inactive staff are free.</p></div>
     <div><svg class="ill" viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 64h100"/><rect class="br" x="18" y="44" width="14" height="20"/><rect class="br" x="40" y="34" width="14" height="30" style="animation-delay:.2s"/><rect class="br" x="62" y="22" width="14" height="42" style="animation-delay:.4s"/><path d="M16 38l26-12 22 6 30-22"/><path d="M86 10h8v8"/><circle class="cn" cx="100" cy="46" r="10"/><path d="M100 41v10M97 44c0-2 6-2 6 0s-6 2-6 4 6 2 6 0"/></svg><h4>Earns more, costs less</h4><p>Deposits, rebook reminders and automatic promotions keep the book full. All-in pricing and 0% added on cards keep more money in your pocket.</p></div>
   </div>
-  <div class="love-qw"><img src="assets/owner.jpg" alt="Salon owner smiling at a Cleo booking on her phone" loading="lazy"><p class="love-q">"I feel good every time I open it. It's pretty, and everything is out in the open, so I can check it all myself. That was always my biggest frustration."<span>Salon owner, two studios · Virginia</span></p></div>
+  <div class="love-qw"><p class="love-q">"I feel good every time I open it. It's pretty, and everything is out in the open, so I can check it all myself. That was always my biggest frustration."<span>Salon owner, two studios · Virginia</span></p></div>
 </section>
 <style>
 /* ===== Hero: model + live app simulation ===== */
@@ -410,10 +440,10 @@ header.slim nav{display:none}
 <section class="gal" aria-label="Made for beauty studios">
   <div class="sec-hd"><span class="eb up">Made for beauty studios</span><h2 class="up">Lash, brow and skin, from chair to checkout</h2></div>
   <div class="gal-g">
-    <figure class="g1"><img src="assets/lash.jpg" alt="Lash artist holding lash tweezers and a phone with a Cleo booking" loading="lazy"><figcaption>Lash studios</figcaption></figure>
-    <figure class="g2"><img src="assets/facial.jpg" alt="Calm facial treatment room with a white bed and skincare trolley" loading="lazy"><figcaption>Skin &amp; facials</figcaption></figure>
-    <figure class="g3"><img src="assets/pay.jpg" alt="Client tapping a phone to pay at a salon front desk" loading="lazy"><figcaption>One-tap checkout</figcaption></figure>
-    <figure class="g4 desk" id="desk" title="Tap to switch"><img class="d-in" src="assets/desk-in.jpg" alt="Front desk iPad showing Cleo self check-in" loading="lazy"><img class="d-out" src="assets/desk-out.jpg" alt="Front desk iPad showing Cleo self check-out" loading="lazy"><div class="dk-ui"><div class="dk-tabs" role="tablist"><button type="button" class="on" data-k="in">✨ Self check-in</button><button type="button" data-k="out">💳 Self check-out</button></div><div class="dk-scr"><img class="d-in" src="assets/kiosk-in.jpg" alt="Cleo self check-in screen" loading="lazy"><img class="d-out" src="assets/kiosk-out.jpg" alt="Cleo self check-out screen" loading="lazy"></div><span class="dk-hint">Tap to switch</span></div><figcaption>Your front desk</figcaption></figure>
+    <figure class="g1"><div class="gt"><b>Lash studios</b><span>Clients pick the artist, the time and the add-ons, and pay the deposit.</span></div><div class="ui ph"><img src="assets/ui-phone.jpg" alt="Cleo booking screen on a phone: volume full set, Thursday 11:00, $50 deposit" loading="lazy"></div></figure>
+    <figure class="g2"><div class="gt"><b>Skin &amp; facials</b><span>Skin profile, treatment notes and consent on every client.</span></div><div class="ui cd"><img src="assets/ui-skin.jpg" alt="Client profile with skin type, treatment notes and visits" loading="lazy"></div></figure>
+    <figure class="g3"><div class="gt"><b>One-tap checkout</b><span>Tip, deposit and tap to pay on one screen.</span></div><div class="ui cd"><img src="assets/kiosk-out.jpg" alt="Cleo checkout screen with tip choices and tap to pay" loading="lazy"></div></figure>
+    <figure class="g4 desk" id="desk"><div class="gt"><b>Your front desk</b><span>Clients check themselves in and out on the iPad. Tap to switch.</span></div><div class="dk-tabs" role="tablist"><button type="button" class="on" data-k="in">Self check-in</button><button type="button" data-k="out">Self check-out</button></div><div class="ui dk-scr"><img class="d-in" src="assets/kiosk-in.jpg" alt="Cleo self check-in screen" loading="lazy"><img class="d-out" src="assets/kiosk-out.jpg" alt="Cleo self check-out screen" loading="lazy"></div></figure>
   </div>
 </section>
 <section class="hero" id="hero" aria-label="Cleo Booking app preview"><div class="sec-hd" style="margin-bottom:26px"><span class="eb up">📱 Live preview</span><h2 class="up">Tap through the app</h2><p>The calendar, checkout, clients, payroll and inbox your team uses every day. Everything here is sample data.</p></div>
@@ -921,10 +951,10 @@ go('calendar');
 <section class="tpl" id="templates" aria-label="What your clients see">
   <div class="sec-hd"><span class="eb up">What your clients see</span><h2 class="up">Every touchpoint, already designed</h2><p>Booking page, reminders, campaigns, gift cards and forms look polished from day one.</p></div>
   <div class="tpl-g">
-    <figure><div class="tp ph"><div class="tp-top">MAISON LASH &amp; SKIN</div><h6>Book a visit</h6><div class="tl"><span>Volume full set</span><b>$180</b></div><div class="tl"><span>Lash lift + tint</span><b>$95</b></div><div class="tl"><span>K-Facial</span><b>$130</b></div><div class="tdays"><i>15</i><i class="on">16</i><i>17</i><i>18</i></div><div class="tbtn">Confirm · $50 deposit</div></div><figcaption>Booking page</figcaption></figure>
+    <figure><div class="tp ph"><div class="tp-top">MAISON LASH &amp; SKIN</div><h6>Book a visit</h6><div class="gt"><span>Volume full set</span><b>$180</b></div><div class="gt"><span>Lash lift + tint</span><b>$95</b></div><div class="gt"><span>K-Facial</span><b>$130</b></div><div class="tdays"><i>15</i><i class="on">16</i><i>17</i><i>18</i></div><div class="tbtn">Confirm · $50 deposit</div></div><figcaption>Booking page</figcaption></figure>
     <figure><div class="tp sms"><div class="tp-top">Messages</div><div class="bu">Hi Olivia! Reminder: Volume fill with Camille tomorrow at 11:00. Reply C to confirm.</div><div class="bu me">C</div><div class="bu">Confirmed ✓ See you tomorrow!</div><div class="bu">It's been 3 weeks 💕 Book your fill: cleo.link/maison</div></div><figcaption>Reminder texts</figcaption></figure>
     <figure><div class="tp em"><div class="em-h"><small>MAISON LASH &amp; SKIN</small><b>Holiday glow</b><span>15% off facials this week</span></div><div class="em-b"><i></i><i></i><i class="s"></i><div class="tbtn">Book now</div></div></div><figcaption>Email campaigns</figcaption></figure>
-    <figure><div class="tp gc"><div class="gcard"><small>MAISON LASH &amp; SKIN</small><b>$100</b><span>Gift card</span><em>For Mia · from Olivia 🤍</em></div><div class="tl"><span>Amount</span><b>$50 · $100 · $150</b></div><div class="tbtn">Send gift</div></div><figcaption>Gift cards</figcaption></figure>
+    <figure><div class="tp gc"><div class="gcard"><small>MAISON LASH &amp; SKIN</small><b>$100</b><span>Gift card</span><em>For Mia · from Olivia 🤍</em></div><div class="gt"><span>Amount</span><b>$50 · $100 · $150</b></div><div class="tbtn">Send gift</div></div><figcaption>Gift cards</figcaption></figure>
     <figure><div class="tp fm"><div class="tp-top">Lash consent form</div><label>Full name<i></i></label><label>Allergies<i></i></label><div class="ckr"><span></span>I agree to the aftercare guide</div><div class="ckr"><span></span>Photo consent</div><label>Signature<i class="sig"><svg viewBox="0 0 100 24" fill="none" stroke="#000" stroke-width="1.4"><path class="sg" d="M4 18c8-14 12-14 10 0s10-14 16-6 6 8 14-4 10 6 18 2 12-8 20-2"/></svg></i></label></div><figcaption>Forms &amp; waivers</figcaption></figure>
   </div>
   <p class="tpl-n">Sample designs</p>
