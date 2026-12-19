@@ -25,18 +25,35 @@ body{font-weight:300;letter-spacing:.35px;line-height:1.65;color:#262626}
 p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacing:.4px}
 .ipad,.phone,.ticket,.chat,.pay,.scr{font-weight:400;letter-spacing:0}
 
+/* hero — sizes measured on chanel.com (desktop): photo 78% of the window height, eyebrow 12px/600/.7px, title 30px/600/1.8px/38px, button 48px tall 11px/600/.7px */
 @media(min-width:861px){
-section.lux{max-width:none;margin:0;height:660px;min-height:0}
+section.lux{--h:clamp(560px,78vh,860px);max-width:none;margin:0;height:var(--h);min-height:0}
 section.lux .hp{position:absolute;inset:0;overflow:hidden}
-section.lux .bg{position:absolute;inset:auto;top:0;height:100%;width:auto;max-width:none;left:calc(min(50% + 560px, 100% - 60px) - 1962px);object-fit:fill;animation:none;transform:none}
-section.lux .tx{max-width:1200px;margin:0 auto;padding:0 44px 48px}
-section.lux .nt{left:auto;right:calc(max(50% - 600px, 0px) + 44px);top:40px;width:290px}
+section.lux .bg{position:absolute;inset:auto;top:0;height:100%;width:auto;max-width:none;left:calc(min(50% + 560px, 100% - 60px) - var(--h) * 3.754);object-fit:fill;animation:none;transform:none}
+section.lux .tx{max-width:1200px;margin:0 auto;padding:0 44px 7vh;gap:16px}
+section.lux .eb{font-size:12px;font-weight:600;letter-spacing:.7px;line-height:16px;opacity:1}
+section.lux h1.ht{margin:0;font-size:30px;font-weight:600;letter-spacing:1.8px;line-height:38px;text-transform:uppercase;max-width:560px}
+section.lux p{font-size:14px;line-height:22px;letter-spacing:.2px}
+section.lux .btn{height:48px;min-width:0;padding:0 28px;font-size:11px;font-weight:600;letter-spacing:.7px;display:inline-flex;align-items:center;justify-content:center}
+section.lux .nt{left:auto;right:calc(max(50% - 600px, 0px) + 44px);top:36px;width:290px}
 section.lux .nt small{text-align:right;color:#444}
 }
 @media(min-width:861px) and (max-width:1260px){
-section.lux{height:560px}
-section.lux .bg{left:calc(min(50% + 560px, 100% - 44px) - 1665px)}
+section.lux .bg{left:calc(min(50% + 560px, 100% - 44px) - var(--h) * 3.754)}
 section.lux .one-ar,section.lux .one-app{display:none}
+}
+
+/* owner quote lines up with the feature grid above */
+.love .love-qw{max-width:1160px;padding:0 24px;box-sizing:border-box;margin:16px auto 0;grid-template-columns:minmax(0,608.875fr) minmax(0,487.125fr);gap:16px;align-items:stretch}
+.love .love-qw img{aspect-ratio:auto;height:370px;min-height:0;object-fit:cover;object-position:center 30%}
+.love .love-qw .love-q{display:flex;flex-direction:column;justify-content:center;border:1px solid #e3e3e3;padding:36px 40px;margin:0}
+@media(max-width:700px){.love .love-qw{grid-template-columns:1fr;padding:0 16px}.love .love-qw img{min-height:0;aspect-ratio:4/3}.love .love-qw .love-q{padding:24px 20px}}
+section.lux .btn.k{background:#fff;color:#000;box-shadow:none}
+/* hero — mobile, Chanel-style proportions: full-width photo, title 20px/600/1.2px, eyebrow 11px, 44px buttons */
+@media(max-width:860px){
+section.lux .eb{font-size:11px;font-weight:600;letter-spacing:.6px}
+section.lux h1.ht{margin:0;font-size:20px;font-weight:600;letter-spacing:1.2px;line-height:26px;text-transform:uppercase}
+section.lux .bt{flex-wrap:nowrap;width:100%}section.lux .btn{flex:1;white-space:nowrap;height:44px;padding:0 4px;font-size:10px;font-weight:600;letter-spacing:.1px;display:inline-flex;align-items:center;justify-content:center}
 }
 </style>
 </head>
@@ -58,12 +75,12 @@ section.lux .one-ar,section.lux .one-app{display:none}
 /* header */
 .topbar{height:6px;background:#000}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-header .row1{max-width:1440px;margin:0 auto;height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px}
-header .row1 .lg{font-size:28px;grid-column:2}
+header .row1{max-width:none;margin:0;height:90px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px}
+header .row1 .lg{font-size:25px;grid-column:2}
 header .icons{justify-self:end;display:flex;gap:22px;align-items:center;font-size:11px;letter-spacing:.7px}
 header .icons a{text-decoration:none;display:flex;align-items:center;gap:6px}
 header .icons a.su{white-space:nowrap;background:#000;color:#fff;padding:10px 20px;font-weight:600;font-size:10.5px;letter-spacing:2.2px;transition:background .25s}header .icons a.su:hover{background:#333}
-header nav{display:flex;justify-content:center;gap:34px;padding:0 20px 18px;font-size:12px;letter-spacing:0;color:var(--ink);transition:.2s}
+header nav{display:flex;justify-content:center;gap:32px;padding:4px 20px 18px;font-size:12px;font-weight:600;line-height:18px;letter-spacing:0;color:var(--ink);transition:.2s}
 header nav a{text-decoration:none;color:#1D1D1D}
 header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 header.slim nav{display:none}
@@ -196,14 +213,14 @@ header.slim nav{display:none}
 <section class="lux" aria-label="Cleo Booking">
   <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-model.jpg"><img class="bg" src="assets/hero-full.jpg" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
   <div class="nt" aria-hidden="true">
-    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>New booking</b>Ava M. · Volume full set · Sat 11:00</span></div>
-    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Paid $184</b>Tip added to Priya's payroll</span></div>
+    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>New booking</b>Olivia M. · Volume full set · Sat 11:00</span></div>
+    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Paid $184</b>Tip added to Camille's payroll</span></div>
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M7 4l3 1-1 4 5 5 4-1 1 3-3 3C10 19 5 14 4 7z"/></svg></i><span><b>AI receptionist</b>Answered at 7:48 PM · rebooked</span></div>
     <small>Sample notifications</small>
   </div>
   <div class="tx rise">
     <span class="eb up">All-in-one salon software</span>
-    <h1 class="vh">The whole salon, run from one app</h1>
+    <h1 class="ht">The whole salon, run from one app</h1>
     <div class="one" aria-hidden="true"><div class="one-t"><span class="o" style="--d:0.00s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><em>Booking</em></span><span class="o" style="--d:0.18s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><em>Checkout</em></span><span class="o" style="--d:0.36s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg></i><em>Payroll</em></span><span class="o" style="--d:0.54s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 4l3 1-1 4 5 5 4-1 1 3-3 3C10 19 5 14 4 7z"/></svg></i><em>AI calls</em></span><span class="o" style="--d:0.72s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg></i><em>Texts</em></span><span class="o" style="--d:0.90s"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="8" width="18" height="12"/><path d="M12 8v12M3 12h18M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/></svg></i><em>Gift cards</em></span></div><div class="one-ar"><b></b><b style="animation-delay:.6s"></b><b style="animation-delay:1.2s"></b></div><div class="one-app"><span>CLEO</span><small>One app</small></div></div>
     <p>Booking, checkout, payroll and an AI receptionist. From $15 a month.</p>
     <div class="bt"><a class="btn k" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a><a class="btn ol" href="#hero">See the app</a></div>
@@ -219,8 +236,8 @@ header.slim nav{display:none}
         <div class="ipx-m">
           <div class="sc" data-i="0"><h5>Plan &amp; billing</h5><div class="pl"><span>Cleo · every tool</span><b>$15</b></div><div class="ln"><span>1 location · 1 active staff</span><b>$15</b></div><div class="ln"><span>+ 2 artists</span><b>$20</b></div><div class="ln"><span>3 inactive staff</span><b>Free</b></div><div class="ln"><span>Payroll · forms · campaigns</span><b>Included</b></div><div class="tl"><span>This month</span><b>$35</b></div></div>
           <div class="sc" data-i="1"><h5>Free trial</h5><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b>30<small>days free</small></b></div><div class="ck">Clients imported</div><div class="ck">Services and prices set</div><div class="ck">Booking page live</div><div class="nc">No card on file · nothing charged</div></div>
-          <div class="sc" data-i="2"><h5>Checkout · Ava M.</h5><div class="ln"><span>Volume full set</span><b>$180</b></div><div class="ln"><span>Lash bath</span><b>$15</b></div><div class="ln"><span>Tip 20%</span><b>$39</b></div><div class="term"><span class="card"></span>Tap to pay</div><div class="ok" style="animation-delay:2.4s">Approved · $184.00</div><div class="ln fee" style="animation-delay:2.8s"><span>Cleo fee on this sale</span><b>$0.00</b></div></div>
-          <div class="sc" data-i="3"><h5>Incoming call · 7:48 PM</h5><div class="bub c" style="animation-delay:.4s">Can I move my lash fill to Saturday?</div><div class="bub a" style="animation-delay:1.3s">Saturday 11:00 with Priya is open. Want it?</div><div class="bub c" style="animation-delay:2.2s">Yes please!</div><div class="bub a" style="animation-delay:3s">Done. Confirmation text sent.</div><div class="ok" style="animation-delay:3.8s">Booked · Sat 11:00</div></div>
+          <div class="sc" data-i="2"><h5>Checkout · Olivia M.</h5><div class="ln"><span>Volume full set</span><b>$180</b></div><div class="ln"><span>Lash bath</span><b>$15</b></div><div class="ln"><span>Tip 20%</span><b>$39</b></div><div class="term"><span class="card"></span>Tap to pay</div><div class="ok" style="animation-delay:2.4s">Approved · $184.00</div><div class="ln fee" style="animation-delay:2.8s"><span>Cleo fee on this sale</span><b>$0.00</b></div></div>
+          <div class="sc" data-i="3"><h5>Incoming call · 7:48 PM</h5><div class="bub c" style="animation-delay:.4s">Can I move my lash fill to Saturday?</div><div class="bub a" style="animation-delay:1.3s">Saturday 11:00 with Camille is open. Want it?</div><div class="bub c" style="animation-delay:2.2s">Yes please!</div><div class="bub a" style="animation-delay:3s">Done. Confirmation text sent.</div><div class="ok" style="animation-delay:3.8s">Booked · Sat 11:00</div></div>
           <div class="sc" data-i="4"><h5>Importing from your old app</h5><div class="pg"><span>Clients</span><i></i><b>1,240</b></div><div class="pg"><span>Appointments</span><i></i><b>386</b></div><div class="pg"><span>Gift cards</span><i></i><b>58</b></div><div class="pg"><span>Memberships</span><i></i><b>74</b></div><div class="pg"><span>Products</span><i></i><b>212</b></div><div class="ok" style="animation-delay:2.6s">All moved · run both until you're sure</div></div>
         </div>
       </div>
@@ -445,9 +462,9 @@ header.slim nav{display:none}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const STAFF=[{n:'Priya N.',l:0,c:'#1D1D1D'},{n:'Dana L.',l:0,c:'#8A8A8A'},{n:'Mina P.',l:0,c:'#8A8A8A'},{n:'Sofia R.',l:1,c:'#4D4D4D'},{n:'Jade K.',l:1,c:'#6E6E6E'}];
+const STAFF=[{n:'Camille R.',l:0,c:'#1D1D1D'},{n:'Hailey J.',l:0,c:'#8A8A8A'},{n:'Serena K.',l:0,c:'#8A8A8A'},{n:'Vivian L.',l:1,c:'#4D4D4D'},{n:'Margot S.',l:1,c:'#6E6E6E'}];
 const SV={'Volume full set':[180,'c-rose'],'Lash fill':[75,'c-sand'],'Classic set':[140,'c-rose'],'Brow lamination':[85,'c-sage'],'Signature facial':[130,'c-mist'],'Lash lift':[95,'c-sage'],'Hybrid full set':[160,'c-rose'],'Wax':[45,'c-sand'],'Brow tint':[35,'c-sage'],'K-Facial':[130,'c-mist']};
-let AP=[[0,9.5,1.5,'Ava M.','Volume full set'],[0,12,1,'Jenna K.','Lash fill'],[0,14,1.5,'Lily O.','Classic set'],[1,10,1,'Maria L.','Brow lamination'],[1,11.5,1.5,'Rae S.','Signature facial'],[1,15,1,'Ella W.','Lash lift'],[2,9,2,'Nora P.','Hybrid full set'],[2,12.5,1,'Iris K.','Lash fill'],[2,14.5,1,'Hana Y.','Wax'],[3,10.5,1,'Chloe P.','K-Facial'],[3,13,1.5,'Mia L.','Volume full set'],[3,15.5,1,'Sara M.','Brow tint'],[4,9.5,1,'Yuna C.','Lash lift'],[4,12,1.5,'Bea T.','Hybrid full set']];
+let AP=[[0,9,1,'Grace H.','Lash lift'],[0,10,1.5,'Jenna K.','Classic set'],[0,11.5,2,'Lily O.','Hybrid full set'],[0,13.5,2,'Maria L.','Volume full set'],[0,15.5,1.5,'Rae S.','Classic set'],[1,9,0.5,'Ella W.','Brow tint'],[1,9.5,1,'Nora P.','Lash fill'],[1,10.5,1,'Iris K.','Lash lift'],[1,11.5,1.5,'Hana Y.','K-Facial'],[1,13,2,'Chloe P.','Volume full set'],[1,15,0.5,'Mia L.','Brow tint'],[1,15.5,1.5,'Sara M.','Signature facial'],[2,9,2,'Yuna C.','Volume full set'],[2,11,1,'Bea T.','Lash fill'],[2,12,2,'Claire D.','Hybrid full set'],[2,14,2,'June A.','Hybrid full set'],[2,16,1,'Amelia F.','Lash fill'],[3,9,1,'Tessa B.','Brow lamination'],[3,10,1,'Erin G.','Lash fill'],[3,11,0.5,'Paige N.','Brow tint'],[3,11.5,2,'Leah V.','Hybrid full set'],[3,13.5,2,'Ruby Q.','Volume full set'],[3,15.5,1.5,'Stella J.','Classic set'],[4,9,1,'Faith E.','Brow lamination'],[4,10,1.5,'Quinn R.','K-Facial'],[4,11.5,2,'Hope M.','Volume full set'],[4,13.5,1.5,'Jill W.','K-Facial'],[4,15,1.5,'Kara S.','K-Facial'],[4,16.5,0.5,'Lena P.','Brow tint']];
 let loc='all',cur='calendar',view='day',sel=null,tip=.2;
 const fmt=h=>{const H=Math.floor(h),m=h%1?'30':'00';return (H>12?H-12:H)+':'+m+(H>=12?' PM':' AM')};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
@@ -476,11 +493,11 @@ function checkout(k){const a=AP[k!=null?k:0];const p=SV[a[4]][0];const addon=15;
   <div class="paid" id="paid"><div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1D1D" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></div><b>Paid</b><p style="font-size:10.5px;color:#777777;margin:6px 0 0">Receipt texted to ${a[3]}. Tip added to ${STAFF[a[0]].n}'s payroll.</p></div></div>
   <div class="card2"><h6>Today's sales</h6><div class="li"><span>Services</span><span>$1,840</span></div><div class="li"><span>Retail</span><span>$212</span></div><div class="li"><span>Tips</span><span>$318</span></div><div class="li"><span>Card fees (pass-through)</span><span>$61</span></div><div class="li tot"><span>Net</span><span>$2,309</span></div><p style="font-size:9.5px;color:#999999;margin:10px 0 0">0% added by Cleo on card processing.</p></div></div>`;
   $('v-checkout').dataset.k=k!=null?k:0}
-function clients(){const C=[['Ava M.','Volume full set','Every 3 wks','vip','Member'],['Jenna K.','Lash fill','Every 2 wks','ok','Active'],['Maria L.','Brow lamination','Every 6 wks','ok','Active'],['Rae S.','Signature facial','Monthly','vip','Member'],['Nora P.','Hybrid full set','Every 3 wks','ok','Active'],['Chloe P.','K-Facial','Overdue 9 days','wait','Rebook'],['Mia L.','Volume full set','Every 3 wks','ok','Active'],['Hana Y.','Wax','Overdue 4 days','wait','Rebook']];
+function clients(){const C=[['Olivia M.','Volume full set','Every 3 wks','vip','Member'],['Jenna K.','Lash fill','Every 2 wks','ok','Active'],['Maria L.','Brow lamination','Every 6 wks','ok','Active'],['Rae S.','Signature facial','Monthly','vip','Member'],['Nora P.','Hybrid full set','Every 3 wks','ok','Active'],['Chloe P.','K-Facial','Overdue 9 days','wait','Rebook'],['Mia L.','Volume full set','Every 3 wks','ok','Active'],['Hana Y.','Wax','Overdue 4 days','wait','Rebook']];
   $('v-clients').innerHTML='<div class="lst" style="--cols:1fr 1.2fr 1fr 70px"><div class="r h"><span>Client</span><span>Usual service</span><span>Visits</span><span>Status</span></div>'+C.map(c=>`<div class="r"><span>${c[0]}</span><span>${c[1]}</span><span>${c[2]}</span><span class="tag ${c[3]}">${c[4]}</span></div>`).join('')+'</div>'}
-function payroll(){const P=[['Priya N.','38.5',1520,212],['Dana L.','32.0',1180,164],['Mina P.','36.0',1460,190],['Sofia R.','30.0',1090,142],['Jade K.','24.5',860,98]];
+function payroll(){const P=[['Camille R.','38.5',1520,212],['Hailey J.','32.0',1180,164],['Serena K.','36.0',1460,190],['Vivian L.','30.0',1090,142],['Margot S.','24.5',860,98]];
   $('v-payroll').innerHTML='<div class="lst" style="--cols:1fr 60px 80px 60px 80px"><div class="r h"><span>Artist</span><span>Hours</span><span>Commission</span><span>Tips</span><span>Total</span></div>'+P.map(p=>`<div class="r"><span>${p[0]}</span><span>${p[1]}</span><span>$${p[2].toLocaleString()}</span><span>$${p[3]}</span><span><b>$${(p[2]+p[3]).toLocaleString()}</b></span></div>`).join('')+'</div><p style="font-size:9.5px;color:#999999;margin:10px 2px">Pay period Dec 1 – 14 · tips and commissions pulled from checkout automatically.</p><button class="paybtn" id="exp2" style="display:inline-block;padding:10px 18px">Export pay sheet</button>'}
-function inbox(){$('v-inbox').innerHTML=`<div class="ib"><div class="th"><div class="on"><b>(571) •••-0142</b><small>Do you have anything Saturday?</small></div><div><b>Chloe P.</b><small>Running 10 min late! 🙏</small></div><div><b>Jenna K.</b><small>Thank you, see you then 💕</small></div></div><div class="cv"><div class="bb in">Hi! Do you have anything Saturday for a lash fill?<em>7:42 PM</em></div><div class="bb ai">Hi! This is Maison's AI receptionist. Saturday we have 11:00 AM with Priya or 2:30 PM with Mina. Want me to book one? A $50 deposit holds the spot.<em>AI receptionist · 7:42 PM</em></div><div class="bb in">11 with Priya please! 🙌<em>7:43 PM</em></div><div class="bb ai">Done. You're booked Sat 11:00 AM with Priya. Here's your deposit link. Free to cancel up to 24 hours before.<em>AI receptionist · 7:43 PM</em></div><div class="bb out" style="opacity:.0" id="you"></div></div></div>`}
+function inbox(){$('v-inbox').innerHTML=`<div class="ib"><div class="th"><div class="on"><b>(571) •••-0142</b><small>Do you have anything Saturday?</small></div><div><b>Chloe P.</b><small>Running 10 min late! 🙏</small></div><div><b>Jenna K.</b><small>Thank you, see you then 💕</small></div></div><div class="cv"><div class="bb in">Hi! Do you have anything Saturday for a lash fill?<em>7:42 PM</em></div><div class="bb ai">Hi! This is Maison's AI receptionist. Saturday we have 11:00 AM with Camille or 2:30 PM with Serena. Want me to book one? A $50 deposit holds the spot.<em>AI receptionist · 7:42 PM</em></div><div class="bb in">11 with Camille please! 🙌<em>7:43 PM</em></div><div class="bb ai">Done. You're booked Sat 11:00 AM with Camille. Here's your deposit link. Free to cancel up to 24 hours before.<em>AI receptionist · 7:43 PM</em></div><div class="bb out" style="opacity:.0" id="you"></div></div></div>`}
 function render(){stats();if(view==='day')day();else if(view==='week')week();else if(view==='month')month();else agenda()}
 function go(t,k){cur=t;document.querySelectorAll('#hs nav button,#htabs button').forEach(b=>{const on=b.dataset.go===t;b.classList.toggle('on',on);if(b.parentNode.id==='htabs')b.setAttribute('aria-selected',on)});
   document.querySelectorAll('.hs .view').forEach(v=>v.classList.remove('on'));$('dr').classList.remove('on');
@@ -676,13 +693,13 @@ go('calendar');
     <div class="lap"><div class="bar"><i></i><i></i><i></i><span>book.maisonlash.com</span></div>
       <div class="scn"><div class="bkd-top"><span class="lg" data-v="3"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>MAISON</b><i></i><span>LASH &amp; SKIN</span></span></span><span>Downtown · Westside</span></div>
         <div class="bkd">
-          <div><h6>1 · Choose a service</h6><div class="sv on"><span>Volume full set<small>2 hr · with Priya N.</small></span><b>$180</b></div><div class="sv"><span>Lash fill<small>1 hr</small></span><b>$75</b></div><div class="sv"><span>Lash lift &amp; tint<small>1 hr</small></span><b>$95</b></div><div class="sv"><span>Signature facial<small>75 min</small></span><b>$130</b></div><h6 style="margin-top:16px">Add-ons</h6><div class="sv on"><span>Lash bath</span><b>+$15</b></div><div class="sv"><span>Brow tint</span><b>+$35</b></div></div>
-          <div><h6>2 · Pick a time · December</h6><div class="mo"><span class="x">M</span><span class="x">T</span><span class="x">W</span><span class="x">T</span><span class="x">F</span><span class="x">S</span><span class="x">S</span><span class="x">14</span><span>15</span><span>16</span><span class="on">17</span><span>18</span><span>19</span><span>20</span></div><div class="tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><h6 style="margin-top:18px">Artist</h6><div class="art"><span class="on"><i>P</i>Priya</span><span><i>D</i>Dana</span><span><i>M</i>Mina</span><span><i>+</i>Any</span></div><h6 style="margin-top:18px">Waitlist</h6><div class="sv"><span>Want an earlier time?<small>We text you if a spot opens</small></span><b>Join</b></div></div>
+          <div><h6>1 · Choose a service</h6><div class="sv on"><span>Volume full set<small>2 hr · with Camille R.</small></span><b>$180</b></div><div class="sv"><span>Lash fill<small>1 hr</small></span><b>$75</b></div><div class="sv"><span>Lash lift &amp; tint<small>1 hr</small></span><b>$95</b></div><div class="sv"><span>Signature facial<small>75 min</small></span><b>$130</b></div><h6 style="margin-top:16px">Add-ons</h6><div class="sv on"><span>Lash bath</span><b>+$15</b></div><div class="sv"><span>Brow tint</span><b>+$35</b></div></div>
+          <div><h6>2 · Pick a time · December</h6><div class="mo"><span class="x">M</span><span class="x">T</span><span class="x">W</span><span class="x">T</span><span class="x">F</span><span class="x">S</span><span class="x">S</span><span class="x">14</span><span>15</span><span>16</span><span class="on">17</span><span>18</span><span>19</span><span>20</span></div><div class="tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><h6 style="margin-top:18px">Artist</h6><div class="art"><span class="on"><i>C</i>Camille</span><span><i>H</i>Hailey</span><span><i>S</i>Serena</span><span><i>+</i>Any</span></div><h6 style="margin-top:18px">Waitlist</h6><div class="sv"><span>Want an earlier time?<small>We text you if a spot opens</small></span><b>Join</b></div></div>
           <div class="sm"><h6>Your visit</h6><div class="r"><span>Volume full set</span><span>$180</span></div><div class="r"><span>Lash bath</span><span>$15</span></div><div class="r"><span>Thu, Dec 17 · 11:00</span><span></span></div><div class="r"><b>Deposit today</b><b>$50</b></div><div class="go">Confirm booking</div><p>Free to cancel up to 24 hours before.</p><p style="margin-top:28px;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase">Powered by Cleo Booking</p></div>
         </div></div></div>
     <div class="lap base" aria-hidden="true" style="display:none"></div>
     <div class="ph2"><div class="sc"><div class="tp"><span class="lg" data-v="3"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"><b>MAISON</b><i></i><span>LASH</span></span></span></div>
-      <div class="bd"><b>Book a visit 💅</b><div class="sv"><span>Volume full set</span><span>$180</span></div><div class="dy"><span>Tue 15</span><span>Wed 16</span><span class="on">Thu 17</span><span>Fri 18</span></div><div class="tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><div class="sv" style="border-color:#e3e3e3"><span>Artist · Priya N.</span><span>›</span></div><div class="sv" style="border-color:#e3e3e3"><span>+ Lash bath</span><span>$15</span></div><span style="font-size:10px;color:#777">$50 deposit · free to cancel 24 hrs before</span><div class="go">Confirm · $50 deposit</div></div></div></div>
+      <div class="bd"><b>Book a visit 💅</b><div class="sv"><span>Volume full set</span><span>$180</span></div><div class="dy"><span>Tue 15</span><span>Wed 16</span><span class="on">Thu 17</span><span>Fri 18</span></div><div class="tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><div class="sv" style="border-color:#e3e3e3"><span>Artist · Camille R.</span><span>›</span></div><div class="sv" style="border-color:#e3e3e3"><span>+ Lash bath</span><span>$15</span></div><span style="font-size:10px;color:#777">$50 deposit · free to cancel 24 hrs before</span><div class="go">Confirm · $50 deposit</div></div></div></div>
   </div>
   <div class="bk-notes"><div><b>Deposits</b>Hold the spot with a card, set per service.</div><div><b>Policies</b>Cancellation rules shown before they book.</div><div><b>Waitlist</b>Full day? Clients join the waitlist in one tap.</div><div><b>Your domain</b>Use your own web address and logo.</div></div>
   <div class="cta"><a class="btn k" href="booking.html">Try the booking page</a></div>
@@ -708,14 +725,14 @@ go('calendar');
       <span class="lg" data-v="1"><span class="st"><b>CLEO</b><small>BOOKING</small></span><span class="one"></span></span>
       <div class="ctr">Maison Lash &amp; Skin · Downtown</div><div class="ctr" style="letter-spacing:.6px;text-transform:none">Thu, Dec 17, 2026 · 1:02 PM</div>
       <div class="dash"></div>
-      <div class="r s"><span>Client</span><span>Ava M.</span></div><div class="r s"><span>Artist</span><span>Priya N.</span></div>
+      <div class="r s"><span>Client</span><span>Olivia M.</span></div><div class="r s"><span>Artist</span><span>Camille R.</span></div>
       <div class="dash"></div>
       <div id="rlines"></div>
       <div class="dash"></div>
       <div class="tot"><span>Total</span><b id="rtot">$184.00</b></div>
       <div class="r s" style="margin-top:8px"><span id="rpay">Visa •••• 4242 · Tap</span><span>Approved</span></div>
       <div class="bc" aria-hidden="true"></div>
-      <div class="ty">Thank you, Ava 🤍 See you in 3 weeks.<br>Next visit: Thu, Jan 7 · 11:00 AM</div>
+      <div class="ty">Thank you, Olivia 🤍 See you in 3 weeks.<br>Next visit: Thu, Jan 7 · 11:00 AM</div>
     </div></div><span class="paid">Paid</span></div><div class="rsms" id="rsms" role="status"></div></div>
   </div>
 </section>
@@ -735,14 +752,14 @@ go('calendar');
         <div class="scene tr2" data-s="1"><div class="hd"><span><b>Live call</b> · AI receptionist</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
           <div class="ln a"><small>AI</small>Hi, thanks for calling Maison Lash &amp; Skin. How can I help?</div>
           <div class="ln c"><small>Caller</small>Can I move my lash fill to Wednesday?</div>
-          <div class="ln a"><small>AI</small>Wednesday is fully booked. I can put you on the waitlist, or Saturday at 11 with Priya is open.</div>
+          <div class="ln a"><small>AI</small>Wednesday is fully booked. I can put you on the waitlist, or Saturday at 11 with Camille is open.</div>
           <div class="ln c"><small>Caller</small>Saturday at 11 works.</div>
           <div class="ln a"><small>AI</small>Done. You're moved to Saturday at 11:00 and your deposit carries over. I'll text you the details.</div></div>
         <div class="scene sms" data-s="2"><div class="hd"><b>Maison Lash &amp; Skin</b>Text message · now</div>
-          <div class="ln a"><small>Sent by AI</small>Hi Ava, your lash fill is moved to Sat, Dec 19 at 11:00 AM with Priya. Your $50 deposit carries over. Reply C to confirm.</div>
-          <div class="ln c"><small>Ava</small>C 🤍 thank you!</div>
+          <div class="ln a"><small>Sent by AI</small>Hi Olivia, your lash fill is moved to Sat, Dec 19 at 11:00 AM with Camille. Your $50 deposit carries over. Reply C to confirm.</div>
+          <div class="ln c"><small>Olivia</small>C 🤍 thank you!</div>
           <div class="ln a"><small>Sent by AI</small>Confirmed ✨ See you Saturday!</div></div>
-        <div class="scene sum" data-s="3"><span class="chip">Booked ✓</span><div class="card"><h6>Call summary</h6><div class="kv"><span>Client</span><b>Ava M.</b></div><div class="kv"><span>What happened</span><b>Rescheduled</b></div><div class="kv"><span>New time</span><b>Sat 11:00 · Priya</b></div><div class="kv"><span>Deposit</span><b>Carried over</b></div><div class="kv"><span>Length</span><b>0:53</b></div></div><p style="font-size:12px;color:#555;margin:0">The team sees this in Calls tomorrow morning. Nobody had to pick up the phone.</p></div>
+        <div class="scene sum" data-s="3"><span class="chip">Booked ✓</span><div class="card"><h6>Call summary</h6><div class="kv"><span>Client</span><b>Olivia M.</b></div><div class="kv"><span>What happened</span><b>Rescheduled</b></div><div class="kv"><span>New time</span><b>Sat 11:00 · Camille</b></div><div class="kv"><span>Deposit</span><b>Carried over</b></div><div class="kv"><span>Length</span><b>0:53</b></div></div><p style="font-size:12px;color:#555;margin:0">The team sees this in Calls tomorrow morning. Nobody had to pick up the phone.</p></div>
       </div>
       <div class="vc"><button id="vp" aria-label="Pause">❚❚</button><span class="pg"><i id="vbar"></i></span><span id="vt">0:00</span></div>
     </div>
@@ -758,11 +775,11 @@ go('calendar');
       <div class="h"><div><h5>Pay sheet</h5><small>Dec 1 – 14, 2026 · Maison Lash &amp; Skin</small></div><div class="bts"><span>Export Excel</span><span class="k">Send pay stubs</span></div></div>
       <div class="kp"><div><span>Total payroll</span><b>$6,914</b></div><div><span>Commission</span><b>$6,110</b></div><div><span>Tips</span><b>$804</b></div><div><span>Hours</span><b>161</b></div></div>
       <table><thead><tr><th>Artist</th><th>Hours</th><th>Services</th><th>Commission</th><th>Tips</th><th>Total</th><th></th></tr></thead>
-      <tbody><tr><td><span class="av">P</span>Priya N.</td><td>38.5</td><td>$3,040</td><td>$1,520</td><td>$212</td><td><b>$1,732</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">D</span>Dana L.</td><td>32.0</td><td>$2,360</td><td>$1,180</td><td>$164</td><td><b>$1,344</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">M</span>Mina P.</td><td>36.0</td><td>$2,920</td><td>$1,460</td><td>$190</td><td><b>$1,650</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">S</span>Sofia R.</td><td>30.0</td><td>$2,180</td><td>$1,090</td><td>$142</td><td><b>$1,232</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">J</span>Jade K.</td><td>24.5</td><td>$1,720</td><td>$860</td><td>$96</td><td><b>$956</b></td><td><span class="ok">Ready</span></td></tr></tbody>
+      <tbody><tr><td><span class="av">P</span>Camille R.</td><td>38.5</td><td>$3,040</td><td>$1,520</td><td>$212</td><td><b>$1,732</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">D</span>Hailey J.</td><td>32.0</td><td>$2,360</td><td>$1,180</td><td>$164</td><td><b>$1,344</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">M</span>Serena K.</td><td>36.0</td><td>$2,920</td><td>$1,460</td><td>$190</td><td><b>$1,650</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">S</span>Vivian L.</td><td>30.0</td><td>$2,180</td><td>$1,090</td><td>$142</td><td><b>$1,232</b></td><td><span class="ok">Ready</span></td></tr>
+      <tr><td><span class="av">J</span>Margot S.</td><td>24.5</td><td>$1,720</td><td>$860</td><td>$96</td><td><b>$956</b></td><td><span class="ok">Ready</span></td></tr></tbody>
       <tfoot><tr><td>Total</td><td>161</td><td>$12,220</td><td>$6,110</td><td>$804</td><td>$6,914</td><td></td></tr></tfoot></table>
     </main></div></div>
   <div class="cta"><a class="btn k" href="#tools">See every tool</a></div>
@@ -905,9 +922,9 @@ go('calendar');
   <div class="sec-hd"><span class="eb up">What your clients see</span><h2 class="up">Every touchpoint, already designed</h2><p>Booking page, reminders, campaigns, gift cards and forms look polished from day one.</p></div>
   <div class="tpl-g">
     <figure><div class="tp ph"><div class="tp-top">MAISON LASH &amp; SKIN</div><h6>Book a visit</h6><div class="tl"><span>Volume full set</span><b>$180</b></div><div class="tl"><span>Lash lift + tint</span><b>$95</b></div><div class="tl"><span>K-Facial</span><b>$130</b></div><div class="tdays"><i>15</i><i class="on">16</i><i>17</i><i>18</i></div><div class="tbtn">Confirm · $50 deposit</div></div><figcaption>Booking page</figcaption></figure>
-    <figure><div class="tp sms"><div class="tp-top">Messages</div><div class="bu">Hi Ava! Reminder: Volume fill with Priya tomorrow at 11:00. Reply C to confirm.</div><div class="bu me">C</div><div class="bu">Confirmed ✓ See you tomorrow!</div><div class="bu">It's been 3 weeks 💕 Book your fill: cleo.link/maison</div></div><figcaption>Reminder texts</figcaption></figure>
+    <figure><div class="tp sms"><div class="tp-top">Messages</div><div class="bu">Hi Olivia! Reminder: Volume fill with Camille tomorrow at 11:00. Reply C to confirm.</div><div class="bu me">C</div><div class="bu">Confirmed ✓ See you tomorrow!</div><div class="bu">It's been 3 weeks 💕 Book your fill: cleo.link/maison</div></div><figcaption>Reminder texts</figcaption></figure>
     <figure><div class="tp em"><div class="em-h"><small>MAISON LASH &amp; SKIN</small><b>Holiday glow</b><span>15% off facials this week</span></div><div class="em-b"><i></i><i></i><i class="s"></i><div class="tbtn">Book now</div></div></div><figcaption>Email campaigns</figcaption></figure>
-    <figure><div class="tp gc"><div class="gcard"><small>MAISON LASH &amp; SKIN</small><b>$100</b><span>Gift card</span><em>For Mia · from Ava 🤍</em></div><div class="tl"><span>Amount</span><b>$50 · $100 · $150</b></div><div class="tbtn">Send gift</div></div><figcaption>Gift cards</figcaption></figure>
+    <figure><div class="tp gc"><div class="gcard"><small>MAISON LASH &amp; SKIN</small><b>$100</b><span>Gift card</span><em>For Mia · from Olivia 🤍</em></div><div class="tl"><span>Amount</span><b>$50 · $100 · $150</b></div><div class="tbtn">Send gift</div></div><figcaption>Gift cards</figcaption></figure>
     <figure><div class="tp fm"><div class="tp-top">Lash consent form</div><label>Full name<i></i></label><label>Allergies<i></i></label><div class="ckr"><span></span>I agree to the aftercare guide</div><div class="ckr"><span></span>Photo consent</div><label>Signature<i class="sig"><svg viewBox="0 0 100 24" fill="none" stroke="#000" stroke-width="1.4"><path class="sg" d="M4 18c8-14 12-14 10 0s10-14 16-6 6 8 14-4 10 6 18 2 12-8 20-2"/></svg></i></label></div><figcaption>Forms &amp; waivers</figcaption></figure>
   </div>
   <p class="tpl-n">Sample designs</p>
@@ -1111,7 +1128,7 @@ footer .bot{max-width:1240px;margin:34px auto 0;padding:0 32px;display:flex;just
    '<div class="m-r"><span>Volume full set</span><b>$180</b></div><div class="m-r"><span>Gift card</span><b>−$25</b></div><div class="m-r"><span>Tip</span><b>$36</b></div><div class="m-ok">Paid $191</div>',
    '<div class="m-big">$0<small>Cleo fees this month</small></div><div class="m-r"><span>Card sales</span><b>$20,140</b></div><div class="m-r"><span>Stax interchange</span><b>at cost</b></div>',
    '<div class="m-r"><span>Chloe P. · answered</span><b>2:14</b></div><div class="m-r"><span>(571) ···-0142 · missed</span><b>Texted back</b></div><div class="m-r"><span>Jenna K. · answered</span><b>0:48</b></div>',
-   '<div class="m-b c">Open Sunday?</div><div class="m-b a">We open at 10. Want 11:30 with Mina?</div><div class="m-b c">Yes!</div><div class="m-ok">Booked by AI</div>',
+   '<div class="m-b c">Open Sunday?</div><div class="m-b a">We open at 10. Want 11:30 with Serena?</div><div class="m-b c">Yes!</div><div class="m-ok">Booked by AI</div>',
    '<div class="m-big">Welcome<small>Check in with your phone number</small></div><div class="m-g"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>',
    '<div class="m-r"><span>Reminder · 24 hrs before</span><b class="sw on"></b></div><div class="m-r"><span>Aftercare text</span><b class="sw on"></b></div><div class="m-r"><span>Rebook nudge · 3 wks</span><b class="sw on"></b></div><div class="m-r"><span>Birthday offer</span><b class="sw"></b></div>',
    '<div class="m-big">$2,480<small>booked from the holiday campaign</small></div><div class="m-r"><span>Sent</span><b>640</b></div><div class="m-r"><span>Booked</span><b>31</b></div>',
@@ -1524,7 +1541,7 @@ html{scroll-padding-top:110px}
   seg('tipb',b=>{ck.t=+b.dataset.t;$('tipb').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
   seg('ckx',b=>{const k=b.dataset.v;ck[k]=ck[k]?0:1;b.setAttribute('aria-pressed',!!ck[k])});
   seg('ckp',b=>{ck.pay=b.dataset.v;$('ckp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-  $('ckgo').addEventListener('click',()=>{rc.classList.add('on','paidon');$('rsms').textContent=`Receipt texted to Ava ✓ ${lastTip?'· $'+lastTip.toFixed(2)+' tip added to Priya\u2019s payroll':''} (sample)`;$('rsms').classList.add('on')});
+  $('ckgo').addEventListener('click',()=>{rc.classList.add('on','paidon');$('rsms').textContent=`Receipt texted to Olivia ✓ ${lastTip?'· $'+lastTip.toFixed(2)+' tip added to Camille\u2019s payroll':''} (sample)`;$('rsms').classList.add('on')});
   draw(false);
   // compare: columns and money stack
   const N=['Cleo','Vagaro','Mangomint'],f=n=>'$'+Math.round(n).toLocaleString();
