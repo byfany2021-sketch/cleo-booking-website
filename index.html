@@ -676,7 +676,7 @@ header.slim nav{display:none}
 @media(max-width:760px){.bnr{height:auto;background:#EEEEEE}.bnr img{position:relative;height:64vw;object-position:80% center}.bnr .tx{padding:28px 20px 40px;align-items:center;text-align:center}.bnr p{margin:0 auto 10px}.bnr .bt{justify-content:center}}
 </style>
 <section class="lux" aria-label="Cleo Booking">
-  <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-model.jpg"><img class="bg" src="assets/hero-full.jpg" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
+  <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-mobile.jpg"><img class="bg" src="assets/hero-full.jpg" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
   <div class="nt" aria-hidden="true">
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>New booking</b>Olivia M. · Volume full set · Sat 11:00</span></div>
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Paid $184</b>Tip added to Camille's payroll</span></div>
@@ -2424,25 +2424,24 @@ section.lux .bt{align-items:center;gap:26px!important}
 section.lux .btn.ol{all:unset;cursor:pointer;font:600 11px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2px;text-transform:uppercase;color:#fff;border-bottom:1px solid #fff;padding-bottom:3px}
 @media(min-width:861px){section.lux .nt div:nth-of-type(2){display:none}}
 @media(max-width:860px){
-section.lux{height:calc(100svh - 108px)!important;min-height:480px!important;max-height:860px;display:flex!important;flex-direction:column!important;background:#fff!important;color:#111!important;padding:0!important}
-section.lux .hp{position:relative!important;inset:auto!important;flex:1 1 auto;width:100%!important;align-self:stretch!important;min-height:0;display:block;height:auto!important}
-section.lux .hp img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 60%!important;z-index:0!important;max-height:none!important}
-section.lux::before,section.lux::after,section.lux .hp::after{display:none!important}
-section.lux .bb-amb{display:none!important}
-section.lux .nt{top:14px!important;left:14px!important;right:auto!important;bottom:auto!important;transform:scale(.82);transform-origin:top left}
-section.lux .nt div:nth-of-type(n+2){display:none!important}
-section.lux .nt small{display:none!important}
-section.lux .tx{position:relative!important;inset:auto!important;flex:none;align-self:stretch!important;background:#fff!important;color:#111!important;text-align:center!important;align-items:center!important;padding:20px 22px 22px!important;gap:8px!important;display:flex!important;flex-direction:column!important;max-width:none!important;width:auto!important}
-section.lux .tx .eb{color:#666!important;font-size:9.5px!important;letter-spacing:2.2px!important;margin:0!important}
+section.lux{height:calc(100svh - 108px)!important;min-height:520px!important;max-height:900px;display:block!important;background:#f4f1ec!important;color:#111!important;padding:0!important;position:relative!important}
+section.lux .hp{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block}
+section.lux .hp img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 46%!important;z-index:0!important;max-height:none!important;aspect-ratio:auto!important}
+section.lux::before,section.lux::after,section.lux .hp::after,section.lux .bb-amb{display:none!important}
+section.lux .nt{top:14px!important;left:14px!important;right:auto!important;bottom:auto!important;transform:scale(.8);transform-origin:top left;z-index:2}
+section.lux .nt div:nth-of-type(n+2),section.lux .nt small{display:none!important}
+section.lux .tx{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:2;background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,.78) 32%,rgba(244,241,236,.92))!important;color:#111!important;text-align:center!important;align-items:center!important;padding:56px 24px 26px!important;gap:8px!important;display:flex!important;flex-direction:column!important;max-width:none!important;width:auto!important}
+section.lux .tx .eb{color:#555!important;font-size:9.5px!important;letter-spacing:2.2px!important;margin:0!important}
 section.lux .ht{color:#111!important;font-size:19px!important;line-height:1.3!important;letter-spacing:1.6px!important;margin:0!important;text-align:center}
 section.lux .lx-more{color:#111;box-shadow:inset 0 0 0 1px #111;background:var(--bub)}
 section.lux.lx-on .one{display:none!important}
-section.lux.lx-on .tx>p{color:#555!important;font-size:12px!important;margin:0!important}
-section.lux .bt{flex-direction:column!important;gap:14px!important;width:100%!important;margin-top:4px!important}
-section.lux .btn.k{background:#111!important;color:#fff!important;width:100%!important;flex:none!important;height:46px!important;font-size:10.5px!important;letter-spacing:2px!important}
+section.lux.lx-on .tx>p{color:#444!important;font-size:12px!important;margin:0!important}
+section.lux .bt{flex-direction:column!important;align-items:center!important;gap:14px!important;width:100%!important;margin-top:4px!important}
+section.lux .btn.k{background:#111!important;color:#fff!important;width:100%!important;max-width:320px;flex:none!important;height:46px!important;font-size:10.5px!important;letter-spacing:2px!important}
 section.lux .btn.ol{color:#111!important;border-color:#111!important;flex:none!important;width:auto!important;height:auto!important;font-size:10px!important}
 }
 </style>
+<style>@media(max-width:860px) and (max-height:740px){section.lux .hp img{object-position:50% 82%!important}section.lux .tx{padding-top:28px!important;padding-bottom:18px!important}section.lux .tx .eb{display:none!important}section.lux .lx-more{width:24px;height:24px;font-size:15px}}</style>
 <script>(function(){var b=document.querySelector('.lx-more'),s=document.querySelector('section.lux');b&&(b.onclick=function(){var o=s.classList.toggle('lx-on');b.setAttribute('aria-expanded',o)})})();</script>
 </body>
 
