@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Cleo Booking — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Jost:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mut:#8a8288;--line:#ECE6EA;--rose:#C9708A;--blush:#E3A1B4;
+--bub:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,0) 17%),radial-gradient(circle at 70% 78%,rgba(255,255,255,.6) 0 4%,rgba(255,255,255,0) 11%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 52%,rgba(201,221,246,.55) 68%,rgba(246,201,216,.65) 80%,rgba(207,240,225,.7) 91%,rgba(247,227,194,.85) 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:400 15px/1.5 'Inter',Arial,sans-serif;color:var(--ink);background:#FAF8F7;min-height:100svh;display:grid;place-items:center;padding:28px 16px;position:relative;overflow-x:hidden}
+/* soft wash */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 12% 10%,#FCEFF3 0,transparent 70%),radial-gradient(55% 45% at 92% 18%,#EEF3FC 0,transparent 70%),radial-gradient(60% 50% at 80% 95%,#F1F8F3 0,transparent 70%),#FAF8F7}
+/* floating bubbles */
+.bubs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bubs i{position:absolute;bottom:-160px;border-radius:50%;background:var(--bub);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 30px -12px rgba(150,130,170,.35);animation:rise linear infinite;opacity:.9}
+.bubs i::after{content:"";position:absolute;left:22%;top:16%;width:22%;height:13%;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-30deg)}
+@keyframes rise{0%{transform:translate(0,0) scale(.9)}50%{transform:translate(18px,-55vh) scale(1)}100%{transform:translate(-12px,-118vh) scale(1.05);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.bubs i{animation:none;bottom:auto}}
+
+/* card */
+.card{width:100%;max-width:420px;position:relative;padding:40px 36px 30px;border-radius:32px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 40px 80px -40px rgba(120,100,140,.45)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#F6C9D8,#C9DDF6 35%,#CFF0E1 65%,#F7E3C2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card .orb{position:absolute;width:86px;height:86px;right:-26px;top:-26px;border-radius:50%;background:var(--bub);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 12px 30px -12px rgba(150,130,170,.45);animation:bob 6s ease-in-out infinite}
+.card .orb.s{width:34px;height:34px;left:-12px;right:auto;top:auto;bottom:70px;animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* logo — CLE◯ | BOOKING */
+.lg{display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Jost',Arial,sans-serif;color:var(--ink);text-decoration:none;margin-bottom:28px}
+.lg b{font-weight:600;font-size:24px;letter-spacing:.32em;padding-left:.32em;line-height:1}
+.lg i{width:1px;height:22px;background:#bbb}
+.lg small{font-size:10px;font-weight:400;letter-spacing:.42em;color:#666}
+.bo{display:inline-block;position:relative;-webkit-text-fill-color:transparent;color:var(--ink)}
+.bo::before{content:"";position:absolute;left:-.04em;top:50%;width:.86em;height:.86em;transform:translateY(-50%);border-radius:50%;box-shadow:inset 0 0 0 .115em currentColor;background:radial-gradient(ellipse 22% 14% at 36% 32%,#fff 0 55%,rgba(255,255,255,0) 100%),radial-gradient(circle,transparent 0 56%,rgba(201,221,246,.55) 64%,rgba(246,201,216,.6) 71%,rgba(207,240,225,.6) 77%,transparent 80%);animation:hue 6s ease-in-out infinite}
+.bo::after{content:"";position:absolute;left:.15em;top:50%;width:.48em;height:.48em;margin-top:-.24em;border-radius:50%;border:.06em solid transparent;border-top-color:currentColor;opacity:.4;transform:rotate(-45deg)}
+@keyframes hue{50%{filter:hue-rotate(40deg)}}
+
+/* headings */
+h1{margin:0;text-align:center;font:600 19px/1.3 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2.4px;text-transform:uppercase}
+.sub{margin:8px 0 26px;text-align:center;color:var(--mut);font-size:13.5px}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#F4F0F2;margin:0 0 22px;position:relative}
+.tabs button{all:unset;cursor:pointer;text-align:center;padding:9px 0;border-radius:999px;font:600 10.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.8px;text-transform:uppercase;color:#8a7f88;position:relative;z-index:1;transition:color .3s}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;box-shadow:0 4px 12px -6px rgba(120,100,140,.45);transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.tabs[data-on=up] .pill{transform:translateX(100%)}
+
+/* buttons + fields */
+.g{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 6px 14px -10px rgba(120,100,140,.4);font:500 14.5px 'Inter',sans-serif;transition:transform .2s,box-shadow .2s}
+.g:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--blush),0 10px 20px -12px rgba(201,112,138,.5)}
+.g svg{width:18px;height:18px}
+.or{display:flex;align-items:center;gap:14px;margin:20px 0 14px;color:#b3a9b0;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+form{display:flex;flex-direction:column;gap:12px}
+label{display:block;font:600 9.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.8px;text-transform:uppercase;color:#8a7f88;margin:0 0 6px 16px}
+.f{position:relative}
+input{width:100%;height:50px;border:0;outline:0;border-radius:999px;padding:0 20px;font:400 15px 'Inter',sans-serif;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+input:focus{box-shadow:inset 0 0 0 1.5px var(--blush),0 0 0 5px rgba(227,161,180,.15)}
+input::placeholder{color:#c3bac0}
+.eye{all:unset;cursor:pointer;position:absolute;right:14px;bottom:13px;width:24px;height:24px;display:grid;place-items:center;color:#a69ca3}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin-top:2px}
+.row a,.terms a,.foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--blush)}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer}
+.chk input{all:unset;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #d8ccd2;display:grid;place-items:center}
+.chk input:checked{background:var(--bub);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.terms{font-size:12px;color:var(--mut);text-align:center;margin:2px 8px 0}
+/* human check placeholder (real Turnstile widget mounts here) */
+.cf{min-height:65px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);font-size:11px;color:#b3a9b0;letter-spacing:.5px}
+.go{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;background:#111;color:#fff;font:600 11.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2.6px;text-transform:uppercase;position:relative;overflow:hidden;box-shadow:0 14px 26px -14px rgba(0,0,0,.6);transition:transform .2s}
+.go::after{content:"";position:absolute;inset:-2px;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 45%,rgba(246,201,216,.25) 52%,transparent 65%);transform:translateX(-100%);transition:transform .8s}
+.go:hover{transform:translateY(-1px)}.go:hover::after{transform:translateX(100%)}
+.go .bb{width:14px;height:14px;border-radius:50%;background:var(--bub);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mut)}
+.pane{animation:fin .4s ease}
+.pane[hidden]{display:none}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+.legal{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:#b3a9b0}
+.legal a{color:inherit}
+@media(max-width:480px){.card{padding:32px 22px 24px;border-radius:28px}.lg b{font-size:21px}.legal{position:static;margin-top:18px}}
+</style>
+</head>
+<body>
+<div class="bubs" aria-hidden="true"><i style="left:6%;width:70px;height:70px;animation-duration:22s"></i><i style="left:18%;width:26px;height:26px;animation-duration:16s;animation-delay:-6s"></i><i style="left:34%;width:44px;height:44px;animation-duration:26s;animation-delay:-14s"></i><i style="left:62%;width:30px;height:30px;animation-duration:18s;animation-delay:-3s"></i><i style="left:76%;width:90px;height:90px;animation-duration:30s;animation-delay:-9s"></i><i style="left:90%;width:22px;height:22px;animation-duration:15s;animation-delay:-11s"></i><i style="left:48%;width:16px;height:16px;animation-duration:13s;animation-delay:-7s"></i></div>
+
+<main class="card">
+  <span class="orb" aria-hidden="true"></span><span class="orb s" aria-hidden="true"></span>
+  <a class="lg" href="https://cleobooking.com" aria-label="Cleo Booking home"><b>CLE<span class="bo" aria-hidden="true">O</span></b><i></i><small>BOOKING</small></a>
+
+  <div class="tabs" role="tablist" data-on="in"><span class="pill"></span>
+    <button role="tab" aria-selected="true" data-t="in">Sign in</button>
+    <button role="tab" aria-selected="false" data-t="up">Create account</button>
+  </div>
+
+  <!-- SIGN IN -->
+  <section class="pane" id="p-in">
+    <h1>Welcome back</h1>
+    <p class="sub">Your salon, all in one place.</p>
+    <button class="g" type="button"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.2-13.6-10l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+    <div class="or">or</div>
+    <form onsubmit="return false">
+      <div><label for="e1">Email</label><input id="e1" type="email" autocomplete="email" placeholder="you@yoursalon.com"></div>
+      <div class="f"><label for="p1">Password</label><input id="p1" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="eye" aria-label="Show password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="row"><label class="chk" style="margin:0;font:inherit;letter-spacing:0;text-transform:none;color:inherit"><input type="checkbox" checked> Keep me signed in</label><a href="#">Forgot password?</a></div>
+      <button class="go" type="submit"><span class="bb"></span>Sign in</button>
+    </form>
+    <p class="foot">New to Cleo? <a href="#" data-go="up">Create an account</a></p>
+  </section>
+
+  <!-- SIGN UP -->
+  <section class="pane" id="p-up" hidden>
+    <h1>Create your account</h1>
+    <p class="sub">Booking, checkout and clients in one place.<br>30 days free · no card needed.</p>
+    <button class="g" type="button"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.2-13.6-10l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+    <div class="or">or</div>
+    <form onsubmit="return false">
+      <div><label for="n2">Your name</label><input id="n2" autocomplete="name" placeholder="First and last name"></div>
+      <div><label for="e2">Email</label><input id="e2" type="email" autocomplete="email" placeholder="you@yoursalon.com"></div>
+      <div class="f"><label for="p2">Password</label><input id="p2" type="password" autocomplete="new-password" placeholder="8+ characters"><button type="button" class="eye" aria-label="Show password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="cf">Cloudflare human check appears here</div>
+      <p class="terms">By creating an account you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      <button class="go" type="submit"><span class="bb"></span>Create account</button>
+    </form>
+    <p class="foot">Already have an account? <a href="#" data-go="in">Sign in</a></p>
+  </section>
+</main>
+<p class="legal">© 2026 Cleo Booking · <a href="#">Terms</a> · <a href="#">Privacy</a> · Design preview</p>
+
+<script>
+(function(){
+ var tabs=document.querySelector('.tabs');
+ function show(t){tabs.dataset.on=t;tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+  document.getElementById('p-in').hidden=t!=='in';document.getElementById('p-up').hidden=t!=='up';
+  document.title='Cleo Booking — '+(t==='in'?'Sign in':'Create account');}
+ tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.t)});
+ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.go)})});
+ document.querySelectorAll('.eye').forEach(function(b){b.addEventListener('click',function(){var i=b.previousElementSibling;i.type=i.type==='password'?'text':'password'})});
+ if(/sign-up|#up/.test(location.href))show('up');
+})();
+</script>
+</body>
+</html>
