@@ -875,9 +875,18 @@ html body section.lux.lux,html body section.love.love,html body section.gal.gal,
 .ix-p{font-size:18px;max-width:500px}
 .ix-dev.ix-ph img{max-height:calc(100svh - var(--ixh,64px) - 110px);object-fit:cover;width:100%}
 @media(max-width:860px){.ix{min-height:calc(100svh - var(--ixh,56px));padding:24px 0 40px}.ix-w{grid-template-columns:1fr;padding:0 20px;gap:30px}.ix-h{font-size:24px}.ix-p{font-size:14.5px}.ix-dev.ix-ph img{max-height:none}}
+
+/* big photo hero (full-bleed, like the earlier hero) */
+.ix{background:#F5F1EA url(assets/hero-full.jpg?v=3) 62% 50%/cover no-repeat}
+.ix::before{background:linear-gradient(90deg,rgba(250,248,244,.94) 0%,rgba(250,248,244,.78) 30%,rgba(250,248,244,0) 52%)}
+.ix-w{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+.ix-v{align-self:stretch;min-height:420px}
+.ix-dev.ix-ph{display:none}
+.ix-n.n1{left:6%;top:12%}.ix-n.n2{right:3%;top:20%}.ix-n.n3{left:2%;bottom:10%}
+@media(max-width:860px){.ix{background:linear-gradient(180deg,#F5F1EA,#FAF8F4);align-items:flex-start}.ix::before{display:none}.ix-w{grid-template-columns:1fr;gap:22px}.ix-v{min-height:40svh;margin:0 -20px;background:url(assets/hero-mobile.jpg?v=3) center 56%/cover no-repeat}.ix-n.n1{display:none}.ix-n.n2{right:4%;left:auto;top:auto;bottom:4%}}
 </style>
 <section class="lux" aria-label="Cleo Booking">
-  <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-mobile.jpg?v=2"><img class="bg" src="assets/hero-full.jpg?v=3" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
+  <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-mobile.jpg?v=3"><img class="bg" src="assets/hero-full.jpg?v=3" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
   <div class="nt" aria-hidden="true">
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>New booking</b>Olivia M. · Volume full set · Sat 11:00</span></div>
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></i><span><b>Paid $184</b>Tip added to Camille's payroll</span></div>
