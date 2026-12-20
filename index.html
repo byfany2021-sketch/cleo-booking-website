@@ -694,7 +694,7 @@ header.slim nav{display:none}
 .sec-hd.lt{color:#fff}.sec-hd.lt .eb,.sec-hd.lt p{color:#bdbdbd}
 @media(max-width:760px){.bnr{height:auto;background:#EEEEEE}.bnr img{position:relative;height:64vw;object-position:80% center}.bnr .tx{padding:28px 20px 40px;align-items:center;text-align:center}.bnr p{margin:0 auto 10px}.bnr .bt{justify-content:center}}
 </style>
-<section class="ix" id="intro" aria-label="Cleo Booking">
+<section class="ix" id="intro" aria-label="Cleo Booking"><script>(function(){function f(){var x=document.getElementById("intro");if(x)document.documentElement.style.setProperty("--ixh",Math.round(x.getBoundingClientRect().top+scrollY)+"px")}addEventListener("load",f);addEventListener("resize",f);document.addEventListener("click",function(){setTimeout(f,350)})})()</script>
   <div class="ix-bub" aria-hidden="true"><i style="left:4%;top:18%;--s:64px;--d:0s"></i><i style="left:44%;top:8%;--s:22px;--d:-2s"></i><i style="left:38%;top:78%;--s:40px;--d:-4s"></i><i style="left:94%;top:70%;--s:30px;--d:-1s"></i><i style="left:90%;top:6%;--s:18px;--d:-3s"></i></div>
   <div class="ix-w">
     <div class="ix-t">
@@ -867,6 +867,14 @@ html body section.lux.lux,html body section.love.love,html body section.gal.gal,
 .ix-dev.ix-ph{padding:0;border-radius:24px;background:none;box-shadow:0 40px 80px -40px rgba(40,35,30,.45);transform:none;overflow:hidden}
 .ix-dev.ix-ph img{border-radius:24px}
 @media(max-width:860px){.ix-dev.ix-ph,.ix-dev.ix-ph img{border-radius:18px}}
+
+/* full-screen hero */
+.ix{min-height:calc(100svh - var(--ixh,64px));display:flex;align-items:center;padding:40px 0 56px}
+.ix-w{width:100%;max-width:1680px;padding:0 56px;grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr);gap:64px}
+.ix-h{font-size:clamp(22px,2.05vw,40px)}
+.ix-p{font-size:18px;max-width:500px}
+.ix-dev.ix-ph img{max-height:calc(100svh - var(--ixh,64px) - 110px);object-fit:cover;width:100%}
+@media(max-width:860px){.ix{min-height:calc(100svh - var(--ixh,56px));padding:24px 0 40px}.ix-w{grid-template-columns:1fr;padding:0 20px;gap:30px}.ix-h{font-size:24px}.ix-p{font-size:14.5px}.ix-dev.ix-ph img{max-height:none}}
 </style>
 <section class="lux" aria-label="Cleo Booking">
   <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-mobile.jpg?v=2"><img class="bg" src="assets/hero-full.jpg?v=3" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
