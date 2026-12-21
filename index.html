@@ -540,6 +540,7 @@ section.lux h1.ht{margin:0;font-size:20px;font-weight:600;letter-spacing:1.2px;l
 section.lux .bt{flex-wrap:nowrap;width:100%}section.lux .btn{flex:1;white-space:nowrap;height:44px;padding:0 4px;font-size:10px;font-weight:600;letter-spacing:.1px;display:inline-flex;align-items:center;justify-content:center}
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -770,19 +771,19 @@ header.slim nav{display:none}
 @media(max-width:520px){.wk-g9{grid-template-columns:1fr 1fr;gap:10px}.wk-cd{padding:14px;gap:6px;border-radius:16px}.wk-cd .n{display:none}.wk-cd .ic{width:34px;height:34px}.wk-cd .ic svg{width:18px;height:18px}.wkx h3{font-size:11.5px;letter-spacing:.6px}.wk-cd p{font-size:12px;line-height:1.45}.pk-l{display:none}#pocket .wk-ld{margin-bottom:20px}.pk-ph{width:200px;border-radius:34px;padding:7px}.pk-ph img{border-radius:28px}.pk-g{padding:8px 11px;border-radius:12px}.pk-g b{font-size:15px}.pk-g span{font-size:10.5px}.wk-hd{margin-bottom:26px}#story p{font-size:17px}}
 </style>
 <section class="wkx" id="pocket" aria-label="Cleo in your pocket"><div class="wk-w">
-  <div>
+  <div class="pk-txt">
     <span class="wk-k">In your pocket</span>
-    <h2>A calm planner on your phone. Nothing hidden.</h2>
-    <p class="wk-ld">Your whole day fits in one clean calendar, and everything is out in the open: every visit, every open spot, every price, every fee. Check it from anywhere.</p>
-    <ul class="pk-l"><li style="--c:#B9B0DC">Today's visits, color by service</li><li style="--c:#9CCBB2">Open spots and the waitlist at a glance</li><li style="--c:#CBBBA3">What each visit costs, and what you keep</li><li style="--c:#9DBBE0">Card rates you can read, no contract, no surprise add-ons</li></ul>
+    <h2>A cute planner on your phone. Nothing hidden.</h2>
+    <p class="wk-ld">Your whole day fits in one sweet little calendar, and everything is out in the open: every visit, every open spot, every price, every fee. See through it all, from anywhere.</p>
+    <ul class="pk-l"><li>Today's visits, color by service</li><li>Open spots and the waitlist at a glance</li><li>What each visit costs, and what you keep</li><li>Card rates you can read, no contract, no surprise add-ons</li></ul>
     <a class="wk-b" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a>
   </div>
   <div class="pk-st">
     <div class="pk-g g1"><b>94</b><span>booked this month</span></div>
     <div class="pk-g g2"><b>2.1%</b><span>card rate, from</span></div>
-    <div class="pk-g g3"><b>28</b><span>visits today, all in view</span></div>
-    <div class="pk-g g4"><b>$3,120</b><span>booked today</span></div>
-    <div class="pk-ph"><img src="assets/cal-phone.jpg?v=4" alt="Cleo Booking month calendar on a phone" loading="lazy" width="780" height="1688"></div>
+    <div class="pk-g g3"><b>44</b><span>open spots, all in view</span></div>
+    <div class="pk-g g4"><b>$395</b><span>today, every cent yours</span></div>
+    <div class="pk-ph2"><div class="pk-notch"></div><div class="pk-scr"><img src="assets/cal-phone-planner.jpg?v=1" alt="Cleo Booking month calendar on a phone" loading="lazy" width="780" height="1688"></div></div>
   </div>
 </div></section>
 <section class="wkx" id="features" aria-label="Features"><div class="wk-w">
@@ -3049,6 +3050,21 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 /* split hero (like the first version): words left, photo right */
 @media(min-width:1280px){.ix-v{background:none!important;min-height:0!important}.ix-dev.ix-ph{display:block!important}.ix-dev.ix-ph img{border-radius:24px;width:100%;height:auto;max-height:calc(100svh - var(--ixh,64px) - 110px);object-fit:cover}.ix-n.n1{left:-4%;top:6%}.ix-n.n2{right:-3%;top:14%}.ix-n.n3{left:-5%;bottom:8%}}
 @media(max-width:1279px){.ix-dev.ix-ph{display:none!important}}
+
+/* pocket: glass phone like the planner version */
+#pocket{background:#FBFAF8!important}
+#pocket .pk-st{height:660px;padding:0}
+.pk-ph2{position:relative;width:300px;height:620px;border-radius:46px;padding:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(34,32,38,.12),0 40px 80px rgba(34,32,38,.16),inset 0 0 0 6px rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pk-notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:12px;background:#151317;z-index:2}
+.pk-scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#EAEAEA}
+.pk-scr img{display:block;width:100%;height:auto}
+#pocket .pk-g{padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 40px rgba(34,32,38,.12),0 0 0 1px rgba(34,32,38,.06);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+#pocket .pk-g::before{display:none}#pocket .pk-g{z-index:3!important}.pk-ph2{z-index:1}
+#pocket .pk-g b{font:300 34px/1 'Fraunces',Georgia,serif;color:#222026}
+#pocket .pk-g span{font-size:12.5px;color:#55515A;margin-top:6px}
+#pocket .g1{left:-2%;top:14%}#pocket .g2{right:-4%;top:26%}#pocket .g3{left:-4%;bottom:20%}#pocket .g4{right:-6%;bottom:8%}
+#pocket .pk-l li::before{width:18px;height:18px;flex:0 0 18px;background:#fff;border:1px solid #D9D6D2;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+@media(max-width:860px){#pocket .pk-st{height:auto;padding:20px 0}.pk-ph2{width:220px;height:455px;border-radius:36px;padding:9px}.pk-notch{width:64px;height:16px;top:15px}.pk-scr{border-radius:28px}#pocket .pk-g{padding:8px 11px;border-radius:12px}#pocket .pk-g b{font-size:20px}#pocket .pk-g span{font-size:10px;margin-top:2px}#pocket .g1{left:0;top:6%}#pocket .g2{right:0;top:24%}#pocket .g3{left:0;bottom:24%}#pocket .g4{right:0;bottom:6%}}
 </style>
 
 </body>
