@@ -2541,7 +2541,7 @@ function logoHTML(){if(st.logo==='Upload'&&st.img)return '<img src="'+st.img+'" 
 function apply(){var f=FONTS[st.font],b=BG[st.bg],c=CORN[st.corner];
  var bg=b[0]||('color-mix(in srgb,'+st.color+' 10%,#fff)');
  tpl.style.setProperty('--b',st.color);tpl.style.setProperty('--bt',lum(st.color)>.62?'#111':'#fff');
- tpl.style.setProperty('--bg',bg);tpl.style.setProperty('--ink',b[1]);
+ tpl.style.setProperty('--bg',bg);tpl.style.setProperty('--ink',b[1]);tpl.classList.toggle('mix',st.look==='Bubble'&&st.color==='#111111');
  tpl.style.setProperty('--fh',f[0]);tpl.style.setProperty('--fb',f[1]);tpl.style.setProperty('--fs',f[2]);tpl.style.setProperty('--hw',f[3]);
  tpl.style.setProperty('--r',c[0]+'px');tpl.style.setProperty('--br',c[1]+'px');
  tpl.querySelectorAll('.mlogo').forEach(function(m){m.innerHTML=logoHTML()});
@@ -3035,6 +3035,15 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 .calc .tg input[type=checkbox]:checked{background:#111!important}
 .tg:has(input:checked){border-color:#111!important;background:#fff!important}
 @media(max-width:620px){.pr-inc ul{grid-template-columns:1fr}#compare .cv-bars .b b{font-size:28px}#compare .cv-bars .b.me b{font-size:32px}}
+
+/* templates default: each card its own pastel */
+#templates.mix figure:nth-of-type(1) .tp.cx{--b:#C9C1E6;--bg:#F8F7FC;border-color:#E6E1F3!important}
+#templates.mix figure:nth-of-type(2) .tp.cx{--b:#A9D3BC;--bg:#F4FAF6;border-color:#DCEFE4!important}
+#templates.mix figure:nth-of-type(3) .tp.cx{--b:#D6C8B2;--bg:#FAF7F2;border-color:#EEE6D9!important}
+#templates.mix figure:nth-of-type(4) .tp.cx{--b:#AFC8E8;--bg:#F4F8FD;border-color:#DDE8F6!important}
+#templates.mix figure:nth-of-type(5) .tp.cx{--b:#C3CBEA;--bg:#F6F7FD;border-color:#E2E6F6!important}
+#templates.mix .tp.cx{--bt:#111;background:var(--bg)!important}
+#templates.mix .tp.cx .cx-btn{background:var(--b)!important;color:#111!important}
 </style>
 
 </body>
