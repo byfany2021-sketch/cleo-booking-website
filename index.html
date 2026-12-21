@@ -3216,7 +3216,23 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 .sheet.nl2 .done{font-size:13px;color:#6f6a64;padding:4px 0 2px}.sheet.nl2 .done b{display:block;font:400 20px 'Fraunces',Georgia,serif;color:#111;margin-bottom:4px}
 #dim{display:none!important}
 @media(max-width:600px){.sheet.nl2{right:12px;left:12px;bottom:12px;width:auto}.sheet.nl2 h3{font-size:20px!important}}
-</style></body>
+</style><style id="hero-full">
+/* hero: photo fills the first screen, text on a calm ivory area */
+.ix-ch{flex-wrap:wrap}
+@media(min-width:1280px){
+.ix{--hh:clamp(560px,calc(100svh - var(--ht,146px)),58vw);aspect-ratio:auto!important;height:var(--hh)!important;min-height:0!important;display:flex!important;align-items:center!important;
+background-size:cover!important;background-position:min(0px,max(calc(100vw - 2.333*var(--hh)),calc(95.5vw - 1.9635*var(--hh)))) 70%!important}
+.ix::before{display:block!important;background:linear-gradient(90deg,rgba(250,247,242,.97) 0%,rgba(250,247,242,.95) 32%,rgba(250,247,242,.8) 39%,rgba(250,247,242,.3) 44%,rgba(250,247,242,0) 47.5%)!important}
+.ix-w{width:100%;box-sizing:border-box;display:block!important;padding:0 0 0 6vw!important}
+.ix-v{display:none!important}
+.ix-t{max-width:min(620px,37vw)!important}
+.ix-t .ix-h{font-size:clamp(30px,2.85vw,54px)!important;line-height:1.14!important;letter-spacing:.8px!important;color:#111!important}
+.ix-t p{font-size:clamp(18px,1.45vw,23px)!important;line-height:1.5!important;color:#2a2622!important;max-width:30em}
+.ix-t .ix-eb{color:#4d4740!important}
+}
+</style>
+<script>(function(){var h=document.querySelector('.ix');if(!h)return;function f(){h.style.setProperty('--ht',Math.min(220,Math.round(h.getBoundingClientRect().top+scrollY))+'px')}f();addEventListener('load',f);addEventListener('resize',f);document.addEventListener('click',function(){setTimeout(f,350)})})();</script>
+</body>
 
 
 </html>
