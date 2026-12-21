@@ -1934,14 +1934,14 @@ footer .bot{max-width:1240px;margin:34px auto 0;padding:0 32px;display:flex;just
 }
 </script>
 <div class="dim" id="dim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Subscribe to Cleo news"><div class="in">
-  <button class="x" aria-label="Close" id="sx"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#000" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <h3 class="up">Subscribe to the Cleo newsletter 💌</h3>
-  <p>Salon tips, new features and launch offers, straight from the team.<br>No spam. Unsubscribe anytime from the link in each email.<br>All fields are required.</p>
-  <form id="nf"><label><span class="sr">First name</span><input required name="f" placeholder="First Name" autocomplete="given-name"></label><label><span class="sr">Last name</span><input required name="l" placeholder="Last Name" autocomplete="family-name"></label><label><span class="sr">Email</span><input required type="email" name="e" placeholder="Enter your email address" autocomplete="email"></label>
-  <div class="fine">By clicking "subscribe," you agree to the Cleo Booking privacy policy and terms.</div>
-  <button class="sub up" type="submit">Subscribe</button></form>
-  <div class="done" id="nd">Thank you 🤍 (Sample form: this preview is not connected to a mailing list yet.)</div>
+<div class="sheet nl2" id="sheet" role="dialog" aria-label="Cleo newsletter"><div class="in">
+  <button class="x" aria-label="Close" id="sx"><svg width="14" height="14" viewBox="0 0 24 24" stroke="#111" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <span class="nl-tag"><i></i>The Cleo Letter</span>
+  <h3>Salon tips and new features, once a month.</h3>
+  <p>Short, useful, from the team that builds Cleo. Unsubscribe anytime.</p>
+  <form id="nf"><label class="nl-row"><span class="sr">Email</span><input required type="email" name="e" placeholder="Your email" autocomplete="email"><button class="sub" type="submit" aria-label="Subscribe">Subscribe</button></label>
+  <div class="fine">By subscribing you agree to the Cleo Booking privacy policy and terms.</div></form>
+  <div class="done" id="nd"><b>You're on the list.</b>Thank you. (Preview form, not connected to a mailing list yet.)</div>
 </div></div>
 <script>
 (function(){
@@ -1952,8 +1952,8 @@ footer .bot{max-width:1240px;margin:34px auto 0;padding:0 32px;display:flex;just
   const sh=document.getElementById('sheet'),dim=document.getElementById('dim');
   let seen=false;try{seen=sessionStorage.getItem('cleoNews')==='1'}catch(e){}
   const close=()=>{sh.classList.remove('show');dim.classList.remove('show');try{sessionStorage.setItem('cleoNews','1')}catch(e){}};
-  const open=()=>{if(seen)return;seen=true;sh.classList.add('show');dim.classList.add('show')};
-  addEventListener('scroll',()=>{if(scrollY>innerHeight*1.4)open()},{passive:true});
+  const open=()=>{if(seen)return;seen=true;sh.classList.add('show')};
+  addEventListener('scroll',()=>{if(scrollY>innerHeight*1.4)open()},{passive:true});setTimeout(open,25000);
   document.getElementById('sx').onclick=close;dim.onclick=close;
   addEventListener('keydown',e=>{if(e.key==='Escape'){close();m.classList.remove('open')}});
   document.getElementById('nf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';document.getElementById('nd').style.display='block';setTimeout(close,2500)};
@@ -3186,7 +3186,23 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 @media(max-width:1260px){.bk2{padding:32px}.bk2-ph{display:none}}
 @media(max-width:860px){.bk2{background:none;padding:0}.bk2-web{display:none}.bk2-ph{display:block;position:relative;right:auto;bottom:auto;margin:0 auto;background:#F3EFE8}.bk2-notes{grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}}
 </style>
-</body>
+<style id="nl2css">
+.sheet.nl2{left:auto;right:24px;bottom:24px;width:380px;max-width:calc(100vw - 32px);border-radius:22px;background:#fff;box-shadow:0 24px 60px -18px rgba(40,30,20,.32),0 0 0 1px rgba(0,0,0,.05);transform:translateY(calc(100% + 40px));opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;overflow:visible}
+.sheet.nl2.show{transform:none;opacity:1}
+.sheet.nl2 .in{max-width:none;padding:24px 24px 20px!important;text-align:left}
+.sheet.nl2 .x{right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#F4F1EC;display:grid;place-items:center;padding:0}
+.nl-tag{display:inline-flex;align-items:center;gap:8px;font:600 9.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:1.6px;text-transform:uppercase;color:#6f6a64}
+.nl-tag i{width:9px;height:9px;border-radius:50%;background:#9CCBB2}
+.sheet.nl2 h3{margin:12px 34px 8px 0!important;font:400 23px/1.22 'Fraunces',Georgia,serif!important;letter-spacing:-.2px!important;text-transform:none;color:#111}
+.sheet.nl2 p{margin:0 0 16px!important;font-size:13px!important;line-height:1.5;color:#6f6a64}
+.nl-row{display:flex!important;align-items:center;gap:6px;background:#F6F3EE;border-radius:99px;padding:5px 5px 5px 18px}
+.sheet.nl2 input{flex:1;min-width:0;border:0!important;margin:0!important;padding:9px 0!important;font:14px 'Archivo',Arial,sans-serif!important;background:none}
+.sheet.nl2 button.sub{width:auto!important;flex:none;border-radius:99px!important;padding:11px 18px!important;font:600 10px 'Archivo',sans-serif!important;font-stretch:125%!important;letter-spacing:1.3px!important;text-transform:uppercase;background:#111;color:#fff}
+.sheet.nl2 .fine{font-size:10.5px!important;color:#9a958f;margin:10px 4px 0!important}
+.sheet.nl2 .done{font-size:13px;color:#6f6a64;padding:4px 0 2px}.sheet.nl2 .done b{display:block;font:400 20px 'Fraunces',Georgia,serif;color:#111;margin-bottom:4px}
+#dim{display:none!important}
+@media(max-width:600px){.sheet.nl2{right:12px;left:12px;bottom:12px;width:auto}.sheet.nl2 h3{font-size:20px!important}}
+</style></body>
 
 
 </html>
