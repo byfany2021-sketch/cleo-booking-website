@@ -866,7 +866,7 @@ html body section.lux.lux,html body section.love.love,html body section.gal.gal,
 @media(prefers-reduced-motion:reduce){.ix-bub i,.ix-n{animation:none}}
 .ix-dev.ix-ph{padding:0;border-radius:24px;background:none;box-shadow:0 40px 80px -40px rgba(40,35,30,.45);transform:none;overflow:hidden}
 .ix-dev.ix-ph img{border-radius:24px}
-@media(max-width:860px){.ix-dev.ix-ph,.ix-dev.ix-ph img{border-radius:18px}}
+@media(max-width:1279px){.ix-dev.ix-ph,.ix-dev.ix-ph img{border-radius:18px}}
 
 /* full-screen hero */
 .ix{min-height:calc(100svh - var(--ixh,64px));display:flex;align-items:center;padding:40px 0 56px}
@@ -874,7 +874,7 @@ html body section.lux.lux,html body section.love.love,html body section.gal.gal,
 .ix-h{font-size:clamp(22px,2.05vw,40px)}
 .ix-p{font-size:18px;max-width:500px}
 .ix-dev.ix-ph img{max-height:calc(100svh - var(--ixh,64px) - 110px);object-fit:cover;width:100%}
-@media(max-width:860px){.ix{min-height:calc(100svh - var(--ixh,56px));padding:24px 0 40px}.ix-w{grid-template-columns:1fr;padding:0 20px;gap:30px}.ix-h{font-size:24px}.ix-p{font-size:14.5px}.ix-dev.ix-ph img{max-height:none}}
+@media(max-width:1279px){.ix{min-height:calc(100svh - var(--ixh,56px));padding:24px 0 40px}.ix-w{grid-template-columns:1fr;padding:0 20px;gap:30px}.ix-h{font-size:24px}.ix-p{font-size:14.5px}.ix-dev.ix-ph img{max-height:none}}
 
 /* big photo hero (full-bleed, like the earlier hero) */
 .ix{background:#F5F1EA url(assets/hero-full.jpg?v=9) 62% 50%/cover no-repeat}
@@ -883,7 +883,7 @@ html body section.lux.lux,html body section.love.love,html body section.gal.gal,
 .ix-v{align-self:stretch;min-height:420px}
 .ix-dev.ix-ph{display:none}
 .ix-n.n1{left:-8%;top:-12%}.ix-n.n2{right:0;top:2%}.ix-n.n3{left:-6%;bottom:-16%}
-@media(max-width:860px){.ix{background:linear-gradient(180deg,#F5F1EA,#FAF8F4);align-items:flex-start}.ix::before{display:none}.ix-w{grid-template-columns:1fr;gap:22px}.ix-v{min-height:78vw;margin:0 -20px;background:url(assets/hero-ipad.jpg?v=8) 50% 50%/cover no-repeat}.ix-n.n1{display:none}.ix-n.n2{right:4%;left:auto;top:auto;bottom:4%}}
+@media(max-width:1279px){.ix{background:linear-gradient(180deg,#F5F1EA,#FAF8F4);align-items:flex-start}.ix::before{display:none}.ix-w{grid-template-columns:1fr;gap:22px}.ix-v{min-height:78vw;margin:0 -20px;background:url(assets/hero-ipad.jpg?v=8) 50% 50%/cover no-repeat}.ix-n.n1{display:none}.ix-n.n2{right:4%;left:auto;top:auto;bottom:4%}}
 </style>
 <section class="lux" aria-label="Cleo Booking">
   <picture class="hp"><source media="(max-width:860px)" srcset="assets/hero-mobile.jpg?v=3"><img class="bg" src="assets/hero-full.jpg?v=9" alt="iPad showing the Cleo Booking calendar on a white marble salon desk"></picture>
@@ -2969,7 +2969,7 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 <style id="flat1220">
 /* ===== Dec 20: no gradients, no extra colors, one button shape (pill) ===== */
 :root{--bub:#EDE8E0!important;--money:#222!important;--mint:#222!important}
-.ix{background:#F7F4EE url(assets/hero-full.jpg?v=9) 62% 50%/cover no-repeat!important}
+.ix{background:#F7F4EE url(assets/hero-full.jpg?v=11) 62% 50%/cover no-repeat!important}
 .ix::before,.ix-bub,.ix-b .bb{display:none!important}
 .ix-n i{background:var(--c)!important}
 #start,#calendar{background:#F7F4EE!important;background-image:none!important}
@@ -3040,7 +3040,12 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 #templates.mix .tp.cx{--b:#BFE3D0;--bt:#111;--bg:#FAFCFB;background:#FAFCFB!important;border-color:#DDEFE5!important}
 #templates.mix .tp.cx .cx-btn{background:#BFE3D0!important;color:#111!important}
 
-@media(max-width:860px){.ix{background:#F7F4EE!important}}
+@media(max-width:1279px){.ix{background:#F7F4EE!important}}
+
+@media(min-width:861px) and (max-width:1279px){.ix-w{text-align:center;max-width:900px;margin:0 auto;gap:34px}.ix-h{font-size:34px}.ix-p{margin:16px auto 0;max-width:620px}.ix-cta{justify-content:center}.ix-ch{justify-content:center}.ix-v{min-height:min(62vw,620px)!important;margin:0!important;border-radius:18px;overflow:hidden}}
+
+/* readable hero text: soft cream card behind the words (desktop) */
+@media(min-width:1280px){.ix-t{background:rgba(250,248,244,.82);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);padding:40px 40px 36px;border-radius:24px;box-shadow:0 20px 50px -30px rgba(0,0,0,.25);max-width:640px;justify-self:start}.ix-t .ix-h{font-size:clamp(24px,2.05vw,36px)!important}.ix-eb{color:#5A554D!important}.ix-p{color:#3A3A3A!important}}
 </style>
 
 </body>
