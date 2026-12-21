@@ -2531,8 +2531,8 @@ var FONTS={Modern:["'Archivo',sans-serif","'Archivo',sans-serif","125%",600],Ele
 var BG={White:['#FFFFFF','#111111'],Cream:['#F7F2EA','#1d1a17'],'Light gray':['#F2F2F2','#111111'],'Brand tint':[null,'#111111'],Dark:['#141414','#F5F5F5']};
 var COLORS=['#111111','#CDBFAA','#9CCBB2','#6F8F7E','#9DBBE0','#2B4A6F','#B9B0DC','#8E8A84','#6B5444'];
 var CORN={Sharp:[0,0],Rounded:[8,8],'Extra round':[14,999]};
-var LOOKS={Bubble:['#9CCBB2','Brand tint','Friendly','Extra round','Script','Bubble','Soft'],Standard:['#111111','White','Modern','Sharp','Wordmark','Black','Off'],Sand:['#CDBFAA','Cream','Elegant','Extra round','Script','Pearl','Soft'],Minimal:['#111111','White','Chic','Sharp','Wordmark','Pearl','Off'],'Luxe night':['#BFB09A','Dark','Luxe','Sharp','Monogram','Beige','Off'],Spa:['#6F8F7E','Cream','Classic','Rounded','Script','Brand color','Soft'],Studio:['#2B4A6F','Light gray','Bold','Rounded','Wordmark','Black','Off'],Playful:['#C27D63','Cream','Friendly','Extra round','Monogram','Bubble','Lots'],Lavender:['#A99BD3','Brand tint','Elegant','Extra round','Script','Bubble','Lots'],Sky:['#8FB4DA','White','Modern','Rounded','Wordmark','Brand color','Soft']};
-var st={look:'Bubble',color:'#9CCBB2',font:'Friendly',bg:'Brand tint',corner:'Extra round',logo:'Script',frame:'Bubble',bub:'Soft',img:null};
+var LOOKS={Bubble:['#111111','White','Friendly','Extra round','Script','Bubble','Soft'],Standard:['#111111','White','Modern','Sharp','Wordmark','Black','Off'],Sand:['#CDBFAA','Cream','Elegant','Extra round','Script','Pearl','Soft'],Minimal:['#111111','White','Chic','Sharp','Wordmark','Pearl','Off'],'Luxe night':['#BFB09A','Dark','Luxe','Sharp','Monogram','Beige','Off'],Spa:['#6F8F7E','Cream','Classic','Rounded','Script','Brand color','Soft'],Studio:['#2B4A6F','Light gray','Bold','Rounded','Wordmark','Black','Off'],Playful:['#C27D63','Cream','Friendly','Extra round','Monogram','Bubble','Lots'],Lavender:['#A99BD3','Brand tint','Elegant','Extra round','Script','Bubble','Lots'],Sky:['#8FB4DA','White','Modern','Rounded','Wordmark','Brand color','Soft']};
+var st={look:'Bubble',color:'#111111',font:'Friendly',bg:'White',corner:'Extra round',logo:'Script',frame:'Pearl',bub:'Soft',img:null};
 function lum(h){h=h.replace('#','');var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (0.299*r+0.587*g+0.114*b)/255}
 function logoHTML(){if(st.logo==='Upload'&&st.img)return '<img src="'+st.img+'" alt="Your logo">';
  if(st.logo==='Script')return '<span class="w sc">Maison</span><span class="t">Lash &amp; Skin</span>';
@@ -2813,12 +2813,12 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 .nt i svg{stroke:currentColor!important}
 .ap2{border:1px solid color-mix(in srgb,var(--a) 55%,#fff)!important;border-left:3px solid var(--a)!important}
 .wk .e{border:1px solid color-mix(in srgb,var(--a) 55%,#fff);border-left:3px solid var(--a)}
-.ph2 .dy .on,.ph2 .tm .on,.bkd .on{background:#fff!important;color:#2E2E2E!important;border:1.5px solid #9CCBB2!important;font-weight:600}
-.ph2 .sv.on,.ph2 .sv:first-of-type{border-color:#9CCBB2!important;background:#fff!important}
-.orb-sc .on,.orb-sc .k{background:#fff!important;color:#2E2E2E!important;border:1.5px solid #9CCBB2!important}
+.ph2 .dy .on,.ph2 .tm .on,.bkd .on{background:#fff!important;color:#2E2E2E!important;border:1.5px solid #111!important;font-weight:600}
+.ph2 .sv.on,.ph2 .sv:first-of-type{border-color:#111!important;background:#fff!important}
+.orb-sc .on,.orb-sc .k{background:#fff!important;color:#2E2E2E!important;border:1.5px solid #111!important}
 .ab-chip,.ab-ok{background:#fff!important;box-shadow:inset 0 0 0 1px #A9D9BF}
 .lg-c i{background:none!important;border:1.5px solid currentColor}
-.m-g .on{background:#fff!important;color:#2E2E2E!important;border:1.5px solid #9CCBB2!important;font-weight:600}
+.m-g .on{background:#fff!important;color:#2E2E2E!important;border:1.5px solid #111!important;font-weight:600}
 .m-r{border-color:#F1E3E7}
 .m-b.a{background:#F7F3EC!important;color:#2A2A2A!important}
 .m-b.c{background:#F2F5FA!important}
@@ -2829,7 +2829,7 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 .calc .tg input[type=checkbox]:checked{background:#7CC19C!important}
 .tg:has(input:checked){border-color:#93C4A6!important;background:#FAFDFB!important}
 /* tools phone time picks */
-.orb-sc .on,.orb-sc .k{background:#fff!important;border:1.5px solid #9CCBB2!important;color:#2E2E2E!important}
+.orb-sc .on,.orb-sc .k{background:#fff!important;border:1.5px solid #111!important;color:#2E2E2E!important}
 </style>
 <script>(function(){var r=document.querySelector('#hero .row2');if(!r)return;var d=document.createElement('span');d.className='lg-c';d.innerHTML='<span><i style="background:#B9B0DC"></i>Lash sets</span><span><i style="background:#9CCBB2"></i>Lift &amp; brow</span><span><i style="background:#CBBBA3"></i>Fills &amp; wax</span><span><i style="background:#9DBBE0"></i>Facials</span>';r.appendChild(d)})();</script>
 <style id="frames">
@@ -2873,14 +2873,14 @@ section.lux .tx{background:linear-gradient(rgba(244,241,236,0),rgba(244,241,236,
 #ds .ds-o{gap:8px!important;flex-wrap:wrap}
 #ds .ds-o button,#ds .ds-o .up{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font:500 13px/1 'Archivo',sans-serif;color:#3a3338;background:linear-gradient(180deg,#fff,#faf7f9);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),inset 0 1px 0 #fff,0 4px 10px -6px rgba(120,100,140,.35);transition:transform .2s,box-shadow .25s,background .25s}
 #ds .ds-o button:not(.sw):hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(227,161,180,.6),0 8px 16px -8px rgba(201,112,138,.45)}
-#ds .ds-o button:not(.sw)[aria-pressed=true]{color:#2A2A2A;background:radial-gradient(circle at 30% 20%,#fff,rgba(255,255,255,.6) 35%,rgba(252,231,236,.9) 70%,rgba(230,238,250,.9))!important;box-shadow:inset 0 0 0 1.5px #9CCBB2,inset 0 1px 0 #fff,0 8px 18px -8px rgba(201,112,138,.55)!important;font-weight:600}
+#ds .ds-o button:not(.sw)[aria-pressed=true]{color:#2A2A2A;background:radial-gradient(circle at 30% 20%,#fff,rgba(255,255,255,.6) 35%,rgba(252,231,236,.9) 70%,rgba(230,238,250,.9))!important;box-shadow:inset 0 0 0 1.5px #111,inset 0 1px 0 #fff,0 8px 18px -8px rgba(201,112,138,.55)!important;font-weight:600}
 #ds .ds-o .up{border:0!important;background:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);border-style:dashed;color:#8a7f88;font-size:11px;letter-spacing:1px}
 #ds .ds-o .up{outline:1.5px dashed rgba(201,112,138,.45);outline-offset:-1.5px;box-shadow:none}
 /* color swatches as glossy bubbles */
 #ds .ds-o .sw{all:unset;box-sizing:border-box;cursor:pointer;width:34px!important;height:34px!important;border-radius:50%!important;position:relative;box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 0 0 1px rgba(255,255,255,.35),0 6px 12px -6px rgba(0,0,0,.35)!important;transition:transform .2s}
 #ds .ds-o .sw::after{content:"";position:absolute;left:7px;top:5px;width:11px;height:7px;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-25deg);pointer-events:none}
 #ds .ds-o .sw:hover{transform:translateY(-2px) scale(1.06)}
-#ds .ds-o .sw[aria-pressed=true]{transform:scale(1.08);box-shadow:0 0 0 3px #fff,0 0 0 5px #9CCBB2,0 8px 16px -6px rgba(201,112,138,.6)!important}
+#ds .ds-o .sw[aria-pressed=true]{transform:scale(1.08);box-shadow:0 0 0 3px #fff,0 0 0 5px #111,0 8px 16px -6px rgba(201,112,138,.6)!important}
 #ds .ds-o label.sw{background:conic-gradient(#D9E5F1,#E6E1F1,#CFF0E1,#C9DDF6,#E6D6F6,#D9E5F1)!important;overflow:hidden}
 #ds .ds-o label.sw input{opacity:0;position:absolute;inset:0;cursor:pointer}
 #ds .ds-o .fb b{font-size:15px}
@@ -3013,6 +3013,28 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 .why-g,.qa-q{gap:10px!important}.why-g{border:0!important;background:none!important}
 .why-g>div{border:1px solid #E5E5E5!important}
 #switching ol{gap:10px!important}
+
+/* Dec 20 pm: clearer lower sections */
+/* compare: plain rows instead of a bar chart */
+#compare .vch{display:none!important}
+#compare .cv-bars{display:flex!important;flex-direction:column;gap:0;margin-top:8px}
+#compare .cv-bars .b{display:flex!important;align-items:baseline;justify-content:space-between;padding:20px 4px;border-bottom:1px solid #EEE;background:none!important;height:auto!important}
+#compare .cv-bars .b .tr{display:none!important}
+#compare .cv-bars .b .nm{font:600 13px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2px;text-transform:uppercase;color:#777}
+#compare .cv-bars .b b{font:500 34px/1 'Archivo',sans-serif;color:#777;position:static!important}
+#compare .cv-bars .b.me .nm,#compare .cv-bars .b.me b{color:#111}
+#compare .cv-bars .b.me b{font-weight:600;font-size:40px}
+#compare .cv-out .fold-btn,#compare .cv-out [data-more]{display:none!important}
+#compare .cv-note{margin-top:14px;font-size:14px;color:#555}
+/* pricing: simple checklist, no tiles */
+.pr-inc .fold{max-height:none!important;overflow:visible!important}.pr-inc .fold::after{display:none!important}.pr-inc .fold-btn{display:none!important}
+#pricing .pr-inc ul{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:auto!important;grid-template-rows:none!important;height:auto!important;align-content:start!important;gap:0 28px!important}
+#pricing .pr-inc li{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;background:none!important;border:0!important;border-bottom:1px solid #EEE!important;border-radius:0!important;padding:13px 0!important;min-height:0!important;height:auto!important;font-size:15px!important;color:#111!important;transform:none!important;opacity:1!important}
+#pricing .pr-inc li::before{content:"✓"!important;position:static!important;transform:none!important;width:20px!important;height:20px!important;margin:0!important;border-radius:50%!important;background:#111!important;color:#fff!important;display:grid!important;place-items:center!important;font-size:11px!important;flex:none!important;box-shadow:none!important}
+#pricing .pr-inc li::after{display:none!important}
+.calc .tg input[type=checkbox]:checked{background:#111!important}
+.tg:has(input:checked){border-color:#111!important;background:#fff!important}
+@media(max-width:620px){.pr-inc ul{grid-template-columns:1fr}#compare .cv-bars .b b{font-size:28px}#compare .cv-bars .b.me b{font-size:32px}}
 </style>
 
 </body>
