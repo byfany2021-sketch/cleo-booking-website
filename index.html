@@ -603,7 +603,7 @@ header.slim nav{display:none}
 .picker button{width:34px;height:34px;border:1px solid var(--line);background:#fff;font:600 12px 'Archivo',sans-serif;cursor:pointer}
 .picker button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
 </style>
-<div class="ann" id="ann"><span><img class="bu-i" src="assets/bubble-dark.svg" alt="" aria-hidden="true">Try Cleo Booking free for 30 days. No card, no contract. <a href="https://app.cleobooking.com/sign-up">Start free.</a></span><button aria-label="Close announcement" onclick="this.parentNode.remove()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="ann" id="ann"><span><img class="bu-i" src="assets/bubble-dark.svg" alt="" aria-hidden="true">Try Cleo Booking free for 30 days.<span class="ann-x"> No card, no contract.</span> <a href="https://app.cleobooking.com/sign-up">Start free.</a></span><button aria-label="Close announcement" onclick="this.parentNode.remove()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div class="topbar"></div>
 <header id="hdr">
   <div class="row1">
@@ -1121,14 +1121,14 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('button');if(
  draw();
  if(b.dataset.e||a=='wait'){var c=root.querySelector('.kx-dr .kx-x');c&&c.focus({preventScroll:true})}});
 document.addEventListener('keydown',function(ev){if(ev.key=='Escape'&&mode){mode=cur=null;draw()}});
-new ResizeObserver(fit).observe(root);draw();if(hero)run();
+new ResizeObserver(fit).observe(root);if(hero&&matchMedia('(max-width:860px)').matches)loc=1;draw();if(hero)run();
 
 /* ---- tablet in the top photo ---- */
 /* the screen inside each photo, in photo pixels: photo width, height, then left, top, width, height */
 function heroFit(){var ix=document.querySelector('.ix'),b=ix.getBoundingClientRect(),W,H,L=0,T=0,g,s,x,y,box;
  if(innerWidth>=1280){g=[3061,1312,1511,381,1036,768];W=b.width;H=b.height;s=Math.max(W/g[0],H/g[1]);x=Math.min(0,Math.max(innerWidth-2.333*H,.955*innerWidth-1.9635*H));y=(H-g[1]*s)*.7}
- else{var im=document.querySelector('.ix-dev.ix-ph img'),bg=!im||!im.offsetWidth;g=[1911,1131,361,200,1036,768];box=(bg?document.querySelector('.ix-v'):im).getBoundingClientRect();W=box.width;H=box.height;L=box.left-b.left;T=box.top-b.top;s=Math.max(W/g[0],H/g[1]);x=(W-g[0]*s)/2;y=(H-g[1]*s)/2}
- var z=g[4]*s/1000;root.style.left=L+x+g[2]*s+'px';root.style.top=T+y+g[3]*s+'px';root.style.width=g[4]*s+'px';root.style.height=g[5]*s+'px';$('kxTab').style.transform='scale('+z+')';fit.z=z}
+ else{var im=document.querySelector('.ix-dev.ix-ph img'),bg=!im||!im.offsetWidth;g=[1911,1131,361,200,1036,768];box=(bg?document.querySelector('.ix-v'):im).getBoundingClientRect();W=box.width;H=box.height;L=box.left-b.left;T=box.top-b.top;s=Math.max(W/g[0],H/g[1]);x=(W-g[0]*s)*(innerWidth<=860?.4:.5);y=(H-g[1]*s)/2}
+ var z=g[4]*s/(innerWidth<=860?540:1000);root.style.left=L+x+g[2]*s+'px';root.style.top=T+y+g[3]*s+'px';root.style.width=g[4]*s+'px';root.style.height=g[5]*s+'px';$('kxTab').style.transform='scale('+z+')';fit.z=z}
 var pos=0,dir=1,hold=0,last=-1e9,off=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true,drag=null,moved=false;
 function after(){var g=scr.querySelector('.kx-grid');if(g)g.scrollTop=pos;
  scr.querySelectorAll('button').forEach(function(b){if(!b.closest('.kx-dr'))b.tabIndex=-1});
@@ -4015,6 +4015,37 @@ html body section#templates#templates#templates,html body section#tools,html bod
 html body #switching#switching li:nth-child(n) p,html body #compare#compare .why-g>div:nth-child(n) p{font-size:13.5px}
 }
 html body section#story .st-ph{aspect-ratio:1/1.22}html body section#story .st-ph img{object-position:50% 60%}
+</style>
+<style id="phone1222">
+/* Dec 22: phone polish */
+@media(max-width:860px){
+.topbar{display:none}
+.ann-x{display:none}.ann a{white-space:nowrap}
+html body .ann{font-size:12px;padding:9px 40px 9px 12px}
+/* hero: no empty band, larger tablet with a readable calendar */
+html body section.ix#intro{min-height:0!important;padding-bottom:0!important}
+html body .ix .ix-v{min-height:94vw!important;background-position:40% 50%!important}
+html body .hx .kx-tab,html body .hx .kx-scr{width:540px!important;height:400px!important}
+html body .hx .kx-nav,html body .hx .kx-bar,html body .hx .kx-sum{display:none!important}
+html body .ix .ix-h{font-size:min(24px,5.9vw)}
+/* pick a feature */
+html body .ftabs>div{gap:8px!important}html body .ftabs button{margin:0!important}
+/* ninth card fills its row */
+html body #features .wk-g9>.wk-cd:last-child:nth-child(odd){grid-column:1/-1}
+/* touchpoint phones: start inside the margin, next one peeks in */
+html body #templates#templates .tpl-g{margin:0!important;padding:4px 20px 14px!important;scroll-padding:0 20px;scrollbar-width:none}
+html body #templates#templates .tpl-g::-webkit-scrollbar{display:none}
+html body #templates#templates .tpl-g>*{flex:0 0 216px!important;scroll-snap-align:start!important}
+/* menu button */
+html body .mnav .k{border-radius:99px}
+/* footer */
+html body footer .cols{grid-template-columns:1fr 1fr!important;gap:30px 24px!important;padding:0 24px!important}
+html body footer .cols h4{font-size:12px!important;margin-bottom:8px!important}
+html body footer .cols ul{gap:0!important}
+html body footer .cols a{display:block;font-size:14.5px!important;line-height:1.4;padding:8px 0}
+html body footer .bot,html body footer .bot span{font-size:12px!important}
+html body footer .bot{padding-left:24px!important;padding-right:24px!important}
+}
 </style>
 </body>
 
