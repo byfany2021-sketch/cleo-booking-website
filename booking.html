@@ -8,8 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Cleo Sans';src:url(/assets/jost.woff2) format('woff2');font-weight:100 900;font-display:swap;size-adjust:106%}
-@font-face{font-family:'Cleo Sans';src:url(/assets/jost-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;size-adjust:106%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:'Cleo Caps';src:url(/assets/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap;size-adjust:93%}
+@font-face{font-family:'Cleo Sans';src:local('HelveticaNeue-Light'),local('Helvetica Neue Light'),local('Helvetica-Light'),local('Helvetica Neue'),local('Helvetica'),local('Arial');font-weight:300;size-adjust:96%}
+@font-face{font-family:'Cleo Sans';src:local('HelveticaNeue'),local('Helvetica Neue'),local('Helvetica'),local('ArialMT'),local('Arial'),local('Liberation Sans');font-weight:400;size-adjust:96%}
+@font-face{font-family:'Cleo Sans';src:local('HelveticaNeue-Medium'),local('Helvetica Neue Medium'),local('Helvetica'),local('ArialMT'),local('Arial'),local('Liberation Sans');font-weight:500;size-adjust:96%}
+@font-face{font-family:'Cleo Sans';src:local('HelveticaNeue-Bold'),local('Helvetica Neue Bold'),local('Helvetica-Bold'),local('Helvetica Bold'),local('Arial-BoldMT'),local('Arial Bold'),local('Liberation Sans Bold');font-weight:600 700;size-adjust:96%}
 :root{color-scheme:light;--ink:#0A0A0A;--mut:#6B6B6B;--line:#E6E6E6;--soft:#F5F5F3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 'Cleo Sans',Arial,sans-serif;overflow-x:clip}
@@ -34,7 +37,7 @@ p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacin
 .top .sal{display:flex;flex-direction:column;line-height:1.1}
 .top .sal b{font-family:'Fraunces',serif;font-weight:300;font-size:30px}
 .top .sal span{font-size:13px;color:var(--mut);letter-spacing:.06em}
-.top .back{margin-left:auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink)}
+.top .back{margin-left:auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);font-family:'Cleo Caps','Cleo Sans',Arial,sans-serif!important}
 .prog{max-width:1100px;margin:0 auto;padding:16px 20px 0;display:flex;gap:6px}
 .prog span{flex:1;height:2px;background:var(--line)}
 .prog span.on{background:var(--ink)}
@@ -49,8 +52,8 @@ p,li,small,label,.fine,.cap .eb,footer a,footer li{font-weight:300;letter-spacin
 
 <style>
 main{max-width:1100px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
-.step-t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-#title{font-family:'Cleo Sans',Arial,sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:1.8px;font-size:clamp(22px,2.6vw,30px);margin:10px 0 26px;line-height:1.27}
+.step-t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-family:'Cleo Caps','Cleo Sans',Arial,sans-serif!important}
+#title{font-family:'Cleo Sans',Arial,sans-serif;text-transform:uppercase;font-weight:500;letter-spacing:1.8px;font-size:clamp(22px,2.6vw,30px);margin:10px 0 26px;line-height:1.27;font-family:'Cleo Caps','Cleo Sans',Arial,sans-serif!important}
 .list{display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:18px 20px;min-height:64px}
 .opt:hover{border-color:var(--ink)}
@@ -80,7 +83,7 @@ input:focus,textarea:focus{border-color:var(--ink)}
 .chk{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--ink)!important}
 .chk input{width:20px;height:20px;accent-color:#0A0A0A}
 .nav{display:flex;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 22px;min-width:120px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:'Cleo Sans',Arial,sans-serif;font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 22px;min-width:120px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:'Cleo Sans',Arial,sans-serif;font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:500;font-family:'Cleo Caps','Cleo Sans',Arial,sans-serif!important}
 .btn.alt{background:#fff;color:var(--ink)}
 .btn:disabled{opacity:.3;cursor:not-allowed}
 aside.sum{position:sticky;top:20px;border:1px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:12px}
@@ -104,7 +107,7 @@ aside.sum .tot b{font-family:'Fraunces',serif;font-weight:300;font-size:34px}
 </main>
 
 <style>
-.pw{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.pw{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;font-family:'Cleo Caps','Cleo Sans',Arial,sans-serif!important}
 .pw a{text-decoration:none;color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;line-height:1}
 .pw b{font-weight:600;font-size:16px;letter-spacing:.32em;padding-left:.32em}
 .pw small{font-size:6px;letter-spacing:.9em;margin-top:4px;padding-left:.9em}
