@@ -2341,8 +2341,8 @@ footer .bot{max-width:1240px;margin:34px auto 0;padding:0 32px;display:flex;just
   <h3>Salon tips and new features, once a month.</h3>
   <p>Short, useful, from the team that builds Cleo. Unsubscribe anytime.</p>
   <form id="nf"><label class="nl-row"><span class="sr">Email</span><input required type="email" name="e" placeholder="Your email" autocomplete="email"><button class="sub" type="submit" aria-label="Subscribe">Subscribe</button></label>
-  <div class="fine">By subscribing you agree to the Cleo Booking privacy policy and terms.</div></form>
-  <div class="done" id="nd"><b>You're on the list.</b>Thank you. (Preview form, not connected to a mailing list yet.)</div>
+  <div class="fine">By subscribing you agree to the Cleo Booking privacy policy and terms.</div><p class="nl-er" id="ner" role="alert" hidden>That didn't go through. Check your connection and try again.</p></form>
+  <div class="done" id="nd" role="status"><b>You're on the list.</b>Thank you. Watch for The Cleo Letter in your inbox.</div>
 </div></div>
 <script>
 (function(){
@@ -2358,7 +2358,11 @@ footer .bot{max-width:1240px;margin:34px auto 0;padding:0 32px;display:flex;just
   addEventListener('scroll',()=>{if(seen||sh.contains(document.activeElement))return;sh.classList.toggle('show',cmp.getBoundingClientRect().bottom<innerHeight*.3)},{passive:true});
   document.getElementById('sx').onclick=close;dim.onclick=close;
   addEventListener('keydown',e=>{if(e.key==='Escape'){close();m.classList.remove('open')}});
-  document.getElementById('nf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';document.getElementById('nd').style.display='block';setTimeout(close,2500)};
+  /* sign-ups go to the Google Form "The Cleo Letter - Newsletter sign-ups", which fills its linked Google Sheet */
+  document.getElementById('nf').onsubmit=e=>{e.preventDefault();const f=e.target,bt=f.querySelector('.sub'),er=document.getElementById('ner');er.hidden=true;bt.disabled=true;
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSf0NNlSnTsrPulgS3n-RyKiJMyWHQl0UlL7kccSpuJRlHxtbQ/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams({'entry.1581259319':f.e.value.trim()})})
+    .then(()=>{seen=true;f.style.display='none';document.getElementById('nd').style.display='block';setTimeout(close,4000)})
+    .catch(()=>{er.hidden=false}).then(()=>{bt.disabled=false})};
 })();
 </script>
 <style>
@@ -3566,6 +3570,7 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 .sheet.nl2 input{flex:1;min-width:0;border:0!important;margin:0!important;padding:9px 0!important;font:14px 'Archivo',Arial,sans-serif!important;background:none}
 .sheet.nl2 button.sub{width:auto!important;flex:none;border-radius:99px!important;padding:11px 18px!important;font:600 10px 'Archivo',sans-serif!important;font-stretch:125%!important;letter-spacing:1.3px!important;text-transform:uppercase;background:#111;color:#fff}
 .sheet.nl2 .fine{font-size:10.5px!important;color:#9a958f;margin:10px 4px 0!important}
+.sheet.nl2 .nl-er{margin:8px 4px 0!important;color:#A5382C}.sheet.nl2 .nl-er[hidden]{display:none}.sheet.nl2 .sub:disabled{opacity:.6}
 .sheet.nl2 .done{font-size:13px;color:#6f6a64;padding:4px 0 2px}.sheet.nl2 .done b{display:block;font:400 20px 'Fraunces',Georgia,serif;color:#111;margin-bottom:4px}
 #dim{display:none!important}
 @media(max-width:600px){.sheet.nl2{right:12px;left:12px;bottom:12px;width:auto}.sheet.nl2 h3{font-size:20px!important}}
