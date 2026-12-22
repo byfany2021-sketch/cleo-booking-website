@@ -4049,6 +4049,49 @@ html body footer .bot,html body footer .bot span{font-size:12px!important}
 html body footer .bot{padding-left:24px!important;padding-right:24px!important}
 }
 </style>
+<style id="desk1222">
+/* Dec 22: computer polish. One content width, one heading size, even spacing */
+@media(min-width:861px){
+:root{--cw:min(1180px,calc(100vw - 80px))}
+.topbar{display:none}
+.ann{font-size:13px}
+/* same left and right edge in every section */
+html body .ix-st .ix-sw,html body section.wkx .wk-w:not(.kx-w):not(#_),html body #templates#templates#templates .tpl-g,html body #tools .tl,html body #pricing#pricing .wrap2,html body #compare#compare .cv-body,html body #compare#compare .sbs,html body #compare#compare .why,html body #ask#ask .qz-in,html body #booking#booking .bk2-notes{width:var(--cw)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box}
+html body section#switching#switching#switching{padding-left:calc((100% - var(--cw))/2)!important;padding-right:calc((100% - var(--cw))/2)!important}
+html body #ask#ask{padding-left:0!important;padding-right:0!important}
+html body footer .cols,html body footer .bot{width:var(--cw)!important;max-width:none!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box}
+/* same space above and below */
+html body section:is(#pocket,#features,#ask,#templates,#tools,#pricing,#compare,#switching,#story,#start,#faq):not(#_#_#_#_){padding-top:84px!important;padding-bottom:84px!important}
+html body #ftabs#ftabs{padding-top:84px!important}
+html body #tools .intro{padding-top:0!important}
+html body #compare#compare .cv-top{padding-top:0!important;padding-bottom:44px!important}
+/* headings */
+html body section h2:not(#_#_#_#_),html body #ftabs h2:not(#_#_#_#_){font-size:32px!important;line-height:1.2!important;letter-spacing:1.4px!important;text-wrap:balance}
+html body section:is(#booking,#checkout,#receptionist,#payroll) h2:not(#_#_#_#_){font-size:24px!important}
+.ix-st span,.wk-ld,.ix-p{text-wrap:pretty}
+/* pick a feature */
+html body #ftabs>div{gap:10px!important;margin-top:8px}html body #ftabs button{margin:0!important}
+/* pricing: the list fills its card */
+html body #pricing#pricing .pr-inc ul:not(#_){grid-template-columns:1fr!important;grid-auto-rows:1fr!important;align-content:stretch!important}
+/* price bars fill their card */
+html body #compare#compare .cv-bars{flex:1}html body #compare#compare .cv-bars .b{flex:1 1 0}
+html body #compare#compare .cv-out .mo-btn{margin-left:0!important}
+/* comparison table fades out where it is cut */
+html body #compare .sbs .fold:not(.open){-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+/* footer */
+html body footer .cols h4{font-size:12.5px!important;margin-bottom:12px!important}
+html body footer .cols ul{gap:0!important}
+html body footer .cols a{display:inline-block;font-size:15px!important;line-height:1.4;padding:5px 0}
+html body footer .bot,html body footer .bot span{font-size:13px!important}
+}
+@media(min-width:1280px){
+html body .ix .ix-w{padding-left:max(40px,calc((100vw - 1180px)/2))!important}
+html body .ix .ix-w .ix-p{max-width:min(440px,33vw)!important}
+html body #booking#booking .bk2{width:var(--cw);padding-left:0!important;padding-right:246px!important}
+html body #booking#booking .bk2-ph{right:0!important}
+}
+@media(min-width:1700px){html body .ix .ix-w{padding-left:9vw!important}html body .ix .ix-w .ix-p{max-width:560px!important}}
+</style>
 </body>
 
 
