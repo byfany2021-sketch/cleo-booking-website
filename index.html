@@ -1879,7 +1879,7 @@ function badge(e){return '<span class="kp-b '+CL[e.st]+'">'+LB[e.st]+'</span>'}
 function r(a,b){return '<div class="kx-r"><span>'+a+'</span><b>'+b+'</b></div>'}
 function drawer(){var e=cur;if(!e)return '';return '<div class="kx-dr" role="dialog" aria-label="Pay details"><button type="button" class="kx-x" data-a="close" aria-label="Close">×</button><h4>'+e.n+'</h4><div class="kp-big">'+u(e.c+e.t)+'</div>'+r('Services sold',u(e.s))+r('Commission at 50%',u(e.c))+r('Tips from checkout',u(e.t))+r('Hours on the clock',e.h.toFixed(1))+'<div class="kx-nt">'+u(e.c)+' commission + '+u(e.t)+' tips = '+u(e.c+e.t)+'</div>'+(e.st==0?'<button type="button" class="kx-go" data-a="ok">Approve</button>':e.st==1?'<button type="button" class="kx-go" data-a="one">Send pay stub</button><button type="button" class="kx-2" data-a="un">Undo approval</button>':'<p style="text-align:center;font-weight:500;margin:18px 0 0">Pay stub sent</p>')+'</div>'}
 function acts(){return '<button type="button" class="kx-pill" data-a="xls">Export to Excel</button><button type="button" class="kx-pill on" data-a="all">Send pay stubs</button>'}
-function tab(){var c=sum('c'),t=sum('t');return CLEO.side('Payroll',function(n){return 'data-a="'+(n=='Payroll'?'close':'nav')+'" data-x="'+n.replace('&','&amp;')+'"'})+'<div class="kx-main"><div class="kp-h"><div><strong>Pay sheet</strong><small>December 1 to 14, 2026</small></div><span class="kx-sp"></span>'+acts()+'</div><div class="kp-t"><div><span>Total payroll</span><b>'+u(c+t)+'</b></div><div class="kp-s"><i><i style="flex:'+c+';background:#111"></i><i style="flex:'+t+';background:#C4C4C4"></i></i><p><span><u style="background:#111"></u>Commission <b>'+u(c)+'</b></span><span><u style="background:#C4C4C4"></u>Tips <b>'+u(t)+'</b></span><span>Hours <b>'+sum('h')+'</b></span></p></div></div><div class="kp-g kp-hd"><span>Artist</span><span>Hours</span><span>Services</span><span>Commission</span><span>Tips</span><span>Total</span><span>Status</span></div>'+S.map(function(e,i){return '<button type="button" class="kp-g kp-r'+(cur==e?' sel':'')+'" data-i="'+i+'"><span class="kp-n"><span class="kx-av">'+e.a+'</span>'+e.n+'</span><span>'+e.h.toFixed(1)+'</span><span>'+u(e.s)+'</span><span>'+u(e.c)+'</span><span>'+u(e.t)+'</span><span style="font-weight:600">'+u(e.c+e.t)+'</span><span>'+badge(e)+'</span></button>'}).join('')+'<div class="kp-g kp-ft"><span>Total</span><span>'+sum('h')+'</span><span>'+u(sum('s'))+'</span><span>'+u(c)+'</span><span>'+u(t)+'</span><span>'+u(c+t)+'</span><span></span></div></div>'}
+function tab(){var c=sum('c'),t=sum('t');return CLEO.side('Payroll',function(n){return 'data-a="'+(n=='Payroll'?'close':'nav')+'" data-x="'+n.replace('&','&amp;')+'"'})+'<div class="kx-main"><div class="kp-h"><div><strong>Pay sheet</strong><small>December 1 to 14, 2026</small></div><span class="kx-sp"></span>'+acts()+'</div><div class="kp-t"><div><span>Total payroll</span><b>'+u(c+t)+'</b></div><div class="kp-s"><i><i style="flex:'+c+';background:#F9CDB5"></i><i style="flex:'+t+';background:#BFE3CF"></i></i><p><span><u style="background:#F9CDB5"></u>Commission <b>'+u(c)+'</b></span><span><u style="background:#BFE3CF"></u>Tips <b>'+u(t)+'</b></span><span>Hours <b>'+sum('h')+'</b></span></p></div></div><div class="kp-g kp-hd"><span>Artist</span><span>Hours</span><span>Services</span><span>Commission</span><span>Tips</span><span>Total</span><span>Status</span></div>'+S.map(function(e,i){return '<button type="button" class="kp-g kp-r'+(cur==e?' sel':'')+'" data-i="'+i+'"><span class="kp-n"><span class="kx-av">'+e.a+'</span>'+e.n+'</span><span>'+e.h.toFixed(1)+'</span><span>'+u(e.s)+'</span><span>'+u(e.c)+'</span><span>'+u(e.t)+'</span><span style="font-weight:600">'+u(e.c+e.t)+'</span><span>'+badge(e)+'</span></button>'}).join('')+'<div class="kp-g kp-ft"><span>Total</span><span>'+sum('h')+'</span><span>'+u(sum('s'))+'</span><span>'+u(c)+'</span><span>'+u(t)+'</span><span>'+u(c+t)+'</span><span></span></div></div>'}
 function pho(){return '<div class="kx-ptime"><span>1:45</span><span>5G</span></div><div class="kp-pt"><span>Pay sheet, Dec 1 to 14</span><strong>'+u(sum('c')+sum('t'))+'</strong><span>'+u(sum('c'))+' commission, '+u(sum('t'))+' tips</span></div><div class="kx-pl">'+S.map(function(e,i){return '<button type="button" class="kp-pr" data-i="'+i+'"><span class="kx-av" style="width:42px;height:42px">'+e.a+'</span><span><b>'+e.n+'</b><small>'+e.h.toFixed(1)+' hours</small></span><em>'+u(e.c+e.t)+'<small>'+LB[e.st]+'</small></em></button>'}).join('')+'<button type="button" class="kx-go" data-a="all">Send pay stubs</button><button type="button" class="kx-2" data-a="xls">Export to Excel</button></div>'}
 function draw(){small=innerWidth<=860;var H=small?ph:scr,had=H.querySelector('.kx-dr');$('kpFit').hidden=small;$('kpPh').hidden=!small;H.innerHTML=(small?pho():tab())+drawer()+(toast?'<div class="kx-toast" role="status">'+toast+'</div>':'');CLEO.keep(H);if(had&&cur)H.querySelector('.kx-dr').style.animation='none';fit()}
 function fit(){if((innerWidth<=860)!=small)return draw();var w=root.clientWidth-24;if(small||w<=0)return;z=Math.min(1,(w-8)/1248);$('kpTab').style.transform='translate('+Math.max(4,(w-1248*z)/2)+'px,4px) scale('+z+')';$('kpFit').style.height=(872*z+60)+'px'}
@@ -3614,12 +3614,12 @@ background-size:cover!important;background-position:min(0px,max(calc(100vw - 2.3
 <script>(function(){var h=document.querySelector('.ix');if(!h)return;function f(){h.style.setProperty('--ht',Math.min(220,Math.round(h.getBoundingClientRect().top+scrollY))+'px')}f();addEventListener('load',f);addEventListener('resize',f);document.addEventListener('click',function(){setTimeout(f,350)})})();</script>
 <style id="compare-warm">
 /* comparison section: warm colors, round shapes */
-html body #compare{--w-ink:#111111;--w-mut:#666666;--w-ln:#E5E5E5;--w-bl:#F5F5F5;background:#fff!important;padding-top:20px!important}
-html body #compare .cv-top{max-width:1440px;margin:0 auto!important;width:calc(100% - 40px);box-sizing:border-box;border-radius:44px;background:#F5F5F5!important;color:var(--w-ink)!important}
+html body #compare{--w-ink:#111111;--w-mut:#666666;--w-ln:#EFE7DC;--w-bl:#FAF5EE;background:#fff!important;padding-top:20px!important}
+html body #compare .cv-top{max-width:1440px;margin:0 auto!important;width:calc(100% - 40px);box-sizing:border-box;border-radius:44px;background:#FAF5EE!important;color:var(--w-ink)!important}
 html body #compare .cv-top h2{color:var(--w-ink)!important}
 html body #compare .cv-top .eb,html body #compare .cv-top p,html body #compare .cv-big .lbl,html body #compare .cv-big small{color:var(--w-mut)!important}
 html body #compare .cv-top .mo-btn{background:#fff!important;color:var(--w-ink)!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)!important}
-html body #compare .cv-vs button{border-color:#DDDDDD!important;background:#fff!important;color:var(--w-ink)!important}
+html body #compare .cv-vs button{border-color:#E6DCCF!important;background:#fff!important;color:var(--w-ink)!important}
 html body #compare .cv-vs button.on{background:var(--w-ink)!important;border-color:var(--w-ink)!important;color:#fff!important}
 html body #compare #cvsave{color:#111111!important;-webkit-text-fill-color:#111111!important}
 html body #compare .cash i{background:#fff!important;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)!important}html body #compare .cash i::after{color:#111111!important}
@@ -3628,14 +3628,14 @@ html body #compare .cv-body{border:0!important;border-radius:40px!important;box-
 html body #compare .cv-in{background:#fff;border-color:var(--w-ln)!important}
 html body #compare .cv-in h3,html body #compare .cv-out h3{color:var(--w-ink)}
 html body #compare .cv-q span{color:var(--w-mut);font-size:14px}
-html body #compare .seg2 button,html body #compare .tgs button{border:1px solid #DDDDDD!important;background:#fff;color:var(--w-ink)}
+html body #compare .seg2 button,html body #compare .tgs button{border:1px solid #E6DCCF!important;background:#fff;color:var(--w-ink)}
 html body #compare .seg2 button.on,html body #compare .tgs button[aria-pressed=true]{background:#111111!important;border-color:#111111!important;color:var(--w-ink)!important}
-html body #compare .cnt{border:1px solid #DDDDDD;background:#fff;padding:4px;color:var(--w-ink)}
+html body #compare .cnt{border:1px solid #E6DCCF;background:#fff;padding:4px;color:var(--w-ink)}
 html body #compare .cnt output{border:0}html body #compare .cnt button{width:38px;height:38px;border-radius:50%!important;background:var(--w-bl)}
 html body #compare .cv-hint{display:none}
 html body #compare .cv-out .mo-btn{background:var(--w-bl)!important;box-shadow:none!important}
 html body #compare .cv-bars{gap:12px!important}
-html body #compare .cv-bars .b{align-items:center!important;padding:20px 28px!important;border:0!important;border-radius:99px;background:#F5F5F5!important}
+html body #compare .cv-bars .b{align-items:center!important;padding:20px 28px!important;border:0!important;border-radius:99px;background:#FAF5EE!important}
 html body #compare .cv-bars .b.me{background:#111111!important;padding:24px 28px!important}
 html body #compare .cv-bars .b .nm,html body #compare .cv-bars .b b{color:var(--w-mut)}
 html body #compare .cv-bars .b.me .nm,html body #compare .cv-bars .b.me b{color:var(--w-ink)}
@@ -3648,7 +3648,7 @@ html body #compare .sbs th,html body #compare .sbs td{border-bottom:1px solid va
 html body #compare .sbs td{color:var(--w-ink)}
 html body #compare .sbs tbody th{color:var(--w-mut)}
 html body #compare .sbs thead th{border-bottom:0;position:static}
-html body #compare .sbs .me,html body #compare .sbs thead th.me,html body #compare .sbs tbody tr:hover td.me{background:var(--w-bl)!important;border-bottom-color:#E0E0E0!important;color:var(--w-ink)!important}
+html body #compare .sbs .me,html body #compare .sbs thead th.me,html body #compare .sbs tbody tr:hover td.me{background:var(--w-bl)!important;border-bottom-color:#EFE7DC!important;color:var(--w-ink)!important}
 html body #compare .sbs thead th.me{border-radius:28px 28px 0 0}
 html body #compare .sbs-lg{color:var(--w-ink)}
 html body #compare .sbs tr.tot th,html body #compare .sbs tr.tot td{border-bottom:0;color:var(--w-ink)}
@@ -3659,8 +3659,8 @@ html body #compare .sbs tr.g+tr td.me{border-radius:22px 22px 0 0}
 html body #compare .sbs tr:has(+tr.g) td.me,html body #compare .sbs tbody tr:last-child td.me{border-radius:0 0 22px 22px}
 html body #compare .sbs tr.g+tr:last-child td.me{border-radius:22px}
 html body #compare .sbs tbody tr:has(+tr.g)>*,html body #compare .sbs tbody tr:last-child>*{border-bottom:0!important}
-html body #compare .sbs .add{background:#EFEFEF;color:var(--w-ink)}
-html body #compare .fold-btn,html body #compare .mf-btn{border-radius:99px!important;background:#fff;border-color:#DDDDDD;color:var(--w-ink)}html body #compare .fold-btn:hover{background:var(--w-ink);color:#fff}
+html body #compare .sbs .add{background:#F6EEE4;color:var(--w-ink)}
+html body #compare .fold-btn,html body #compare .mf-btn{border-radius:99px!important;background:#fff;border-color:#E6DCCF;color:var(--w-ink)}html body #compare .fold-btn:hover{background:var(--w-ink);color:#fff}
 /* six reasons */
 html body #compare .why h2,html body #compare .why .eb{color:var(--w-ink)}
 html body #compare .why-g>div{border:0!important;border-radius:32px!important;color:var(--w-ink)!important;background:#fff!important;box-shadow:0 18px 36px -28px rgba(0,0,0,.45)}
@@ -3674,7 +3674,7 @@ html body #compare .sbs{padding:0 12px}html body #compare .sbs-w{border-radius:2
 </style>
 <style id="tools-warm">
 html body #tools{background:#fff;padding-bottom:72px!important}.tl,.tl *{letter-spacing:0}.tl p,.tl .m-r span,.tl .m-g span,.tl a,.tl-t span,.tl .m-b,.tl small{font-weight:400}html body .tl-c .m-ok{align-self:stretch}
-.tl{max-width:1240px;margin:0 auto 40px;width:calc(100% - 40px);box-sizing:border-box;padding:40px 44px;border-radius:40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:44px;align-items:center;background:#F5F5F5;font-family:'Jost',sans-serif;color:#111111}
+.tl{max-width:1240px;margin:0 auto 40px;width:calc(100% - 40px);box-sizing:border-box;padding:40px 44px;border-radius:40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:44px;align-items:center;background:#FAF5EE;font-family:'Jost',sans-serif;color:#111111}
 .tl-n{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}.tl-n>div{display:flex;flex-direction:column;gap:7px}
 .tl .tl-n h4{margin:0 0 3px 6px;font:500 12px/1.3 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#666666}
 .tl-n button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 14px 5px 6px;border-radius:99px;background:rgba(255,255,255,.75);font:400 15.5px/1.15 'Jost',sans-serif;color:#111111;transition:background .2s,box-shadow .2s}
@@ -3689,13 +3689,13 @@ html body #tools{background:#fff;padding-bottom:72px!important}.tl,.tl *{letter-
 .tl-b{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:center;padding:22px 26px;animation:tlin .35s ease}@keyframes tlin{from{opacity:0;transform:translateY(8px)}}
 html body .tl-b h3{margin:0 0 12px;font:300 34px/1.1 'Fraunces',serif;letter-spacing:-.01em;text-transform:none;color:#111111}.tl-b p{margin:0 0 16px;font-size:16px;line-height:1.45;color:#555555}.tl-b a{display:inline-block;padding:9px 18px;border-radius:99px;background:#111111;color:#fff;font-size:15px;text-decoration:none}
 .tl-c{background:#fff;border:1px solid #E8E8E8;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:9px;font-size:15px;line-height:1.3;box-shadow:0 18px 34px -24px rgba(0,0,0,.4)}
-html body .tl-c .m-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:0;border-radius:13px;background:#F6F6F6;font-size:15px}html body .tl-c .m-r b{font-weight:500}
+html body .tl-c .m-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:0;border-radius:13px;background:#FBF8F4;font-size:15px}html body .tl-c .m-r b{font-weight:500}
 html body .tl-c .m-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}html body .tl-c .m-g span{padding:10px 0;text-align:center;border:1px solid #E8E8E8;border-radius:99px;background:#fff;font-size:15px}html body .tl-c .m-g span.on{background:#111111!important;border-color:#111111!important;color:#111111}
 html body .tl-c .m-k,html body .tl-c .m-ok{padding:12px;border:0!important;border-radius:99px;text-align:center;font:500 15.5px/1.2 'Jost',sans-serif;letter-spacing:0;text-transform:none;background:#111111!important;color:#fff!important}html body .tl-c .m-ok{background:#EDEDED!important;color:#111111!important}
 html body .tl-c .m-big{font:300 46px/1 'Fraunces',serif;letter-spacing:-.02em;padding:4px 4px 8px}html body .tl-c .m-big small{display:block;margin-top:8px;font:400 15px/1.3 'Jost',sans-serif;letter-spacing:0;color:#666666}
-html body .tl-c .m-b{max-width:85%;width:fit-content;padding:10px 15px;border:0!important;border-radius:17px;font-size:15px;background:#F1F1F1!important;color:#111111!important;align-self:flex-start}html body .tl-c .m-b.a{align-self:flex-end;background:#111111!important;color:#fff!important}
+html body .tl-c .m-b{max-width:85%;width:fit-content;padding:10px 15px;border:0!important;border-radius:17px;font-size:15px;background:#F6F1EB!important;color:#111111!important;align-self:flex-start}html body .tl-c .m-b.a{align-self:flex-end;background:#111111!important;color:#fff!important}
 html body .tl-c .m-bar{height:9px;border-radius:99px;background:#EEEEEE;overflow:hidden}html body .tl-c .m-bar i{display:block;height:100%;border-radius:99px;background:#111111}
-html body .tl-c .m-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}html body .tl-c .m-ph span{height:86px;aspect-ratio:auto;border:0;border-radius:14px;display:flex;align-items:flex-end;padding:9px 12px;box-sizing:border-box;font-size:14px;background:linear-gradient(160deg,#EEEEEE,#DDDDDD)!important;color:#444444}html body .tl-c .m-ph span:nth-child(2n){background:linear-gradient(160deg,#E3E3E3,#CFCFCF)!important}
+html body .tl-c .m-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}html body .tl-c .m-ph span{height:86px;aspect-ratio:auto;border:0;border-radius:14px;display:flex;align-items:flex-end;padding:9px 12px;box-sizing:border-box;font-size:14px;background:linear-gradient(160deg,#EEEEEE,#E6DCCF)!important;color:#444444}html body .tl-c .m-ph span:nth-child(2n){background:linear-gradient(160deg,#E3E3E3,#CFCFCF)!important}
 html body .tl-c .m-ch{height:150px;display:flex;align-items:flex-end;gap:10px;padding:0 6px}html body .tl-c .m-ch i{flex:1;border-radius:10px 10px 0 0;background:#111111!important}html body .tl-c .m-ch i:nth-child(2n){background:#C9C9C9!important}
 html body .tl-c .sw{flex:none;width:38px;height:22px;border:0!important;border-radius:99px;background:#D6D6D6!important;position:relative}html body .tl-c .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff}html body .tl-c .sw.on{background:#111111!important}html body .tl-c .sw.on::after{left:19px}
 @media(max-width:1080px){.tl{grid-template-columns:minmax(0,1fr);gap:30px;padding:32px}.tl-n{grid-template-columns:repeat(4,minmax(0,1fr))}.tl-d{order:-1}}
@@ -3705,7 +3705,7 @@ html body .tl-c .sw{flex:none;width:38px;height:22px;border:0!important;border-r
 </style>
 <style id="switching-warm">
 /* switching: same grey panel as the comparison and tools sections, flat (no bubbles, no gradients) */
-html body #switching{--w-ink:#111111;--w-mut:#666666;max-width:1240px;width:calc(100% - 40px);margin:72px auto 24px;box-sizing:border-box;padding:64px 44px 52px!important;border-radius:40px;background:#F5F5F5!important;color:var(--w-ink)}
+html body #switching{--w-ink:#111111;--w-mut:#666666;max-width:1240px;width:calc(100% - 40px);margin:72px auto 24px;box-sizing:border-box;padding:64px 44px 52px!important;border-radius:40px;background:#FAF5EE!important;color:var(--w-ink)}
 html body #switching .bb-amb,html body #switching .bu-i{display:none!important}
 html body #switching .intro{padding:0 0 30px}
 html body #switching .intro h2{color:var(--w-ink)}
@@ -3716,11 +3716,11 @@ html body #switching .mig{padding:0;gap:18px}
 html body #switching .mg-old,html body #switching .mg-new{width:168px!important;height:118px!important;padding:18px;box-sizing:border-box;border:0!important;border-radius:26px!important;box-shadow:none!important;animation:none!important}
 html body #switching .mg-old{background:#fff}
 html body #switching .mg-old span{color:var(--w-mut)}
-html body #switching .mg-old i{background:#E5E5E5;border-radius:99px}
+html body #switching .mg-old i{background:#EFE7DC;border-radius:99px}
 html body #switching .mg-new{background:#111111!important;color:var(--w-ink)!important}
 html body #switching .mg-new span{color:var(--w-ink)!important;opacity:1}
 html body #switching .mg-lane{height:118px;background:none}
-html body #switching .mg-lane::before{border-top:1px dashed #BBBBBB}
+html body #switching .mg-lane::before{border-top:1px dashed #D9CBBA}
 html body #switching .mg-lane em{background:#fff!important;color:var(--w-ink)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:99px;padding:9px 16px;font-size:12px}
 html body #switching .mg-cap{color:var(--w-ink);margin:0 0 26px}
 html body #switching ol{max-width:none;padding:0!important;gap:12px!important}
@@ -3740,27 +3740,53 @@ html body #switching li{border-radius:22px!important;padding:18px 16px 20px!impo
 }
 </style>
 <style id="one-palette">
-/* one palette top to bottom: white + grey #F5F5F5 + deeper grey #111111 (no beige or grey panels) */
-:root{--bub:#F5F5F5!important}
+/* one palette top to bottom: white + grey #FAF5EE + deeper grey #111111 (no beige or grey panels) */
+:root{--bub:#FAF5EE!important}
 html body #pocket{background:#fff!important}
 /* calendar demo removed Dec 21: the hero shows the same calendar */
 html body #calendar{display:none!important}
-html body #features,html body #templates,html body #start{background:#F5F5F5!important}
-html body #booking .bk2,html body #ask .qz-p,html body #pricing .calc{background:#F5F5F5!important}
-html body #booking .bk2-sum,html body #booking .bk2-wl{background:#FAFAFA!important}
+html body #features,html body #templates,html body #start{background:#FAF5EE!important}
+html body #booking .bk2,html body #ask .qz-p,html body #pricing .calc{background:#FAF5EE!important}
+html body #booking .bk2-sum,html body #booking .bk2-wl{background:#FDFAF6!important}
 html body #templates .mo-btn,html body #templates .ds-tg{background:#fff!important;box-shadow:none!important}
-html body #booking .mo-btn,html body #pricing .mo-btn{background:#F5F5F5!important;box-shadow:none!important}
-html body .nl-row{background:#F5F5F5!important}
-@media(max-width:1279px){html body .ix{background:#F5F5F5!important}}
-@media(min-width:1280px){html body .ix::before{background:linear-gradient(90deg,rgba(250,250,250,.97) 0%,rgba(250,250,250,.95) 32%,rgba(250,250,250,.8) 39%,rgba(250,250,250,.3) 44%,rgba(250,250,250,0) 47.5%)!important}}
+html body #booking .mo-btn,html body #pricing .mo-btn{background:#FAF5EE!important;box-shadow:none!important}
+html body .nl-row{background:#FAF5EE!important}
+@media(max-width:1279px){html body .ix{background:#FAF5EE!important}}
+@media(min-width:1280px){html body .ix::before{background:linear-gradient(90deg,rgba(251,247,241,.97) 0%,rgba(251,247,241,.95) 32%,rgba(251,247,241,.8) 39%,rgba(251,247,241,.3) 44%,rgba(251,247,241,0) 47.5%)!important}}
 </style>
 <style id="bw">
-/* Dec 21: black and white. Selected items are black with white text. The app's own calendar screens keep their service colors. */
-html body #compare .seg2 button.on,html body #compare .tgs button[aria-pressed=true],html body #compare .cv-bars .b.me .nm,html body #compare .cv-bars .b.me b,
-html body #compare .why-g>div.on,html body #compare .why-g>div.on h4,html body #compare .why-g>div.on .wi,html body #compare .why-g>div.on .wv,
-html body #switching li.on,html body #switching .mg-new,html body #switching .mg-new span,html body .tl-c .m-g span.on{color:#fff!important}
-html body #compare .cv-bars .b.me small{color:#fff!important}
-html body #booking .bk2,html body #booking .bk2~*,html body #templates.mix .tp,html body #features .ic,html body #ask .qz-p{filter:grayscale(1)}
+/* Dec 21 (final): black text and buttons, warm ivory backgrounds, and the calendar's own six pastels as accents */
+:root{--p1:#FBDDE3;--p2:#FDE6D6;--p3:#D9F0E3;--p4:#E6DFF7;--p5:#D9E8FA;--p6:#FCF2CB}
+html body #compare .seg2 button.on,html body #compare .tgs button[aria-pressed=true]{background:var(--p2)!important;border-color:var(--p2)!important;color:#111!important}
+html body #compare .cv-bars .b.me{background:var(--p2)!important}
+html body #compare .cash i:nth-child(3n+1){background:var(--p1)!important}html body #compare .cash i:nth-child(3n+2){background:var(--p6)!important}html body #compare .cash i:nth-child(3n){background:var(--p3)!important}
+html body #compare .why-g>div:nth-child(1),html body #compare .why-g>div.on:nth-child(1){background:var(--p2)!important}
+html body #compare .why-g>div:nth-child(2),html body #compare .why-g>div.on:nth-child(2){background:var(--p5)!important}
+html body #compare .why-g>div:nth-child(3),html body #compare .why-g>div.on:nth-child(3){background:var(--p4)!important}
+html body #compare .why-g>div:nth-child(4),html body #compare .why-g>div.on:nth-child(4){background:var(--p3)!important}
+html body #compare .why-g>div:nth-child(5),html body #compare .why-g>div.on:nth-child(5){background:var(--p6)!important}
+html body #compare .why-g>div:nth-child(6),html body #compare .why-g>div.on:nth-child(6){background:var(--p1)!important}
+html body #compare .why-g>div{box-shadow:none}
+html body #compare .why-g>div.on{box-shadow:inset 0 0 0 1.5px #111}
+html body #compare .why-g>div.on .vs{color:#444;border-color:rgba(0,0,0,.16)}
+html body #switching li:nth-child(1),html body #switching li.on:nth-child(1){background:var(--p1)!important}
+html body #switching li:nth-child(2),html body #switching li.on:nth-child(2){background:var(--p2)!important}
+html body #switching li:nth-child(3),html body #switching li.on:nth-child(3){background:var(--p3)!important}
+html body #switching li:nth-child(4),html body #switching li.on:nth-child(4){background:var(--p5)!important}
+html body #switching li{transition:box-shadow .25s}
+html body #switching li.on{box-shadow:inset 0 0 0 1.5px #111}
+html body #switching .mg-new,html body #switching .mg-new span{color:#fff!important}
+html body #switching .mg-lane em:nth-child(1){background:var(--p1)!important}html body #switching .mg-lane em:nth-child(2){background:var(--p5)!important}html body #switching .mg-lane em:nth-child(3){background:var(--p6)!important}html body #switching .mg-lane em:nth-child(4){background:var(--p3)!important}html body #switching .mg-lane em:nth-child(5){background:var(--p4)!important}
+html body #checkout,html body #receptionist,html body #payroll{background:#FAF5EE!important}
+html body #ftabs [role=tablist]{border:0!important;background:none!important;box-shadow:none!important;outline:0}
+html body #features .wk-cd{border-color:transparent}
+html body #features .ic{box-shadow:none}
+html body #features .wk-cd:nth-child(6n+1) .ic{background:var(--p1)}html body #features .wk-cd:nth-child(6n+2) .ic{background:var(--p5)}html body #features .wk-cd:nth-child(6n+3) .ic{background:var(--p6)}html body #features .wk-cd:nth-child(6n+4) .ic{background:var(--p3)}html body #features .wk-cd:nth-child(6n+5) .ic{background:var(--p4)}html body #features .wk-cd:nth-child(6n) .ic{background:var(--p2)}
+html body #tools .tl-n>div:nth-child(1) i{background:var(--p1)}html body #tools .tl-n>div:nth-child(2) i{background:var(--p5)}html body #tools .tl-n>div:nth-child(3) i{background:var(--p3)}html body #tools .tl-n>div:nth-child(4) i{background:var(--p6)}
+html body #tools .tl-c .m-g span.on{background:var(--p2)!important;border-color:var(--p2)!important;color:#111}
+html body #tools .tl-c .m-ok{background:var(--p3)!important}
+html body #tools .tl-c .m-bar i,html body #tools .tl-c .m-ch i{background:#F9CDB5!important}html body #tools .tl-c .m-ch i:nth-child(2n){background:#BFD7F3!important}
+html body #tools .tl-c .m-ph span{background:var(--p2)!important}html body #tools .tl-c .m-ph span:nth-child(2n){background:var(--p4)!important}
 /* calendar: soft pastels throughout */
 html body .kx-band,html body .kx-gut,html body .px-hd,html body .px-gut{background:#F5F3FA!important}
 html body .kx-e.dn,html body .px-e.dn{background-image:none!important}
@@ -3770,7 +3796,6 @@ html body .kx-ch i.n{background:#FBCFD8!important;color:#7A2E42!important}
 html body .kx-ch i.d{background:#FCF2CB!important;color:#5F4D12!important}
 html body .kx .kx-e.tc{border-color:#C9BDEB!important}
 html body .kx-av{background:#E6DFF7!important;color:#4B3F73!important}
-html body #checkout .kx,html body #receptionist .kx,html body #payroll .kx{filter:grayscale(1)}
 </style>
 </body>
 
