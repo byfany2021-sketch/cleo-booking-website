@@ -2206,15 +2206,23 @@ new ResizeObserver(fit).observe(root);draw();
     <li><svg class="si" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><b class="up">Switch the link</b><p>Put the new booking link on Instagram and Google, or point your own domain at it. There is no contract.</p></li>
   </ol>
   <p class="note">What does not move: saved card details, photos, signed forms and reviews stored in your old system, and marketing text consent. Clients re-add a card and opt in again on their next visit.</p>
-</section><section class="wkx" id="story" aria-label="Why we built it"><div class="wk-w">
-  <span class="wk-k">Why we built it</span>
-  <p>Cleo came out of running a lash and skin studio, where every useful feature cost another add-on. So we made one plan with all of it, including payroll your accountant won't have to redo.</p>
+</section><section class="wkx" id="story" aria-label="Why we built it"><div class="wk-w st-g">
+  <figure class="st-ph"><img src="assets/founder.jpg" alt="Tiffany Yi, founder of Cleo Booking" loading="lazy" width="1000" height="1069"></figure>
+  <div class="st-t">
+    <span class="wk-k">Why we built it</span>
+    <h2>Built by a salon owner, at her own front desk</h2>
+    <p>I opened my first lash studio in Fairfax, Virginia in 2016. Today we're three studios and a team of more than 20.</p>
+    <p>For most of those years I ran them on other software, where every useful feature cost another add-on. So we built the app I wanted for my own team: one plan with all of it, including payroll your accountant won't have to redo.</p>
+    <div class="st-s"><b>Tiffany Yi</b><span>Founder, Cleo Booking</span></div>
+    <ul class="st-n"><li><b>2016</b><span>first studio opened</span></li><li><b>3</b><span>studios, U.S. and Korea</span></li><li><b>20+</b><span>people on the team</span></li></ul>
+  </div>
 </div></section>
-<section class="wkx" id="start" aria-label="Get started"><div class="wk-w">
+<section class="wkx" id="start" aria-label="Get started"><div class="wk-w go-g"><div class="go-t">
   <h2>Give your studio a calmer day</h2>
   <p class="wk-ld">30 days free. No card, no contract, and we'll help bring your data over.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center"><a class="wk-b" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a><a class="wk-l" href="#intro">See the calendar</a></div>
-</div></section>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center"><a class="wk-b" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a><a class="wk-l" href="#intro">See the calendar</a></div>
+  <ul class="go-l"><li>Every tool included from day one</li><li>We import your clients, memberships and gift cards</li><li>Run both apps until you're sure</li></ul>
+</div><div class="go-v"><img src="assets/cal-tablet.jpg" alt="The Cleo Booking calendar on a tablet" loading="lazy" width="1400" height="1037"></div></div></section>
 
 
 <style>
@@ -3113,7 +3121,6 @@ section .eb{margin-bottom:8px!important}
 (function(){
  var mq=matchMedia('(max-width:860px)');
  function mf(el,label){if(!el||el.classList.contains('mfold'))return;el.classList.add('mfold');var b=document.createElement('button');b.className='mf-btn';b.type='button';b.textContent=label;b.setAttribute('aria-expanded','false');el.parentNode.insertBefore(b,el);b.onclick=function(){var o=el.classList.toggle('open');b.setAttribute('aria-expanded',o)}}
- mf(document.querySelector('.why .why-g, .why-g'),'Six reasons owners switch');
  mf(document.querySelector('.love-qw'),'What owners say');
  if(mq.matches){var t=document.querySelector('#booking .bk-tabs button[data-v="phone"]');t&&t.click();}
 })();
@@ -3976,6 +3983,37 @@ html body #compare .cv-bars .b:not(.me){background:#fff!important;box-shadow:ins
 html body #compare .cash i:nth-child(n),html body #switching .mg-lane em:nth-child(n),html body #tools .tl-n button:not([aria-pressed=true]){box-shadow:inset 0 0 0 1px var(--line)!important}
 html body section .mo-wrap button.mo-btn,html body #compare .cv-top .mo-btn,html body #compare .cv-out .mo-btn,html body #switching .mo-btn,html body #booking .mo-btn,html body #pricing .mo-btn,html body #templates .mo-btn{background:#fff!important;box-shadow:inset 0 0 0 1px var(--line)!important}
 @media(max-width:700px){html body section#switching{padding:56px 14px!important}}
+</style>
+<style id="lower">
+/* Dec 22: lower half shows more. Card text is visible, founder story, calendar by the last button, tighter spacing */
+html body #compare#compare .why-g>div:nth-child(n) p{display:block!important;margin:0;font-size:14.5px;line-height:1.55;color:#4d4a46}
+html body #compare#compare .why-g>div:nth-child(n) .vs{display:block!important;animation:none;margin-top:auto!important;padding-top:12px;font-size:13px;line-height:1.45;color:#6b655c;border-top:1px solid var(--line)}
+html body #compare#compare .why-g>div:nth-child(n){display:flex!important;flex-direction:column;gap:10px;padding:26px!important}
+html body #switching#switching li:nth-child(n) p{display:block!important;margin:0;font-size:14.5px;line-height:1.55;color:#4d4a46}
+html body #compare#compare .why-g>div.on:nth-child(n) p,html body #switching#switching li.on:nth-child(n) p{color:#2f352f!important}
+html body #switching .mg-cap{display:none!important}
+html body #switching .mig{margin-bottom:34px}
+html body section#story .st-g{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:72px;align-items:center;text-align:left;max-width:1180px}
+.st-ph{margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1.12}.st-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+html body section#story h2{margin:12px 0 20px;text-align:left}
+html body section#story .st-t p{margin:0 0 16px;max-width:560px;font-size:18px;line-height:1.65;color:#3a3733}
+.st-s{margin:22px 0 28px}.st-s b{display:block;font-size:16px}.st-s span{font-size:14px;color:#6b655c}
+.st-n{list-style:none;margin:0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:560px}
+.st-n b{display:block;font:400 32px/1.1 'Archivo',sans-serif;font-stretch:125%}.st-n span{display:block;margin-top:6px;font-size:13.5px;line-height:1.4;color:#6b655c}
+html body section#start .go-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center;text-align:left;max-width:1240px}
+html body section#start .go-t>*{text-align:left}html body section#start .wk-ld{margin:16px 0 26px}
+.go-l{list-style:none;margin:28px 0 0;padding:0;font-size:15.5px;line-height:1.5;color:#3a3733}.go-l li{padding:5px 0 5px 28px;position:relative}.go-l li::before{content:"✓";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--sage,#CFE0CF);font-size:11px;line-height:18px;text-align:center;color:#111}
+.go-v{background:#0F0E10;padding:14px;border-radius:30px;box-shadow:0 0 0 2px #B9BABD,0 0 0 4px #E6E7E9,0 40px 60px -40px rgba(0,0,0,.4)}.go-v img{display:block;width:100%;height:auto;border-radius:17px}
+html body section#templates#templates#templates,html body section#tools,html body section#pricing,html body section#compare,html body section#story,html body section#start,html body section#faq{padding-top:72px!important;padding-bottom:72px!important}
+html body section#switching#switching{padding-top:72px!important;padding-bottom:72px!important}
+@media(max-width:860px){
+html body section#story .st-g,html body section#start .go-g{grid-template-columns:minmax(0,1fr);gap:32px}
+.st-ph{max-width:420px;width:100%;margin:0 auto}
+html body section#story .st-t p{font-size:16px}.st-n b{font-size:24px}.st-n span{font-size:12px}
+.go-v{padding:9px;border-radius:20px}.go-v img{border-radius:12px}
+html body section#templates#templates#templates,html body section#tools,html body section#pricing,html body section#compare,html body section#story,html body section#start,html body section#faq,html body section#switching#switching{padding-top:52px!important;padding-bottom:52px!important}
+html body #switching#switching li:nth-child(n) p,html body #compare#compare .why-g>div:nth-child(n) p{font-size:13.5px}
+}
 </style>
 </body>
 
