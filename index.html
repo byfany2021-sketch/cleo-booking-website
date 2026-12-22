@@ -797,19 +797,171 @@ header.slim nav{display:none}
     <div class="wk-cd lil"><div class="ic"><svg viewBox="0 0 32 32"><path d="M16 4l11 6v12l-11 6-11-6V10z"/><path d="M5 10l11 6 11-6M16 16v12"/></svg></div><span class="n">09</span><h3>Forms and inventory</h3><p>Intake and consent forms clients sign on their phone, plus stock per location with barcode scanning.</p></div>
   </div>
 </div></section>
-<section class="wkx" id="calendar" aria-label="The calendar"><div class="wk-w">
-  <div class="wk-hd"><span class="wk-k">The calendar</span><h2>One calendar, every view</h2><p class="wk-ld">Every visit is colored by service, the same way across day, week and phone. Open spots show at a glance.</p></div>
-  <div class="cv">
-    <input type="radio" name="cv" id="cv-d" checked><label for="cv-d">Day</label>
-    <input type="radio" name="cv" id="cv-w"><label for="cv-w">Week</label>
-    <input type="radio" name="cv" id="cv-p"><label for="cv-p">Phone</label>
-    <div class="cv-p">
-      <figure class="p-d"><img class="wk-shot" loading="lazy" src="assets/cal-day.jpg?v=4" alt="Day view with a column per artist" width="1920" height="1080"><figcaption>A column per artist, status on every visit, and who's ready to check out.</figcaption></figure>
-      <figure class="p-w"><img class="wk-shot" loading="lazy" src="assets/cal-week.jpg?v=4" alt="Week view with artists as rows" width="1920" height="1080"><figcaption>Every artist's week on one page, days off and open spots included.</figcaption></figure>
-      <figure class="p-p"><img class="wk-shot" loading="lazy" src="assets/cal-phone.jpg?v=4" alt="Phone calendar" style="max-width:340px;margin:0 auto" width="780" height="1688"><figcaption>The same calendar on your phone.</figcaption></figure>
-    </div>
+<section class="wkx" id="calendar" aria-label="The calendar"><div class="wk-w kx-w">
+  <div class="wk-hd"><span class="wk-k">The calendar</span><h2>One calendar, every view</h2><p class="wk-ld">Try it. Open any visit to check a client in, take payment or fill a canceled spot. On a computer, point at one for a quick look.</p></div>
+  <div class="kx" id="kx">
+    <div class="kx-tabs" role="group" aria-label="Calendar view"><button type="button" data-v="day" aria-pressed="true">Day</button><button type="button" data-v="week" aria-pressed="false">Week</button><button type="button" data-v="phone" aria-pressed="false">Phone</button></div>
+    <div class="kx-fit" id="kxFit"><div class="kx-tab" id="kxTab"><i class="kx-cam"></i><div class="kx-scr" id="kxScr"></div></div></div>
+    <div class="kx-ph" id="kxPh" hidden><i class="kx-isl"></i><div class="kx-pscr" id="kxP"></div></div>
+    <p class="kx-note">Live demo with sample clients. Nothing here is saved.</p>
   </div>
-</div></section>
+</div>
+<style>
+.kx-w{max-width:1280px!important}
+.kx,.kx *{box-sizing:border-box}
+.kx{--ink:#201D24;--mut:#6d6670;--ln:#E8E3DF;font-family:'Jost',sans-serif;font-weight:400;letter-spacing:0;color:var(--ink)}
+.kx button{all:unset;box-sizing:border-box;cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;-webkit-tap-highlight-color:transparent}
+.kx button:focus-visible{outline:2px solid #111;outline-offset:2px}
+.kx [hidden]{display:none!important}
+.kx-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:26px}
+.kx .kx-tabs button{padding:0 24px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid #E5DED3;background:#fff;color:#111;font:600 11.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2px;text-transform:uppercase}
+.kx .kx-tabs button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.kx-note{text-align:center;font-size:15px;color:#6b655c;margin:22px 0 0}
+/* tablet */
+.kx-fit{position:relative;margin:0 auto}
+.kx-tab{position:absolute;left:0;top:0;width:1248px;height:872px;padding:24px;border-radius:44px;background:#0F0E10;box-shadow:0 0 0 2px #B9BABD,0 0 0 4px #E6E7E9,0 50px 80px -40px rgba(50,40,30,.5),0 14px 30px -16px rgba(50,40,30,.35);transform-origin:0 0}
+.kx-cam{position:absolute;left:50%;top:9px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#2b2c35}
+.kx-scr{position:relative;width:1200px;height:824px;border-radius:22px;overflow:hidden;background:#FCFBFA;display:flex}
+.kx-nav{width:172px;padding:22px 12px;border-right:1px solid var(--ln);background:#fff;flex:none}
+.kx-logo{display:flex;align-items:center;font-weight:600;font-size:21px;letter-spacing:.24em;padding:0 0 16px 12px}
+.kx-logo i{width:19px;height:19px;border:3px solid var(--ink);border-radius:50%;position:relative}.kx-logo i::after{content:"";position:absolute;inset:1px;border-radius:50%;border:1.3px solid transparent;border-top-color:var(--ink);opacity:.4;transform:rotate(-45deg)}
+.kx .kx-nav button{display:block;width:100%;padding:8px 13px;border-radius:99px;font-size:16px;color:#4c4750;margin-bottom:3px}
+.kx .kx-nav button:hover{background:#F5F1EE}.kx .kx-nav button.on{background:var(--ink);color:#fff;font-weight:500}
+.kx-main{flex:1;min-width:0;padding:16px 20px 0;display:flex;flex-direction:column}
+.kx-top{display:flex;align-items:center;gap:12px;height:62px}
+.kx-num{font:300 56px/1 'Fraunces',serif;letter-spacing:-.03em}
+.kx-top small{display:block;font-size:12.5px;letter-spacing:.18em;color:var(--mut)}.kx-top strong{font:300 30px/1.1 'Fraunces',serif}
+.kx-sum{margin-left:14px;font-size:16px;color:var(--mut);line-height:1.4}.kx-sum b{color:var(--ink);font-weight:600}
+.kx .kx-pill{padding:9px 17px;border:1px solid var(--ln);border-radius:99px;background:#fff;font-size:16px;white-space:nowrap}.kx .kx-pill:hover{border-color:#111}.kx .kx-pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kx-bar{display:flex;gap:7px;align-items:center;margin:10px 0 12px}.kx-sp{flex:1}
+.kx-grid{position:relative;display:flex;border:1px solid #DDD7D4;border-top:4px solid var(--ink);border-radius:16px 16px 0 0;border-bottom:0;background:#fff;flex:1;overflow:hidden;padding-left:54px}
+.kx-hr{position:absolute;left:8px;font-size:13px;color:var(--mut)}
+.kx-col{flex:1 1 0;min-width:0;border-left:1px solid #EFEBE8;position:relative}.kx-col.loc{border-left:2px solid var(--ink)}
+.kx-hd{height:52px;display:flex;align-items:center;gap:9px;padding:0 10px;border-bottom:1.5px solid var(--ink);font-size:16.5px;font-weight:500;line-height:1.15}.kx-hd small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.kx-av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EFE3DC;color:#6b4d3f;font-size:12.5px;font-weight:600}
+.kx .kx-e{position:absolute;left:3px;right:3px;border-radius:9px;padding:4px 9px;line-height:1.22;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;white-space:nowrap;transition:box-shadow .15s,transform .15s}
+.kx .kx-e:hover,.kx .kx-e.sel{box-shadow:0 0 0 2px var(--ink),0 8px 18px -8px rgba(30,20,30,.45);z-index:3}
+.kx-e small{display:block;font-size:12.5px;color:#5f5963}.kx-e b{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600}.kx-e b i,.kx-dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}.kx-e span{display:block;font-size:14px;color:#3f3a44;overflow:hidden;text-overflow:ellipsis}.kx-e em{font-style:normal;font-size:13px;font-weight:500}
+.kx .kx-e.open{background:repeating-linear-gradient(135deg,#fff 0 6px,#F4F1EE 6px 7px);border:1.5px dashed #8d858f}
+.kx-now{position:absolute;left:54px;right:0;height:2px;background:rgba(197,103,127,.38);pointer-events:none;z-index:4}.kx-now::before{content:"";position:absolute;left:-6px;top:-4px;width:10px;height:10px;border-radius:50%;background:#B4607A}
+/* week */
+.kx-wk{border:1px solid #DDD7D4;border-top:4px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden;display:grid;grid-template-columns:150px repeat(7,1fr);grid-template-rows:74px repeat(6,1fr);flex:1;margin-bottom:20px}
+.kx-wk>*{border-left:1px solid #EFEBE8;border-bottom:1px solid #EFEBE8;padding:9px 11px}
+.kx-wh{font-size:12.5px;letter-spacing:.12em;color:var(--mut)}.kx-wh b{display:block;font:300 27px/1.1 'Fraunces',serif;letter-spacing:0;color:var(--ink)}.kx-wk .td{background:#FBF3E6}
+.kx-wn{display:flex;align-items:center;gap:9px;font-size:16.5px;font-weight:500}
+.kx .kx-wc{border-left:1px solid #EFEBE8;border-bottom:1px solid #EFEBE8;padding:14px 10px;font-size:15px;line-height:1.3}.kx .kx-wc:hover{background:#F6F1EC;box-shadow:inset 0 0 0 2px var(--ink)}
+.kx-bs{display:flex;gap:2px;height:9px;margin-bottom:9px}.kx-bs i{border-radius:3px}.kx-wc b{display:block;font-weight:600;font-size:16px}.kx-wc span{color:var(--mut)}
+/* hover card */
+.kx-pop{position:absolute;z-index:8;width:268px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 0 0 1px rgba(30,20,30,.09),0 24px 46px -16px rgba(30,20,30,.45);pointer-events:none;font-size:15.5px;line-height:1.4}
+.kx-pop h4,.kx-dr h4{margin:0;font:600 19px/1.25 'Jost',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.kx-r{display:flex;justify-content:space-between;gap:14px;padding:4px 0;color:var(--mut)}.kx-r b{color:var(--ink);font-weight:500;text-align:right}
+.kx-st{display:inline-flex;align-items:center;gap:7px;font-weight:500;font-size:15px;margin:3px 0 8px}
+.kx-nt{background:#F7F3EF;border-radius:10px;padding:8px 11px;margin-top:8px;color:#3f3a44}
+.kx-pop u{display:block;text-decoration:none;margin-top:10px;font-weight:500}
+/* drawer */
+.kx-dr{position:absolute;z-index:10;right:0;top:0;bottom:0;width:350px;background:#fff;box-shadow:-24px 0 50px -20px rgba(30,20,30,.35);padding:24px;overflow:auto;font-size:16px;line-height:1.4;animation:kxin .22s ease}
+@keyframes kxin{from{transform:translateX(40px);opacity:0}}@keyframes kxup{from{transform:translateY(50px);opacity:0}}
+.kx-dr h4{font-size:24px}.kx-dr .kx-r{padding:10px 0;border-top:1px solid #EFEBE8}
+.kx .kx-x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F5F1EE;font-size:21px;line-height:1}
+.kx .kx-go{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border-radius:99px;padding:13px;font-size:17px;font-weight:500;margin-top:16px}.kx .kx-go:hover{background:#3a3541}
+.kx .kx-2{display:block;width:100%;text-align:center;border:1px solid #D9D3CF;border-radius:99px;padding:11px;font-size:16px;margin-top:9px}.kx .kx-2:hover{border-color:#111}
+.kx-steps{display:flex;gap:4px;margin:14px 0 16px}.kx-steps i{flex:1;height:5px;border-radius:9px;background:#E9E4E0}.kx-steps i.on{background:var(--ink)}
+.kx .kx-w1{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:10px}.kx button.kx-w1:hover{border-color:#111}.kx-w1 b{display:block;font-weight:600}.kx-w1 span span{color:var(--mut);font-size:15px}.kx-w1 em{font-style:normal;font-weight:500;white-space:nowrap}
+.kx-toast{position:absolute;z-index:12;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-size:16px;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+/* phone */
+.kx-ph{position:relative;width:384px;max-width:100%;height:800px;margin:0 auto;padding:12px;border-radius:58px;background:#0F0E10;box-shadow:0 0 0 2px #B9BABD,0 0 0 4px #E6E7E9,0 50px 70px -36px rgba(50,40,30,.5)}
+.kx-isl{position:absolute;left:50%;top:23px;width:100px;height:28px;margin-left:-50px;border-radius:99px;background:#0F0E10;z-index:15}
+.kx-pscr{position:relative;height:100%;border-radius:46px;overflow:hidden;background:#FCFBFA;display:flex;flex-direction:column}
+.kx-ptime{height:50px;flex:none;padding:15px 30px 0;display:flex;justify-content:space-between;font-size:16px;font-weight:600}
+.kx-ptop{display:flex;align-items:center;gap:10px;padding:4px 18px 10px}.kx-ptop .kx-num{font-size:50px}.kx-ptop small{display:block;font-size:12.5px;letter-spacing:.15em;color:var(--mut)}.kx-ptop strong{font:300 26px/1.1 'Fraunces',serif}.kx-ptop .kx-pill{margin-left:auto;padding:8px 14px}
+.kx-ps{display:flex;padding:0 10px 10px;border-bottom:1.5px solid var(--ink)}
+.kx .kx-ps button{flex:1;text-align:center;font-size:13.5px;padding:6px 0;border-radius:14px;color:var(--mut)}.kx .kx-ps button.on{background:#F3ECE6;color:var(--ink);font-weight:600}.kx-ps .kx-av{width:38px;height:38px;margin:0 auto 4px;font-size:14px}.kx-ps .on .kx-av{background:var(--ink);color:#fff}
+.kx-pl{flex:1;overflow:auto;overscroll-behavior:contain;padding:12px 14px 20px}
+.kx .kx-pe{display:flex;gap:12px;width:100%;margin-bottom:8px;align-items:stretch}.kx-pe>small{width:46px;flex:none;font-size:14px;color:var(--mut);padding-top:9px}.kx-pe>div{flex:1;min-width:0;border-radius:13px;padding:9px 13px;line-height:1.3}.kx-pe b{display:flex;align-items:center;gap:7px;font-weight:600;font-size:17px}.kx-pe b em{margin-left:auto;font-style:normal;font-weight:500;font-size:15px}.kx-pe span{font-size:15px;color:#3f3a44}
+.kx-pe.open>div{background:repeating-linear-gradient(135deg,#fff 0 6px,#F4F1EE 6px 7px);border:1.5px dashed #8d858f}
+.kx-pb{flex:none;display:flex;justify-content:space-around;border-top:1px solid var(--ln);background:#fff;padding:9px 6px 24px}.kx .kx-pb button{font-size:14px;color:var(--mut);padding:7px 10px;border-radius:99px}.kx .kx-pb button.on{color:var(--ink);font-weight:600;background:#F3ECE6}
+.kx-pscr .kx-dr{left:0;top:auto;width:auto;max-height:86%;border-radius:28px 28px 0 0;padding:24px 22px 30px;animation-name:kxup;box-shadow:0 -30px 60px -10px rgba(30,20,30,.4)}
+.kx-pscr .kx-toast{bottom:92px;white-space:normal;width:86%;text-align:center;border-radius:20px;font-size:15px}
+@media(max-width:860px){.kx-fit{overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media(prefers-reduced-motion:reduce){.kx-dr{animation:none}}
+</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},root=$('kx'),scr=$('kxScr'),ph=$('kxP');
+var P='#F3CFC2',B='#C8DAEF',Y='#F1E2A8',G='#C6DFCA',V='#EBD0E2';
+var SV={CF:['Classic full set',90,130,P],HF:['Hybrid full set',120,160,P],VR:['Volume refill',60,85,P],HR:['Hybrid refill',60,75,P],KL:['Korean lash lift',60,110,B],KT:['Lash lift and tint',75,130,B],SB:['Signature brow',45,65,Y],BL:['Brow lamination',60,90,Y],SF:['Signature facial',75,140,G],GF:['Glow facial',60,120,G],PC:['Personal color',120,180,V]};
+var ST=[['Elise W.','EW',0,'HR VR KL CF SB HR VR SB'],['Iris P.','IP',0,'KT SB HR HF KL VR BL'],['Camille R.','CR',0,'HF HR KL BL VR HF'],['Mara L.','ML',1,'SF GF SF SB GF SF SB SB'],['Sofie T.','ST',1,'KL KT SB KL BL KT SB KL'],['Hana Y.','HY',1,'PC HR CF PC CF']];
+var LOC=['Downtown','Westside'],DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],T=3,NOW=225;
+var NM='Mia P.,Olivia C.,Hannah K.,Sophie T.,Emma R.,Chloe N.,Ava L.,Grace L.,Nora S.,Lily H.,Jade M.,Kate W.,Ruby D.,Zoe F.,Sarah M.,Stella T.,Eva O.,Jackie L.,Emily R.,Anna K.,Val B.,Faith N.,Angela G.,Lily L.,Olivia S.,Aida K.,Ginny H.,Lea P.,Sonia A.,Aria T.,Clara V.,Naomi J.,Tessa B.,Julia F.,Maya D.,Rosa E.,Ivy C.,Paige M.,Elena G.,Dana W.,Kira S.,Leah M.,Bella R.,Simone A.,Tara N.,Joy H.'.split(',');
+var NT={L:['Likes a natural C curl, 11 to 13 mm.','Sleeps on her left side. Check that side first.','Sensitive eyes. Use the low-fume glue.','Wants a soft cat eye.'],K:['Lashes point down. Use the medium rod.','Loves a soft lift, not too curly.'],B:['Keep the arch soft.','Prefers a warm brown tint.'],F:['Dry skin in winter. Extra hydration.','No strong scents, please.'],C:['Bringing three outfits to compare.']};
+var SN=['Confirmed','Checked in','In service','Ready to check out','Completed'],SC=['#4F78B0','#2F8A5B','#B4607A','#201D24','#8d8790'];
+var W=[{n:'Nina T.',w:'Any time today',s:'Texted 9:12 AM'},{n:'Priya S.',w:'Afternoon is best',s:'Texted 10:40 AM'},{n:'Beth A.',w:'After 1:00 PM',s:'Booked online'}];
+var days=DN.map(function(_,d){return ST.map(function(s,i){var q=s[3].split(' ');for(var r=0;r<(d+4)%7%q.length;r++)q.push(q.shift());var t=0;return q.map(function(k,j){var v=SV[k],e={t:t,d:v[1],k:k,n:NM[(d*11+i*8+j)%NM.length],i:i,day:d};t+=v[1];e.s=d<T?4:d>T?0:t<=NOW?4:e.t<=NOW?2:0;var g=NT[{KL:'K',KT:'K',SB:'B',BL:'B',SF:'F',GF:'F',PC:'C'}[k]||'L'];e.nt=g[(d+i+j)%g.length];e.v=(d*3+i*5+j*7)%14+2;return e})})});
+var view='day',day=T,loc=-1,who=0,cur=null,mode=null,toast='',tt;
+function tm(m,x){m+=600;var h=Math.floor(m/60);return ((h-1)%12+1)+':'+('0'+m%60).slice(-2)+(x?(h<12?' AM':' PM'):'')}
+function usd(n){return '$'+n.toLocaleString('en-US')}
+function all(d){return [].concat.apply([],days[d])}
+function live(a){return a.filter(function(e){return e.s>=0})}
+function sum(a){return live(a).reduce(function(x,e){return x+SV[e.k][2]},0)}
+function id(e){return e.day+'-'+e.i+'-'+days[e.day][e.i].indexOf(e)}
+function get(x){x=x.split('-');return days[x[0]][x[1]][x[2]]}
+function dot(s){return '<i class="kx-dot" style="background:'+SC[s]+'"></i>'}
+function side(){return '<div class="kx-nav"><div class="kx-logo">CLE<i></i></div>'+['Calendar','Appointments','Waitlist','Clients','Checkout','Payroll','Inbox','AI receptionist','Reports'].map(function(n,i){return '<button type="button" class="'+(i?'':'on')+'" data-a="'+(i==0?'cal':i==2?'wait':'nav')+'" data-x="'+n+'">'+n+'</button>'}).join('')+'</div>'}
+function top(){var a=all(day),l=live(a),o=a.length-l.length,wk=view=='week';if(wk){l=[];days.forEach(function(d,i){l=l.concat(live(all(i)))})}
+ return '<div class="kx-top"><span class="kx-num">'+(wk?'14':14+day)+'</span><div><small>'+(wk?'DEC 14 TO 20':DN[day].toUpperCase()+' · DEC 2026')+'</small><strong>'+(wk?'This week':day==T?'Today':DN[day])+'</strong></div><div class="kx-sum"><b>'+l.length+'</b> appointments'+(wk?'':o?' · <b>'+o+' open</b>':' · <b>Fully booked</b>')+'<br>Services booked <b>'+usd(sum(l))+'</b></div><span class="kx-sp"></span><button type="button" class="kx-pill on" data-a="wait">Waitlist · '+W.length+'</button></div>'}
+function bar(){var h='<div class="kx-bar">'+['day','week'].map(function(v){return '<button type="button" class="kx-pill'+(view==v?' on':'')+'" data-a="view" data-x="'+v+'">'+(v=='day'?'Day':'Week')+'</button>'}).join('');
+ if(view=='day')h+='<button type="button" class="kx-pill" data-a="go" data-x="-1" aria-label="Previous day">‹</button><button type="button" class="kx-pill" data-a="go" data-x="0">Today</button><button type="button" class="kx-pill" data-a="go" data-x="1" aria-label="Next day">›</button>';
+ h+='<span class="kx-sp"></span>'+['All locations','Downtown','Westside'].map(function(n,i){return '<button type="button" class="kx-pill'+(loc==i-1?' on':'')+'" data-a="loc" data-x="'+(i-1)+'">'+n+'</button>'}).join('');return h+'</div>'}
+function shown(){return ST.map(function(s,i){return i}).filter(function(i){return loc<0||ST[i][2]==loc})}
+function dayv(){var K=602/480,h='<div class="kx-grid">',j,pl=-1;for(j=0;j<8;j++)h+='<span class="kx-hr" style="top:'+(54+j*60*K)+'px">'+((j+9)%12+1)+(j<2?' AM':' PM')+'</span>';
+ shown().forEach(function(i){var s=ST[i];h+='<div class="kx-col'+(pl>=0&&pl!=s[2]?' loc':'')+'"><div class="kx-hd"><span class="kx-av">'+s[1]+'</span><span>'+s[0]+'<small>'+LOC[s[2]]+'</small></span></div>';pl=s[2];
+ days[day][i].forEach(function(e){var v=SV[e.k],st='top:'+(54+e.t*K)+'px;height:'+(e.d*K-3)+'px;';
+ if(e.s<0){h+='<button type="button" class="kx-e open" data-e="'+id(e)+'" style="'+st+'"><b>Open spot</b><span>'+tm(e.t)+' to '+tm(e.t+e.d)+'</span></button>';return}
+ h+='<button type="button" class="kx-e'+(cur==e?' sel':'')+'" data-e="'+id(e)+'" style="'+st+'background:'+v[3]+'">'+(e.d>=60?'<small>'+tm(e.t)+' – '+tm(e.t+e.d)+'</small>':'')+'<b>'+dot(e.s)+e.n+'</b><span>'+v[0]+'</span>'+(e.d>=75?'<em style="color:'+(e.s==4?'#625c66':SC[e.s])+'">'+SN[e.s]+'</em>':'')+'</button>'});h+='</div>'});
+ if(day==T)h+='<div class="kx-now" style="top:'+(54+NOW*K)+'px"></div>';return h+'</div>'}
+function weekv(){var h='<div class="kx-wk" style="grid-template-rows:74px repeat('+shown().length+',1fr)"><div class="kx-wh" style="border-left:0">STAFF</div>'+DN.map(function(n,d){return '<div class="kx-wh'+(d==T?' td':'')+'">'+n.slice(0,3).toUpperCase()+'<b>'+(14+d)+'</b></div>'}).join('');
+ shown().forEach(function(i){h+='<div class="kx-wn" style="border-left:0"><span class="kx-av">'+ST[i][1]+'</span>'+ST[i][0]+'</div>';days.forEach(function(D,d){var a=D[i];h+='<button type="button" class="kx-wc'+(d==T?' td':'')+'" data-c="'+d+'-'+i+'"><span class="kx-bs">'+a.map(function(e){return '<i style="flex:'+e.d+';background:'+(e.s<0?'#fff;box-shadow:inset 0 0 0 1px #999':SV[e.k][3])+'"></i>'}).join('')+'</span><b>'+live(a).length+' visits</b><span>'+usd(sum(a))+'</span></button>'})});return h+'</div>'}
+function rows(e){var v=SV[e.k];return '<div class="kx-r"><span>Time</span><b>'+tm(e.t)+' to '+tm(e.t+e.d,1)+'</b></div><div class="kx-r"><span>Service</span><b>'+v[0]+'</b></div><div class="kx-r"><span>With</span><b>'+ST[e.i][0]+'</b></div><div class="kx-r"><span>Price</span><b>'+usd(v[2])+'</b></div>'}
+function drawer(){if(!mode)return '';var h='<div class="kx-dr" role="dialog" aria-label="Details"><button type="button" class="kx-x" data-a="close" aria-label="Close">×</button>',e=cur;
+ if(mode=='wait')return h+'<h4>Waitlist</h4><p style="margin:6px 0 4px">'+(W.length?'These clients want in. Cancel any visit that hasn\'t started, then offer the spot to one of them.':'Everyone on the list has a spot.')+'</p>'+W.map(function(w){return '<div class="kx-w1"><span><b>'+w.n+'</b><span>'+w.w+'</span></span><em>'+w.s+'</em></div>'}).join('')+'</div>';
+ if(e.s<0)return h+'<h4>Open spot</h4><p style="margin:6px 0 4px">'+tm(e.t)+' to '+tm(e.t+e.d,1)+' with '+ST[e.i][0]+'</p>'+(W.length?'<p style="margin:14px 0 0;font-weight:500">Who should get it?</p>'+W.map(function(w,i){return '<button type="button" class="kx-w1" data-a="fill" data-x="'+i+'"><span><b>'+w.n+'</b><span>'+w.w+'</span></span><em>Offer</em></button>'}).join(''):'<p>The waitlist is empty.</p>')+'<button type="button" class="kx-2" data-a="undo">Put '+e.n+' back</button></div>';
+ h+='<h4>'+e.n+'</h4><div class="kx-st">'+dot(e.s)+SN[e.s]+'</div><div class="kx-steps">'+SN.map(function(_,i){return '<i class="'+(i<=e.s?'on':'')+'"></i>'}).join('')+'</div>'+rows(e)+'<div class="kx-r"><span>Visits so far</span><b>'+e.v+'</b></div><div class="kx-nt">'+e.nt+'</div>';
+ if(e.s<4&&day==T||e.s<4&&e.s>0)h+='<button type="button" class="kx-go" data-a="next">'+['Check in','Start service','Finish service','Take payment · '+usd(SV[e.k][2])][e.s]+'</button>';
+ if(e.s==0)h+='<button type="button" class="kx-2" data-a="cancel">Cancel this visit</button>';if(e.s==4)h+='<p style="text-align:center;margin:16px 0 0;font-weight:500">Paid '+usd(SV[e.k][2])+'</p>';return h+'</div>'}
+function phone(){var a=days[day][who];return '<div class="kx-ptime"><span>1:45</span><span>5G</span></div><div class="kx-ptop"><span class="kx-num">'+(14+day)+'</span><div><small>'+DN[day].slice(0,3).toUpperCase()+' · DEC 2026</small><strong>'+(day==T?'Today':DN[day])+'</strong></div><button type="button" class="kx-pill" data-a="go" data-x="-1" aria-label="Previous day">‹</button><button type="button" class="kx-pill" style="margin-left:0" data-a="go" data-x="1" aria-label="Next day">›</button></div><div class="kx-ps">'+ST.map(function(s,i){return '<button type="button" class="'+(who==i?'on':'')+'" data-a="who" data-x="'+i+'"><span class="kx-av">'+s[1]+'</span>'+s[0].split(' ')[0]+'</button>'}).join('')+'</div><div class="kx-pl">'+a.map(function(e){var v=SV[e.k];return e.s<0?'<button type="button" class="kx-pe open" data-e="'+id(e)+'"><small>'+tm(e.t)+'</small><div><b>Open spot</b><span>Tap to fill it from the waitlist</span></div></button>':'<button type="button" class="kx-pe" data-e="'+id(e)+'"><small>'+tm(e.t)+'</small><div style="background:'+v[3]+'"><b>'+dot(e.s)+e.n+'<em>'+usd(v[2])+'</em></b><span>'+v[0]+' · '+SN[e.s]+'</span></div></button>'}).join('')+'</div><div class="kx-pb">'+['Calendar','Waitlist','Clients','Checkout'].map(function(n,i){return '<button type="button" class="'+(i?'':'on')+'" data-a="'+(i==0?'cal':i==1?'wait':'nav')+'" data-x="'+n+'">'+n+'</button>'}).join('')+'</div>'}
+function draw(){var p=view=='phone',H=p?ph:scr,old=H.querySelector('.kx-pl'),sc=old?old.scrollTop:0,had=H.querySelector('.kx-dr');$('kxFit').hidden=p;$('kxPh').hidden=!p;
+ H.innerHTML=(p?phone():side()+'<div class="kx-main">'+top()+bar()+(view=='week'?weekv():dayv())+'</div>')+drawer()+(toast?'<div class="kx-toast" role="status">'+toast+'</div>':'');
+ if(had&&H.querySelector('.kx-dr'))H.querySelector('.kx-dr').style.animation='none';if(p)H.querySelector('.kx-pl').scrollTop=sc;
+ root.querySelectorAll('.kx-tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v==view)});fit()}
+function fit(){var f=$('kxFit');if(f.hidden)return;var w=root.clientWidth,z=Math.min(1,(w-8)/1248),m=innerWidth<=860?.62:0;z=Math.max(z,m);$('kxTab').style.transform='translate('+(m?4:Math.max(4,(w-1248*z)/2))+'px,4px) scale('+z+')';f.style.height=(872*z+(m?40:60))+'px';fit.z=z}
+function say(t){toast=t;clearTimeout(tt);tt=setTimeout(function(){toast='';var x=root.querySelector('.kx-toast');x&&x.remove()},3200)}
+function hide(){var p=scr.querySelector('.kx-pop');p&&p.remove()}
+function pop(b){hide();if(mode||view=='phone')return;var h;if(b.dataset.e){var e=get(b.dataset.e);h=e.s<0?'<h4>Open spot</h4><div class="kx-r"><span>Time</span><b>'+tm(e.t)+' to '+tm(e.t+e.d,1)+'</b></div><u>Click to fill it from the waitlist</u>':'<h4>'+e.n+'</h4><div class="kx-st">'+dot(e.s)+SN[e.s]+'</div>'+rows(e)+'<div class="kx-nt">'+e.nt+'</div><u>Click to open</u>'}
+ else{var c=b.dataset.c.split('-'),a=days[c[0]][c[1]];h='<h4>'+ST[c[1]][0]+', '+DN[c[0]]+'</h4>'+a.map(function(e){return '<div class="kx-r"><span>'+tm(e.t)+'</span><b>'+(e.s<0?'Open spot':e.n+' · '+SV[e.k][0])+'</b></div>'}).join('')+'<u>Click to open this day</u>'}
+ var d=document.createElement('div');d.className='kx-pop';d.innerHTML=h;if(b.dataset.c)d.style.width='330px';scr.appendChild(d);var z=fit.z,r=b.getBoundingClientRect(),s=scr.getBoundingClientRect(),x=(r.right-s.left)/z+10,y=(r.top-s.top)/z-6;if(x+d.offsetWidth>1190)x=(r.left-s.left)/z-d.offsetWidth-10;d.style.left=x+'px';d.style.top=Math.max(10,Math.min(y,814-d.offsetHeight))+'px'}
+scr.addEventListener('mouseover',function(ev){var b=ev.target.closest('[data-e],[data-c]');if(b){if(pop.b!=b){pop.b=b;pop(b)}}else{pop.b=null;hide()}});scr.addEventListener('mouseleave',function(){pop.b=null;hide()});
+scr.addEventListener('focusin',function(ev){var b=ev.target.closest('[data-e],[data-c]');if(b&&b.matches(':focus-visible'))pop(b)});
+root.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b){if(mode&&!ev.target.closest('.kx-dr')&&ev.target.closest('.kx-scr,.kx-pscr')){mode=cur=null;draw()}return}
+ var a=b.dataset.a,x=b.dataset.x,e=cur;pop.b=null;
+ if(b.dataset.v){view=b.dataset.v;mode=cur=null}
+ else if(b.dataset.e){cur=get(b.dataset.e);mode='e'}
+ else if(b.dataset.c){x=b.dataset.c.split('-');day=+x[0];view='day';mode=cur=null}
+ else if(a=='close'||a=='cal')mode=cur=null;
+ else if(a=='view'){view=x;mode=cur=null}
+ else if(a=='go'){day=x=='0'?T:(day+ +x+7)%7;mode=cur=null}
+ else if(a=='loc'){loc=+x;mode=cur=null}
+ else if(a=='who'){who=+x;mode=cur=null}
+ else if(a=='wait'){mode='wait';cur=null}
+ else if(a=='nav')say(x+' is in the full app. This demo shows the calendar.');
+ else if(a=='next'){e.s++;say(e.s==4?'Paid '+usd(SV[e.k][2])+'. '+e.n+' is checked out.':e.n+': '+SN[e.s].toLowerCase())}
+ else if(a=='cancel'){e.s=-1;say('Canceled. Now fill the spot from the waitlist.')}
+ else if(a=='undo'){e.s=0;say(e.n+' is back on the calendar.')}
+ else if(a=='fill'){var w=W.splice(+x,1)[0];e.n=w.n;e.s=0;e.v=1;e.nt='From the waitlist. '+w.w+'.';say(w.n+' got the spot. The day is full again.')}
+ draw();if(b.dataset.e||a=='wait'){var c=root.querySelector('.kx-dr .kx-x');c&&c.focus({preventScroll:true})}});
+document.addEventListener('keydown',function(ev){if(ev.key=='Escape'&&mode){mode=cur=null;draw()}});
+new ResizeObserver(fit).observe(root);if(innerWidth<=860)view='phone';draw();
+})();
+</script></section>
 
 <style id="ixs">
 html body section.lux.lux,html body section.love.love,html body section.gal.gal,html body section.hero.hero{display:none!important}
@@ -1460,21 +1612,54 @@ go('calendar');
 
 <!-- PAYROLL IPAD -->
 <section class="fs g" id="payroll" aria-label="Payroll">
-  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Schedules, time clock and payroll</span><h2 class="up">The pay sheet, done</h2><p>Hours from the time clock, commission and tips from checkout. Review, export to Excel and send pay stubs.</p></div>
-  <div class="ipd"><div class="s">
-    <nav><span class="lg" data-v="3"><span class="st"><b>CLE<span class="bo" aria-hidden="true">O</span></b><small>BOOKING</small></span><span class="one"><b>CLE<span class="bo" aria-hidden="true">O</span></b><i></i><span>BOOKING</span></span></span><span>Calendar</span><span>Sales &amp; checkout</span><span>Time clock</span><span class="on">Payroll</span><span>Staff</span><span>Reports</span></nav>
-    <main>
-      <div class="h"><div><h5>Pay sheet</h5><small>Dec 1 – 14, 2026 · Maison Lash &amp; Skin</small></div><div class="bts"><span>Export Excel</span><span class="k">Send pay stubs</span></div></div>
-      <div class="kp"><div><span>Total payroll</span><b>$6,914</b></div><div><span>Commission</span><b>$6,110</b></div><div><span>Tips</span><b>$804</b></div><div><span>Hours</span><b>161</b></div></div>
-      <table><thead><tr><th>Artist</th><th>Hours</th><th>Services</th><th>Commission</th><th>Tips</th><th>Total</th><th></th></tr></thead>
-      <tbody><tr><td><span class="av">P</span>Camille R.</td><td>38.5</td><td>$3,040</td><td>$1,520</td><td>$212</td><td><b>$1,732</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">D</span>Hailey J.</td><td>32.0</td><td>$2,360</td><td>$1,180</td><td>$164</td><td><b>$1,344</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">M</span>Serena K.</td><td>36.0</td><td>$2,920</td><td>$1,460</td><td>$190</td><td><b>$1,650</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">S</span>Vivian L.</td><td>30.0</td><td>$2,180</td><td>$1,090</td><td>$142</td><td><b>$1,232</b></td><td><span class="ok">Ready</span></td></tr>
-      <tr><td><span class="av">J</span>Margot S.</td><td>24.5</td><td>$1,720</td><td>$860</td><td>$96</td><td><b>$956</b></td><td><span class="ok">Ready</span></td></tr></tbody>
-      <tfoot><tr><td>Total</td><td>161</td><td>$12,220</td><td>$6,110</td><td>$804</td><td>$6,914</td><td></td></tr></tfoot></table>
-    </main></div></div>
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Schedules, time clock and payroll</span><h2 class="up">The pay sheet, done</h2><p>Hours from the time clock, commission and tips from checkout. Click anyone to see how their pay adds up.</p></div>
+  <div class="kx kp-x" id="kp">
+    <div class="kx-fit" id="kpFit"><div class="kx-tab" id="kpTab"><i class="kx-cam"></i><div class="kx-scr" id="kpScr"></div></div></div>
+    <div class="kx-ph" id="kpPh" hidden><i class="kx-isl"></i><div class="kx-pscr" id="kpP"></div></div>
+    <p class="kx-note">Live demo with sample staff. Nothing here is saved.</p>
+  </div>
   <div class="cta"><a class="btn k" href="#tools">See every tool</a></div>
+<style>
+.kp-x{max-width:1280px;margin:0 auto;padding:0 12px;text-align:left}
+.kp-x .kx-main{padding:26px 30px 0}
+.kp-h{display:flex;align-items:center;gap:10px}.kp-h strong{font:300 44px/1.05 'Fraunces',serif;letter-spacing:-.02em}.kp-h small{display:block;font-size:17px;color:var(--mut);margin-top:3px}
+.kx .kp-h .kx-pill{padding:12px 21px;font-size:17px}
+.kp-t{display:flex;align-items:flex-end;gap:36px;margin:28px 0 24px}.kp-t>div:first-child b{display:block;font:300 66px/1 'Fraunces',serif;letter-spacing:-.03em}.kp-t span{font-size:16.5px;color:var(--mut)}
+.kp-s{flex:1;padding-bottom:4px}.kp-s>i{display:flex;gap:3px;height:16px;margin-bottom:11px}.kp-s i i{border-radius:5px;display:block}.kp-s p{margin:0;display:flex;gap:28px;font-size:17px;color:var(--mut)}.kp-s p b{color:var(--ink);font-weight:600}.kp-s u{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+.kp-g{display:grid;grid-template-columns:2.1fr .8fr 1fr 1.15fr .8fr 1fr 1.05fr;align-items:center;gap:0 10px;font-size:18px}
+.kp-g>span{text-align:right}.kp-g>span:first-child{text-align:left}.kp-g>span:last-child{text-align:right}
+.kp-hd{font-size:15px;color:var(--mut);padding:0 14px 11px;border-bottom:1.5px solid var(--ink)}
+.kx button.kp-r{display:grid;grid-template-columns:2.1fr .8fr 1fr 1.15fr .8fr 1fr 1.05fr;align-items:center;gap:0 10px;font-size:18px;width:100%;padding:12px 14px;border-bottom:1px solid #EFEBE8;border-radius:0}.kx button.kp-r:hover,.kx button.kp-r.sel{background:#F6F1EC}
+.kp-n{display:flex;align-items:center;gap:13px;font-weight:500}.kp-n .kx-av{width:42px;height:42px;font-size:15px}
+.kp-ft{padding:17px 14px;font-weight:600}
+.kp-b{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;border-radius:99px;padding:5px 13px;background:#F3ECE6}.kp-b.ok{background:#DDEEDF}.kp-b.st{background:var(--ink);color:#fff}
+.kp-big{font:300 46px/1 'Fraunces',serif;margin:14px 0 16px}
+.kp-x .kx-pscr .kp-pt{padding:8px 20px 16px;border-bottom:1.5px solid var(--ink)}.kp-pt strong{font:300 50px/1.1 'Fraunces',serif;display:block}.kp-pt span{color:var(--mut);font-size:16px}
+.kx .kp-pr{display:flex;width:100%;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid #EFEBE8;font-size:17px}.kp-pr b{font-weight:600;display:block}.kp-pr small{font-size:15px;color:var(--mut)}.kp-pr em{margin-left:auto;font-style:normal;text-align:right;font-weight:600}.kp-pr em small{display:block;font-weight:400}
+</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},root=$('kp'),scr=$('kpScr'),ph=$('kpP');
+var S=[['Camille R.','CR',38.5,3040,212],['Elise W.','EW',32,2360,164],['Iris P.','IP',36,2920,190],['Mara L.','ML',30,2180,142],['Sofie T.','ST',24.5,1720,96]].map(function(a){return {n:a[0],a:a[1],h:a[2],s:a[3],t:a[4],c:a[3]/2,st:0}});
+var LB=['Ready','Approved','Stub sent'],CL=['','ok','st'],cur=null,toast='',tt,z=1,small=false;
+function u(n){return '$'+n.toLocaleString('en-US')}
+function sum(k){return S.reduce(function(x,e){return x+e[k]},0)}
+function badge(e){return '<span class="kp-b '+CL[e.st]+'">'+LB[e.st]+'</span>'}
+function r(a,b){return '<div class="kx-r"><span>'+a+'</span><b>'+b+'</b></div>'}
+function drawer(){var e=cur;if(!e)return '';return '<div class="kx-dr" role="dialog" aria-label="Pay details"><button type="button" class="kx-x" data-a="close" aria-label="Close">×</button><h4>'+e.n+'</h4><div class="kp-big">'+u(e.c+e.t)+'</div>'+r('Services sold',u(e.s))+r('Commission at 50%',u(e.c))+r('Tips from checkout',u(e.t))+r('Hours on the clock',e.h.toFixed(1))+'<div class="kx-nt">'+u(e.c)+' commission + '+u(e.t)+' tips = '+u(e.c+e.t)+'</div>'+(e.st==0?'<button type="button" class="kx-go" data-a="ok">Approve</button>':e.st==1?'<button type="button" class="kx-go" data-a="one">Send pay stub</button><button type="button" class="kx-2" data-a="un">Undo approval</button>':'<p style="text-align:center;font-weight:500;margin:18px 0 0">Pay stub sent</p>')+'</div>'}
+function acts(){return '<button type="button" class="kx-pill" data-a="xls">Export to Excel</button><button type="button" class="kx-pill on" data-a="all">Send pay stubs</button>'}
+function tab(){var c=sum('c'),t=sum('t');return '<div class="kx-nav"><div class="kx-logo">CLE<i></i></div>'+['Calendar','Appointments','Waitlist','Clients','Checkout','Time clock','Payroll','Staff','Reports'].map(function(n){return '<button type="button" class="'+(n=='Payroll'?'on':'')+'" data-a="'+(n=='Payroll'?'close':'nav')+'" data-x="'+n+'">'+n+'</button>'}).join('')+'</div><div class="kx-main"><div class="kp-h"><div><strong>Pay sheet</strong><small>December 1 to 14, 2026</small></div><span class="kx-sp"></span>'+acts()+'</div><div class="kp-t"><div><span>Total payroll</span><b>'+u(c+t)+'</b></div><div class="kp-s"><i><i style="flex:'+c+';background:#F3CFC2"></i><i style="flex:'+t+';background:#C6DFCA"></i></i><p><span><u style="background:#EDB9A7"></u>Commission <b>'+u(c)+'</b></span><span><u style="background:#9CCBA5"></u>Tips <b>'+u(t)+'</b></span><span>Hours <b>'+sum('h')+'</b></span></p></div></div><div class="kp-g kp-hd"><span>Artist</span><span>Hours</span><span>Services</span><span>Commission</span><span>Tips</span><span>Total</span><span>Status</span></div>'+S.map(function(e,i){return '<button type="button" class="kp-g kp-r'+(cur==e?' sel':'')+'" data-i="'+i+'"><span class="kp-n"><span class="kx-av">'+e.a+'</span>'+e.n+'</span><span>'+e.h.toFixed(1)+'</span><span>'+u(e.s)+'</span><span>'+u(e.c)+'</span><span>'+u(e.t)+'</span><span style="font-weight:600">'+u(e.c+e.t)+'</span><span>'+badge(e)+'</span></button>'}).join('')+'<div class="kp-g kp-ft"><span>Total</span><span>'+sum('h')+'</span><span>'+u(sum('s'))+'</span><span>'+u(c)+'</span><span>'+u(t)+'</span><span>'+u(c+t)+'</span><span></span></div></div>'}
+function pho(){return '<div class="kx-ptime"><span>1:45</span><span>5G</span></div><div class="kp-pt"><span>Pay sheet, Dec 1 to 14</span><strong>'+u(sum('c')+sum('t'))+'</strong><span>'+u(sum('c'))+' commission, '+u(sum('t'))+' tips</span></div><div class="kx-pl">'+S.map(function(e,i){return '<button type="button" class="kp-pr" data-i="'+i+'"><span class="kx-av" style="width:42px;height:42px">'+e.a+'</span><span><b>'+e.n+'</b><small>'+e.h.toFixed(1)+' hours</small></span><em>'+u(e.c+e.t)+'<small>'+LB[e.st]+'</small></em></button>'}).join('')+'<button type="button" class="kx-go" data-a="all">Send pay stubs</button><button type="button" class="kx-2" data-a="xls">Export to Excel</button></div>'}
+function draw(){small=innerWidth<=860;var H=small?ph:scr,had=H.querySelector('.kx-dr');$('kpFit').hidden=small;$('kpPh').hidden=!small;H.innerHTML=(small?pho():tab())+drawer()+(toast?'<div class="kx-toast" role="status">'+toast+'</div>':'');if(had&&cur)H.querySelector('.kx-dr').style.animation='none';fit()}
+function fit(){if((innerWidth<=860)!=small)return draw();var w=root.clientWidth-24;if(small||w<=0)return;z=Math.min(1,(w-8)/1248);$('kpTab').style.transform='translate('+Math.max(4,(w-1248*z)/2)+'px,4px) scale('+z+')';$('kpFit').style.height=(872*z+60)+'px'}
+function say(t){toast=t;clearTimeout(tt);tt=setTimeout(function(){toast='';var x=root.querySelector('.kx-toast');x&&x.remove()},3200)}
+root.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b){if(cur&&!ev.target.closest('.kx-dr')&&ev.target.closest('.kx-scr,.kx-pscr')){cur=null;draw()}return}
+ var a=b.dataset.a;if(b.dataset.i)cur=S[+b.dataset.i];else if(a=='close')cur=null;else if(a=='nav')say(b.dataset.x+' is in the full app. This demo shows payroll.');else if(a=='xls')say('In the full app, this downloads an Excel file.');else if(a=='ok'){cur.st=1;say(cur.n+' is approved.')}else if(a=='un')cur.st=0;else if(a=='one'){cur.st=2;say('Pay stub sent to '+cur.n)}else if(a=='all'){S.forEach(function(e){e.st=2});cur=null;say('5 pay stubs sent.')}
+ draw();if(b.dataset.i)root.querySelector('.kx-dr .kx-x').focus({preventScroll:true})});
+document.addEventListener('keydown',function(ev){if(ev.key=='Escape'&&cur){cur=null;draw()}});
+new ResizeObserver(fit).observe(root);draw();
+})();
+</script>
 </section><style>
 .qz{background:#fff;padding:clamp(56px,8vw,104px) max(5vw,20px)}
 .qz-in{position:relative;max-width:1180px;margin:0 auto;min-height:600px}
