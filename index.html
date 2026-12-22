@@ -698,7 +698,7 @@ header.slim nav{display:none}
 @media(max-width:760px){.bnr{height:auto;background:#EEEEEE}.bnr img{position:relative;height:64vw;object-position:80% center}.bnr .tx{padding:28px 20px 40px;align-items:center;text-align:center}.bnr p{margin:0 auto 10px}.bnr .bt{justify-content:center}}
 </style>
 <section class="ix" id="intro" aria-label="Cleo Booking">
-<div class="kx hx" id="hx" role="group" aria-label="Live demo of the Cleo Booking calendar"><div class="kx-fit" id="hxFit"><div class="kx-tab" id="hxTab"><div class="kx-scr" id="hxScr"></div></div></div><div id="hxPh" hidden><div id="hxP"></div></div><a class="hx-go" href="#booking" aria-label="See how booking works"></a></div><script>(function(){function f(){var x=document.getElementById("intro");if(x)document.documentElement.style.setProperty("--ixh",Math.round(x.getBoundingClientRect().top+scrollY)+"px")}addEventListener("load",f);addEventListener("resize",f);document.addEventListener("click",function(){setTimeout(f,350)})})()</script>
+<div class="kx hx" id="hx" role="group" aria-label="The Cleo Booking calendar"><div class="pln" data-pln="hero"></div><div class="kx-fit" id="hxFit"><div class="kx-tab" id="hxTab"><div class="kx-scr" id="hxScr"></div></div></div><div id="hxPh" hidden><div id="hxP"></div></div><a class="hx-go" href="#booking" aria-label="See how booking works"></a></div><script>(function(){function f(){var x=document.getElementById("intro");if(x)document.documentElement.style.setProperty("--ixh",Math.round(x.getBoundingClientRect().top+scrollY)+"px")}addEventListener("load",f);addEventListener("resize",f);document.addEventListener("click",function(){setTimeout(f,350)})})()</script>
   <div class="ix-bub" aria-hidden="true"><i style="left:4%;top:18%;--s:64px;--d:0s"></i><i style="left:44%;top:8%;--s:22px;--d:-2s"></i><i style="left:38%;top:78%;--s:40px;--d:-4s"></i><i style="left:94%;top:70%;--s:30px;--d:-1s"></i><i style="left:90%;top:6%;--s:18px;--d:-3s"></i></div>
   <div class="ix-w">
     <div class="ix-t">
@@ -1014,7 +1014,7 @@ return {ic:ic,side:side,keep:keep}})();
 /* hero: true runs the copy on the tablet in the top photo, which scrolls by itself */
 function cleoCal(hero){
 var $=function(i){return document.getElementById(hero?i.replace('kx','hx'):i)},root=$('kx'),scr=$('kxScr'),ph=$('kxP');
-var P='#F2DDD2',O=P,M=P,L='#E4DDE6',B='#D7E0E6',Y='#F0E5CB',G='#DCE5D8',V=L;
+var P='#EDC9BC',O=P,M=P,L='#D5CDEA',B='#C7D7EC',Y='#EEDDA3',G='#C5DBC4',V=L;
 var SV={CF:['Classic full set',90,130,P],CR:['Classic refill',60,65,P],DS:['Design full set',105,185,O],TH:['Lash bath',45,30,L],HF:['Hybrid full set',120,160,O],VR:['Volume refill',60,85,M],HR:['Hybrid refill',60,75,O],KL:['Korean lash lift',60,110,B],KT:['Lash lift and tint',75,130,B],SB:['Signature brow',45,65,Y],BL:['Brow lamination',60,90,Y],SF:['Signature facial',75,140,G],GF:['Glow facial',60,120,G],PC:['Personal color',120,180,V]};
 var ST=[['Elise W.','EW',0],['Iris P.','IP',0],['Camille R.','CR',0],['Noa S.','NS',0],['Mara L.','ML',1],['Sofie T.','ST',1],['Hana Y.','HY',1]];
 /* the sample day: start (minutes after 9:00), length, service or #blocked, client, status, marks (n new, m member, r repeating, s star, f form due, d deposit due, u to confirm) */
@@ -1123,7 +1123,7 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('button');if(
  draw();
  if(b.dataset.e||a=='wait'){var c=root.querySelector('.kx-dr .kx-x');c&&c.focus({preventScroll:true})}});
 document.addEventListener('keydown',function(ev){if(ev.key=='Escape'&&mode){mode=cur=null;draw()}});
-new ResizeObserver(fit).observe(root);if(hero&&matchMedia('(max-width:860px)').matches)loc=1;draw();if(hero)run();
+new ResizeObserver(fit).observe(root);draw();if(hero){off=true;run()}
 
 /* ---- tablet in the top photo ---- */
 /* the screen inside each photo, in photo pixels: photo width, height, then left, top, width, height */
@@ -1146,7 +1146,7 @@ function run(){var t0=0;
  scr.addEventListener('dragstart',function(ev){ev.preventDefault()});
  scr.addEventListener('click',function(ev){if(moved){moved=false;ev.stopPropagation()}},true);
  (function step(t){requestAnimationFrame(step);var dt=Math.min(50,t-t0||0);t0=t;var g=scr.querySelector('.kx-grid');
-  if(!g||off||mode||!seen||drag||t-last<4000||toast)return;if(last>0){last=-1e9;hide()}
+  if(off||!g||mode||!seen||drag||t-last<4000||toast)return;if(last>0){last=-1e9;hide()}
   if(hold>0){hold-=dt;return}var m=g.scrollHeight-g.clientHeight;pos+=dir*dt*.028;if(pos>=m||pos<=0){pos=pos<=0?0:m;dir=-dir;hold=1600}g.scrollTop=pos})(0)}
 }
 cleoCal();if(document.getElementById('hx'))cleoCal(true);
@@ -1669,7 +1669,7 @@ go('calendar');
 <div class="ftabs" id="ftabs"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">See it work</span><h2 class="up">Pick a feature</h2><div role="tablist" aria-label="Features"><button role="tab" data-f="booking" class="on" aria-selected="true">Online booking</button><button role="tab" data-f="checkout" aria-selected="false">Checkout</button><button role="tab" data-f="receptionist" aria-selected="false">AI receptionist</button><button role="tab" data-f="payroll" aria-selected="false">Payroll</button></div></div>
 <!-- BOOK ONLINE -->
 <section class="fs w" id="booking" aria-label="Online booking">
-  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Online booking · What your clients see</span><h2 class="up">Booked online, on their phone or desktop</h2><p>Your own booking page with deposits, policies and add-ons. Clients pick a service, an artist and a time in under a minute.</p></div>
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Online booking · What you see</span><h2 class="up">Every booking lands on your calendar</h2><p>Clients book on your own page, with deposits, policies and add-ons. Each visit shows up on your calendar, and the front desk sees who is next.</p></div>
   <div class="bk-tabs" role="group" aria-label="Show booking on"><button data-v="both" class="on">Both</button><button data-v="phone">Phone</button><button data-v="desktop">Desktop</button></div>
   <div class="bk-stage" id="bkst" data-v="both">
     <div class="lap"><div class="bar"><i></i><i></i><i></i><span>book.maisonlash.com</span></div>
@@ -1684,56 +1684,7 @@ go('calendar');
       <div class="bd"><b>Book a visit 💅</b><div class="sv"><span>Volume full set</span><span>$180</span></div><div class="dy"><span>Tue 15</span><span>Wed 16</span><span class="on">Thu 17</span><span>Fri 18</span></div><div class="tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span>3:30</span><span>5:00</span></div><div class="sv" style="border-color:#e3e3e3"><span>Artist · Camille R.</span><span>›</span></div><div class="sv" style="border-color:#e3e3e3"><span>+ Lash bath</span><span>$15</span></div><span style="font-size:10px;color:#777">$50 deposit · free to cancel 24 hrs before</span><div class="go">Confirm · $50 deposit</div></div></div></div>
   </div>
   <div class="bk-notes"><div><b>Deposits</b>Hold the spot with a card, set per service.</div><div><b>Policies</b>Cancellation rules shown before they book.</div><div><b>Waitlist</b>Full day? Clients join the waitlist in one tap.</div><div><b>Your domain</b>Use your own web address and logo.</div></div>
-  <div class="bk2" aria-hidden="true">
-    <div class="bk2-web">
-      <div class="bk2-bar"><i></i><i></i><i></i><span>book.maisonlash.com</span></div>
-      <div class="bk2-hd"><div class="bk2-brand"><b>MAISON</b><small>Lash &amp; Skin</small></div><div class="bk2-steps"><span class="dn">Service</span><span class="on">Time</span><span>Confirm</span></div><div class="bk2-loc"><span class="on">Downtown</span><span>Westside</span></div></div>
-      <div class="bk2-body">
-        <div class="bk2-col">
-          <h6>Choose a service</h6>
-          <div class="bk2-sv on"><i style="--c:#E3BFAE"></i><span>Volume full set<small>2 hr</small></span><b>$180</b></div>
-          <div class="bk2-sv"><i style="--c:#E3BFAE"></i><span>Lash fill<small>1 hr</small></span><b>$75</b></div>
-          <div class="bk2-sv"><i style="--c:#B4C5D0"></i><span>Lash lift &amp; tint<small>1 hr</small></span><b>$95</b></div>
-          <div class="bk2-sv"><i style="--c:#B9CBB3"></i><span>Signature facial<small>75 min</small></span><b>$130</b></div>
-          <h6 class="mt">Add-ons</h6>
-          <div class="bk2-ad"><span class="on">✓ Lash bath +$15</span><span>Brow tint +$35</span></div>
-        </div>
-        <div class="bk2-col">
-          <div class="bk2-mo"><strong>17</strong><span><small>Thursday · Dec 2026</small>Pick a time</span></div>
-          <div class="bk2-cal"><em>M</em><em>T</em><em>W</em><em>T</em><em>F</em><em>S</em><em>S</em><span class="x">14</span><span>15</span><span>16</span><span class="on">17</span><span>18</span><span>19</span><span class="x">20</span></div>
-          <div class="bk2-tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span class="x">3:30</span><span>5:00</span></div>
-          <h6 class="mt">Artist</h6>
-          <div class="bk2-art"><span class="on"><i style="--c:#F2DDD2">C</i>Camille</span><span><i style="--c:#EFEFEF">H</i>Hailey</span><span><i style="--c:#EFEFEF">S</i>Serena</span><span><i style="--c:#F1F1F1">+</i>Any</span></div>
-          <div class="bk2-wl"><span>Want an earlier time?<small>We text you when a spot opens</small></span><b>Join waitlist</b></div>
-        </div>
-        <div class="bk2-sum">
-          <h6>Your visit</h6>
-          <div class="bk2-when"><b>Thu, Dec 17</b><span>11:00 AM · with Camille</span></div>
-          <div class="r"><span>Volume full set</span><span>$180</span></div>
-          <div class="r"><span>Lash bath</span><span>$15</span></div>
-          <div class="r t"><b>Deposit today</b><b>$50</b></div>
-          <div class="bk2-go">Confirm booking</div>
-          <p>Free to cancel up to 24 hours before.</p>
-          <p class="pw">Powered by Cleo Booking</p>
-        </div>
-      </div>
-    </div>
-    <div class="bk2-ph"><div class="bk2-scr">
-      <div class="bk2-nt"></div>
-      <div class="bk2-pt"><b>MAISON</b><small>Lash &amp; Skin</small></div>
-      <div class="bk2-pb">
-        <h5>Book a visit</h5>
-        <div class="bk2-sv on"><i style="--c:#E3BFAE"></i><span>Volume full set<small>2 hr · + lash bath</small></span><b>$195</b></div>
-        <div class="bk2-mo sm"><strong>17</strong><span><small>Thu · Dec</small>Pick a time</span></div>
-        <div class="bk2-dy"><span><small>Tue</small>15</span><span><small>Wed</small>16</span><span class="on"><small>Thu</small>17</span><span><small>Fri</small>18</span><span><small>Sat</small>19</span></div>
-        <div class="bk2-tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span class="x">3:30</span><span>5:00</span></div>
-        <h6>Artist</h6>
-        <div class="bk2-art sm"><span class="on"><i style="--c:#F2DDD2">C</i>Camille</span><span><i style="--c:#EFEFEF">H</i>Hailey</span><span><i style="--c:#EFEFEF">S</i>Serena</span><span><i style="--c:#F1F1F1">+</i>Any</span></div>
-        <div class="bk2-note">$50 deposit · free to cancel 24 hrs before</div>
-        <div class="bk2-go">Confirm · $50 deposit</div>
-      </div>
-    </div></div>
-  </div>
+  <div class="pln pln-big" data-pln="big"></div>
   <div class="bk2-notes"><div><i style="--c:#111"></i><b>Deposits</b>Hold the spot with a card, set per service.</div><div><i style="--c:#111"></i><b>Policies</b>Cancellation rules shown before they book.</div><div><i style="--c:#111"></i><b>Waitlist</b>Full day? Clients join in one tap.</div><div><i style="--c:#111"></i><b>Your domain</b>Your own web address and logo.</div></div>
   <div class="cta"><a class="btn k" href="booking.html">Try the booking page</a></div>
 </section>
@@ -2224,7 +2175,7 @@ new ResizeObserver(fit).observe(root);draw();
   <p class="wk-ld">30 days free. No card, no contract, and we'll help bring your data over.</p>
   <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center"><a class="wk-b" href="https://app.cleobooking.com/sign-up">Start free for 30 days</a><a class="wk-l" href="#intro">See the calendar</a></div>
   <ul class="go-l"><li>Every tool included from day one</li><li>We import your clients, memberships and gift cards</li><li>Run both apps until you're sure</li></ul>
-</div><div class="go-v"><img src="assets/cal-tablet.jpg" alt="The Cleo Booking calendar on a tablet" loading="lazy" width="1400" height="1037"></div></div></section>
+</div><div class="go-v"><div class="pln" data-pln="tab"></div></div></div></section>
 
 
 <style>
@@ -4092,6 +4043,78 @@ html body #booking#booking .bk2-ph{right:0!important}
 }
 @media(min-width:1700px){html body .ix .ix-w{padding-left:9vw!important}html body .ix .ix-w .ix-p{max-width:560px!important}}
 </style>
+<style id="pln-css">
+/* Dec 22: the planner calendar, used on the top tablet, in Online booking and on the last tablet */
+.pln{position:relative;width:100%;aspect-ratio:var(--w)/var(--h)}
+.pln-c{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.pln-s{position:absolute;left:0;top:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);transform-origin:0 0;display:flex;background:#F0EFF0;color:#222026;font:400 13px/1.25 'Cleo Sans','Jost',sans-serif;text-align:left;letter-spacing:0}
+.pln-s *{box-sizing:border-box}
+.pln-r{width:var(--rail);flex:none;display:flex;flex-direction:column;align-items:center;gap:36px;padding-top:20px}.pln-r b{width:26px;height:26px;border-radius:7px;background:#222026;color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center}.pln-r i{width:14px;height:14px;border:1.6px solid #55515A;border-radius:4px}
+.pln-p{flex:1;min-width:0;margin:var(--m) 0;border-radius:14px;background:#fff radial-gradient(#ECEAEC 1px,transparent 1.2px) 0 0/16px 16px;box-shadow:0 10px 30px -12px rgba(34,32,38,.2);display:flex;padding:0 var(--px) 0 0;overflow:hidden}
+.pln-h{width:var(--hole);flex:none;border-right:1px solid #E9E7EA;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:46px 0 84px}.pln-h i{width:16px;height:16px;border-radius:50%;background:#F1F0F1;border:1.4px solid #D8D6DA}
+.pln-m{flex:1;min-width:0;padding:var(--pt) 0 0 var(--px)}
+.pln-t{display:flex;align-items:center;gap:12px;height:60px;padding-left:4px;white-space:nowrap}.pln-n{font:300 60px/1 'Fraunces',serif;letter-spacing:-.05em}.pln-t small{display:block;font-size:10.5px;letter-spacing:.24em;color:#6b6670}.pln-t strong{display:block;font:300 29px/1.15 'Fraunces',serif}
+.pln-t p{margin:18px 0 0 12px;font-size:14px;color:#55515A}.pln-t p em{font-style:normal;color:#2F6B45}.pln-t span.g{flex:1}
+.pln-t u{text-decoration:none;margin-top:10px;margin-left:-5px;padding:8px 14px;border:1px solid #E1DFE3;border-radius:99px;background:#fff;font-size:13px}.pln-t u.on{background:#222026;color:#fff;border-color:#222026}
+.pln-a{display:flex;margin:10px 0 10px;border-top:2px solid #222026;border-bottom:2px solid #222026;height:42px;padding-left:44px}.pln-a span{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding-left:4px;font-size:14px;white-space:nowrap}
+.pln-a i,.pln-f li>i{font-style:normal;flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:500;background:color-mix(in srgb,var(--c) 45%,#fff);border:1.3px solid var(--c)}
+.pln-g{position:relative;display:flex;padding-left:44px;height:calc(var(--k)*10px)}
+.pln-g>s{position:absolute;left:0;right:0;height:1px;background:#EFEDF0;text-decoration:none}.pln-g>s em{position:absolute;left:0;top:-8px;width:38px;text-align:right;font:400 10.5px/16px 'Cleo Sans','Jost',sans-serif;background:#fff;color:#55515A}
+.pln-k{position:relative;flex:1;min-width:0;border-left:1px solid #E9E7EA}
+.pln-e{position:absolute;left:3px;right:3px;border-radius:6px;padding:4px 7px;overflow:hidden;white-space:nowrap;background:var(--c);line-height:1.25}.pln-e b{font-weight:500;font-size:var(--fn)}.pln-e b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1.5px;background:var(--d)}.pln-e span{display:block;font-size:var(--fs);color:#4A464F;overflow:hidden;text-overflow:ellipsis}.pln-e.o{padding-top:3px;text-overflow:ellipsis}.pln-e.o span{display:inline}.pln-e.dn{opacity:.55}
+.pln-e.br{background:repeating-linear-gradient(135deg,#fff 0 6px,#EFEEF0 6px 11px);text-align:center;font:300 13px/1.5 'Fraunces',serif;color:#8d8791}
+.pln-g>.now{position:absolute;left:38px;right:0;height:1.5px;background:#B4607A;z-index:2}.pln-g>.now::before{content:"";position:absolute;left:-4px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:#B4607A}
+.pln-f{width:var(--fd);flex:none;margin-left:22px;padding-top:var(--pt)}.pln-f h6{all:unset;display:block;font:300 21px/1.2 'Fraunces',serif;border-bottom:2px solid #222026;padding:0 0 8px;color:#222026}.pln-f h6 small{font-size:11px;color:#6b6670;margin-left:4px}.pln-f h6+ul+h6{margin-top:22px}
+.pln-f ul{list-style:none;margin:0;padding:0}.pln-f li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #ECEAEC;margin:0}.pln-f li>i{width:28px;height:28px;font-size:11px}.pln-f li span{min-width:0;font-size:13.5px;white-space:nowrap}.pln-f li small{display:block;font-size:11.5px;color:#6b6670}
+.pln-f p{display:flex;justify-content:space-between;margin:14px 0 0;font-size:10px;letter-spacing:0;color:#55515A;white-space:nowrap}.pln-f p i{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:4px;vertical-align:2px}
+.pln-d{width:52px;flex:none;padding-top:34px;display:flex;flex-direction:column;gap:7px}.pln-d i{font-style:normal;height:43px;display:grid;place-items:center;font-size:9.5px;font-weight:500;letter-spacing:.1em;background:#E6E4E7;border-radius:0 8px 8px 0;white-space:nowrap}.pln-d i.on{background:#fff}
+.pln-x{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:16px;background:rgba(255,255,255,.93);border:1px solid #fff;box-shadow:0 18px 40px -12px rgba(34,32,38,.32),0 0 0 1px rgba(34,32,38,.04);font:400 14.5px/1.3 'Cleo Sans','Jost',sans-serif;color:#55515A;white-space:nowrap;text-align:left;animation:plnx .7s cubic-bezier(.2,.8,.2,1) both}.pln-x b{display:block;font-weight:600;color:#222026;font-size:15px}.pln-x>i{width:34px;height:34px;flex:none;border-radius:50%;background:var(--c);border:2px solid #55515A;box-shadow:inset 2px 2px 0 1px #fff}
+.pln-x.x2{animation-delay:.35s}.pln-x.x3{animation-delay:.7s}@keyframes plnx{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.pln-x{animation:none}}
+/* where it sits */
+html body .hx{overflow:visible}.hx>.kx-fit{display:none!important}.hx>.pln{position:absolute;inset:0;aspect-ratio:auto;border-radius:1.9%/2.5%}
+.hx .pln-x{padding:9px 14px 9px 10px;font-size:12.5px;gap:9px;border-radius:14px}.hx .pln-x b{font-size:13px}.hx .pln-x>i{width:28px;height:28px}
+.hx .x1{left:-48px;bottom:-5%}.hx .x2{right:-48px;bottom:5%}.hx .x3{display:none}
+.go-v .pln{border-radius:17px;overflow:hidden}
+.pln-big{width:var(--cw,100%);max-width:1180px;margin:64px auto 0;border-radius:22px;box-shadow:0 0 0 1px #E4E1E4,0 50px 80px -44px rgba(34,32,38,.35)}
+.pln-big .x1{left:-34px;top:-50px}.pln-big .x2{right:-34px;bottom:9%}.pln-big .x3{left:9%;bottom:-32px}
+@media(max-width:1279px){.pln-big .x1{left:-14px}.pln-big .x2{right:-14px}}
+@media(max-width:860px){.hx .x1,.hx .x2{display:none}.go-v .pln{border-radius:12px}.pln-big{margin:58px 14px 0;border-radius:16px;width:auto}
+.pln-big .pln-x{padding:8px 13px 8px 9px;font-size:12px;gap:8px;border-radius:13px}.pln-big .pln-x b{font-size:12.5px}.pln-big .pln-x>i{width:26px;height:26px}.pln-big .x1{left:-6px;top:-44px}.pln-big .x2{right:-6px;bottom:12%}.pln-big .x3{left:12px;bottom:-24px}}
+</style>
+<script>
+/* the planner calendar. Sample day: start (minutes after 9:00), minutes, color, status, name, service */
+(function(){
+var C={g:'#C5DBC4',p:'#EDC9BC',y:'#EEDDA3',l:'#D5CDEA',b:'#C7D7EC'},D={c:'#2F6B45',i:'#2C4A86',t:'#C98A2B',d:'#A9A5AD'};
+var S=[['Elise W.','g','0 60 g d Hana L.|Signature facial;60 60 g i Sora P.|Glow facial;120 90 g c Mina C.|LAVIEN lifting facial;210 30 y c Brow tint|Add-on;270 60 g c Grace H.|Signature facial;330 60 g t Julia R.|Acne facial;390 90 g c Dana L.|Hydra glow facial;480 60 g c Kate M.|Signature facial;540 60 g t Amy S.|Glow facial'],
+['Noa K.','p','0 90 p d Mia P.|Classic full set;90 120 p i Chloe P.|Volume full set;210 30;240 90 p c Ava R.|Hybrid refill;330 60 b c Lily K.|Lash lift & tint;390 120 p c Nora B.|Mega volume set;510 90 p t Eve T.|Classic refill'],
+['Iris P.','y','0 60 p d Olivia M.|Classic refill;60 60 p c Jenna K.|Hybrid refill;120 60 y i Leah T.|Lamination + tint;180 60 y c Sara M.|Brow shaping;240 30;270 120 p c Ruby D.|Anime lash set;390 60 y c Zoe F.|Lamination + tint;450 90 p t Ivy N.|Hybrid full set;540 60 y c Tina W.|Brow tint'],
+['June A.','l','0 30 l d Ellie S.|Brow wax;30 30 l d Jin L.|Lip wax;60 60 l i Hailey C.|Brazilian;120 60 y c Paige O.|Lamination + tint;180 30 l c Mae B.|Face wax;210 30;240 60 l c Cara V.|Leg wax;300 60 y c Lucy G.|Brow lamination;360 30 l t Rin K.|Underarm wax;390 60 l c Ana P.|Brazilian;450 60 y c Bella J.|Lamination + tint;510 90 l c Hope A.|Full face wax'],
+['Rae S.','b','0 90 p d Yuna K.|LED full set;90 60 b i Iris B.|Lash lift & tint;150 60 b c Gia M.|Lash lift;210 90 p c Sophie L.|LED refill;300 30;330 60 b c Nina C.|Lash lift & tint;390 90 p c Clara H.|Hybrid full set;480 60 b t Wren D.|Lash lift;540 60 b c Ella R.|Lift & tint']];
+var F=[['C','p','Chloe P.','In the chair with Noa'],['H','l','Hailey C.','In the chair with June'],['S','g','Sora P.','Ready to check out · $150'],['L','y','Leah T.','Ready to check out · $85'],['R','p','Ruby D.','Arriving 1:30'],['N','b','Nina C.','Arriving 2:30']];
+var Q=[['Kira M.','Any lash artist · after 3'],['Lea P.','Brow lamination · today'],['Mira S.','Lash lift · any time']];
+/* sizes: width, height, px an hour, rail, holes, side padding, sheet margin, top padding, front desk, name and service text */
+var Z={big:[1180,875,65,68,36,26,18,26,226,13.5,12],tab:[1000,741,54,44,24,14,12,16,186,14,11.3],sm:[540,400,62,0,0,14,0,14,0,14.5,12.5],smt:[540,620,62,0,0,14,0,14,0,14.5,12.5]};
+function R(n,a){return Array.apply(0,Array(n)).map(function(_,i){return a(i)}).join('')}
+function html(z,k,sm){var st=sm?S.slice(0,3):S;
+return '<div class="pln-s">'+(sm?'':'<div class="pln-r"><b>CB</b>'+R(8,function(){return '<i></i>'})+'</div>')+'<div class="pln-p">'+(sm?'':'<div class="pln-h">'+R(8,function(){return '<i></i>'})+'</div>')
++'<div class="pln-m"><div class="pln-t"><span class="pln-n">13</span><div><small>SUNDAY · DEC</small><strong>Today</strong></div>'+(z=='big'||sm?'<p>42 visits'+(sm?'':' · $5,860')+' · <em>fully booked</em></p>':'<p><em>fully booked</em></p>')+'<span class="g"></span>'+(sm?'':'<u>Downtown ⌄</u><u class="on">Day</u><u>Week</u><u>Month</u>')+'</div>'
++'<div class="pln-a">'+st.map(function(s){return '<span style="--c:'+C[s[1]]+'"><i>'+s[0][0]+'</i>'+s[0]+'</span>'}).join('')+'</div><div class="pln-g">'
++R(11,function(i){return '<s style="top:'+i*k+'px">'+(i?'<em>'+((i+8)%12+1)+(i<3?' AM':' PM')+'</em>':'')+'</s>'})
++st.map(function(s){return '<div class="pln-k">'+s[2].split(';').map(function(e){var m=e.match(/^(\d+) (\d+)(?: (.) (.) (.*)\|(.*))?$/),p='top:'+(m[1]/60*k+1)+'px;height:'+(m[2]/60*k-3)+'px';
+return m[3]?'<div class="pln-e'+(m[2]<45?' o':'')+(m[4]=='d'?' dn':'')+'" style="'+p+';--c:'+C[m[3]]+';--d:'+D[m[4]]+'"><b>'+m[5]+'</b><span>'+(m[2]<45?' · ':'')+m[6].replace('&','&amp;')+'</span></div>':'<div class="pln-e br" style="'+p+'">break</div>'}).join('')+'</div>'}).join('')
++'<div class="now" style="top:'+290/60*k+'px"></div></div></div>'
++(sm?'':'<div class="pln-f"><h6>Front desk <small>now</small></h6><ul>'+F.map(function(f){return '<li><i style="--c:'+C[f[1]]+'">'+f[0]+'</i><span>'+f[2]+'<small>'+f[3]+'</small></span></li>'}).join('')+'</ul><h6>Waitlist</h6><ul>'+Q.map(function(f){return '<li><span>'+f[0]+'<small>'+f[1]+'</small></span></li>'}).join('')+'</ul>'+(z=='big'?'<p>'+[['c','Confirmed'],['i','Checked in'],['t','To confirm'],['d','Done']].map(function(x){return '<span><i style="background:'+D[x[0]]+'"></i>'+x[1]+'</span>'}).join('')+'</p>':'')+'</div>')
++'</div>'+(z=='big'?'<div class="pln-d">'+['SUN','MON','TUE','WED','THU','FRI','SAT'].map(function(d,i){return '<i'+(i?'':' class="on"')+'>'+d+' '+(13+i)+'</i>'}).join('')+'</div>':z=='tab'?'<div style="width:12px;flex:none"></div>':'')+'</div>'}
+function note(n,c,a,b){return '<div class="pln-x x'+n+'" style="--c:'+C[c]+'"><i></i><span><b>'+a+'</b>'+b+'</span></div>'}
+[].forEach.call(document.querySelectorAll('[data-pln]'),function(el){var w=el.dataset.pln,was='';el.setAttribute('role','img');el.setAttribute('aria-label','Sample day in Cleo Booking: five artists, color by service, with the front desk list and waitlist');
+function go(){var s=innerWidth<=860,z=s?(w=='big'?'smt':'sm'):w=='big'?'big':'tab',v=Z[z];
+if(was!=z){was=z;['w','h','k','rail','hole','px','m','pt','fd','fn','fs'].forEach(function(n,i){el.style.setProperty('--'+n,i<3?v[i]:v[i]+'px')});
+el.innerHTML='<div class="pln-c">'+html(z,v[2],s)+'</div>'+(w=='tab'?'':note(1,'g','New booking','Chloe P. · Volume full set · 10:30')+note(2,'p','+ $150 paid','Sora P. · tip included')+note(3,'l','Waitlist filled','3:00 spot · Lea P.'))}
+if(el.clientWidth)el.querySelector('.pln-s').style.transform='scale('+Math.max(el.clientWidth/v[0],w=='hero'?el.clientHeight/v[1]:0)+')'}
+go();new ResizeObserver(go).observe(el);addEventListener('resize',go)})
+})();
+</script>
 </body>
 
 
