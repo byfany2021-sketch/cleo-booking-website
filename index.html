@@ -813,6 +813,7 @@ header.slim nav{display:none}
 .kx button{all:unset;box-sizing:border-box;cursor:pointer;font-family:'Jost',sans-serif;font-weight:400;-webkit-tap-highlight-color:transparent}
 .kx button:focus-visible{outline:2px solid #111;outline-offset:2px}
 .kx [hidden]{display:none!important}
+.kx p,.kx small,.kc-w span span,.kx-r span,.kx-sum{font-weight:400}
 .kx-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:26px}
 .kx .kx-tabs button{padding:0 24px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid #E5DED3;background:#fff;color:#111;font:600 11.5px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:2px;text-transform:uppercase}
 .kx .kx-tabs button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
@@ -1551,63 +1552,106 @@ go('calendar');
 
 <!-- CHECKOUT RECEIPT -->
 <section class="fs g" id="checkout" aria-label="Checkout">
-  <div class="rc-wrap">
-    <div class="rc-copy">
-      <span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Checkout and card processing</span>
-      <h2 class="up">Checked out in one tap</h2>
-      <p>Build a ticket and watch the receipt print.</p>
-      <div class="cko">
-        <div><span class="cl">Service</span><div class="chips" id="cks"><button data-v="0" class="on">Volume full set · $180</button><button data-v="1">Lash fill · $75</button><button data-v="2">K-Facial · $130</button></div></div>
-        <div><span class="cl">Add-ons and retail</span><div class="chips" id="cka"><button data-v="0" aria-pressed="true">Lash bath +$15</button><button data-v="1" aria-pressed="false">Brow tint +$35</button><button data-v="2" aria-pressed="false">Aftercare serum $28</button></div></div>
-        <div><span class="cl">Tip</span><div class="tipb" id="tipb" role="group" aria-label="Tip"><button data-t="0">No tip</button><button data-t=".15">15%</button><button data-t=".2" class="on">20%</button><button data-t=".25">25%</button></div></div>
-        <div><span class="cl">Deposits, members and gift cards</span><div class="chips" id="ckx"><button data-v="dep" aria-pressed="true">$50 deposit paid</button><button data-v="mem" aria-pressed="false">Member 10% off</button><button data-v="gift" aria-pressed="false">$25 gift card</button></div></div>
-        <div><span class="cl">Pay with</span><div class="chips" id="ckp"><button data-v="Visa •••• 4242 · Tap" class="on">Tap card</button><button data-v="Apple Pay">Apple Pay</button><button data-v="Cash">Cash</button></div></div>
-        <button class="btn k" id="ckgo" type="button">Charge $184.00</button>
-      </div>
-    </div>
-    <div class="rcw"><div class="rc" id="rc"><div class="slot" aria-hidden="true"></div><div class="print"><div class="paper">
-      <span class="lg" data-v="1"><span class="st"><b>CLE<span class="bo" aria-hidden="true">O</span></b><small>BOOKING</small></span><span class="one"></span></span>
-      <div class="ctr">Maison Lash &amp; Skin · Downtown</div><div class="ctr" style="letter-spacing:.6px;text-transform:none">Thu, Dec 17, 2026 · 1:02 PM</div>
-      <div class="dash"></div>
-      <div class="r s"><span>Client</span><span>Olivia M.</span></div><div class="r s"><span>Artist</span><span>Camille R.</span></div>
-      <div class="dash"></div>
-      <div id="rlines"></div>
-      <div class="dash"></div>
-      <div class="tot"><span>Total</span><b id="rtot">$184.00</b></div>
-      <div class="r s" style="margin-top:8px"><span id="rpay">Visa •••• 4242 · Tap</span><span>Approved</span></div>
-      <div class="bc" aria-hidden="true"></div>
-      <div class="ty">Thank you, Olivia 🤍 See you in 3 weeks.<br>Next visit: Thu, Jan 7 · 11:00 AM</div>
-    </div></div><span class="paid">Paid</span></div><div class="rsms" id="rsms" role="status"></div></div>
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Checkout and card processing</span><h2 class="up">Checked out in one tap</h2><p>Try it. Change the service, tip or payment and the total updates as you go. Then charge the card.</p></div>
+  <div class="kx kp-x" id="kc">
+    <div class="kx-fit" data-fit><div class="kx-tab" data-tab><i class="kx-cam"></i><div class="kx-scr" data-scr></div></div></div>
+    <div class="kx-ph" data-ph hidden><i class="kx-isl"></i><div class="kx-pscr" data-p></div></div>
+    <p class="kx-note">Live demo with a sample client. No card is charged.</p>
   </div>
+<style>
+.kc-m{display:flex;flex:1;min-width:0}
+.kc-l{flex:1;min-width:0;padding:26px 30px;overflow:hidden}.kc-l>strong,.kc-pt strong{font:300 44px/1.05 'Fraunces',serif;letter-spacing:-.02em;display:block}.kc-l>small{display:block;font-size:17px;color:var(--mut);margin:3px 0 22px}
+.kc-q{margin-bottom:21px}.kc-q>p{margin:0 0 9px;font-size:17px;font-weight:500;color:var(--ink)}.kc-q>div{display:flex;flex-wrap:wrap;gap:9px}
+.kx .kc-o{border:1px solid #DDD6D1;background:#fff;border-radius:14px;padding:12px 17px;font-size:17px;line-height:1.25}.kx .kc-o:hover{border-color:#111}.kx .kc-o small{color:var(--mut);font-size:16px;margin-left:7px}
+.kx .kc-o[aria-pressed=true]{background:#F6E3DB;border-color:#201D24;box-shadow:inset 0 0 0 1px #201D24}
+.kc-r{width:388px;flex:none;background:#F4EEE9;padding:26px;display:flex}
+.kc-t{background:#fff;border-radius:22px;padding:24px 26px;flex:1;display:flex;flex-direction:column;box-shadow:0 20px 40px -26px rgba(60,40,30,.4)}
+.kc-w{display:flex;align-items:center;gap:13px;padding-bottom:16px}.kc-w .kx-av{width:46px;height:46px;font-size:16px}.kc-w b{display:block;font-size:20px;font-weight:600;line-height:1.2}.kc-w span span{font-size:16px;color:var(--mut)}
+.kc-t .kx-r{padding:10px 0;border-top:1px solid #EFEBE8;font-size:17px;color:#3f3a44}.kc-t .kx-r.m,.kc-t .kx-r.m b{color:var(--mut)}
+.kc-tt{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:15px;margin-top:auto;font-size:18px;font-weight:600}.kc-tt b{font:300 48px/1 'Fraunces',serif;letter-spacing:-.02em}
+.kc-t .kx-go{font-size:18px;padding:15px}
+.kc-d{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}.kc-ok{width:84px;height:84px;border-radius:50%;background:#C6DFCA;display:grid;place-items:center;margin:0 auto 18px;animation:kcok .35s ease}.kc-ok svg{width:40px;height:40px}@keyframes kcok{from{transform:scale(.6);opacity:0}}
+.kc-d>b{font:300 52px/1 'Fraunces',serif}.kc-d>span{font-size:17px;color:var(--mut);margin:8px 0 22px}.kc-d .kx-r{text-align:left}
+.kc-pt{padding:8px 20px 14px;border-bottom:1.5px solid var(--ink)}.kc-pt strong{font-size:34px}.kc-pt span{color:var(--mut);font-size:16px}
+.kx-pscr .kc-q{margin-bottom:18px}.kx-pscr .kc-o{padding:10px 14px;font-size:16px}.kx-pscr .kc-t{box-shadow:none;border-radius:0;padding:20px;overflow:auto}
+.kc-pb{flex:none;border-top:1px solid var(--ln);background:#fff;padding:12px 18px 26px}.kx .kc-pb .kx-go{margin:0}
+@media(prefers-reduced-motion:reduce){.kc-ok{animation:none}}
+</style>
 </section>
 
 <!-- AI RECEPTIONIST VIDEO -->
-<section class="fs k" id="receptionist" aria-label="AI receptionist">
-  <div class="ai-wrap">
-    <div class="ai-copy">
-      <div class="sec-hd lt" style="text-align:left;align-items:flex-start;margin:0"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">AI receptionist · calls and texts</span><h2 class="up">Picks up when you can't</h2><p>It answers on your business number, books and moves appointments, sends the confirmation text and writes a note for the team.</p></div>
-      <div class="stat"><div><b>7 of 10</b><span>calls answered by the AI on a busy day at a two-studio lash salon running Cleo</span></div><div><b>$49</b><span>a month, 150 minutes included</span></div></div>
-      <ul><li>Reschedules, offers the waitlist and keeps the deposit</li><li>Answers hours, prices and directions after closing</li><li>Flags urgent calls and texts the team right away</li><li>Every call gets a written summary on the client</li></ul>
-      <p class="src2">Calls in this video are based on real calls the AI answered at a Cleo salon. Names and numbers are changed.</p>
-    </div>
-    <div class="vid" id="vid" aria-label="AI receptionist video">
-      <div class="scr2">
-        <div class="scene call on" data-s="0"><div class="av"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h5>(571) ••• ••42</h5><p>Incoming call · Maison Lash &amp; Skin</p><p style="margin-top:20px;font-size:12px">Thursday · 7:48 PM · studio closed</p><span class="ai">AI receptionist answering</span></div>
-        <div class="scene tr2" data-s="1"><div class="hd"><span><b>Live call</b> · AI receptionist</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-          <div class="ln a"><small>AI</small>Hi, thanks for calling Maison Lash &amp; Skin. How can I help?</div>
-          <div class="ln c"><small>Caller</small>Can I move my lash fill to Wednesday?</div>
-          <div class="ln a"><small>AI</small>Wednesday is fully booked. I can put you on the waitlist, or Saturday at 11 with Camille is open.</div>
-          <div class="ln c"><small>Caller</small>Saturday at 11 works.</div>
-          <div class="ln a"><small>AI</small>Done. You're moved to Saturday at 11:00 and your deposit carries over. I'll text you the details.</div></div>
-        <div class="scene sms" data-s="2"><div class="hd"><b>Maison Lash &amp; Skin</b>Text message · now</div>
-          <div class="ln a"><small>Sent by AI</small>Hi Olivia, your lash fill is moved to Sat, Dec 19 at 11:00 AM with Camille. Your $50 deposit carries over. Reply C to confirm.</div>
-          <div class="ln c"><small>Olivia</small>C 🤍 thank you!</div>
-          <div class="ln a"><small>Sent by AI</small>Confirmed ✨ See you Saturday!</div></div>
-        <div class="scene sum" data-s="3"><span class="chip">Booked ✓</span><div class="card"><h6>Call summary</h6><div class="kv"><span>Client</span><b>Olivia M.</b></div><div class="kv"><span>What happened</span><b>Rescheduled</b></div><div class="kv"><span>New time</span><b>Sat 11:00 · Camille</b></div><div class="kv"><span>Deposit</span><b>Carried over</b></div><div class="kv"><span>Length</span><b>0:53</b></div></div><p style="font-size:12px;color:#555;margin:0">The team sees this in Calls tomorrow morning. Nobody had to pick up the phone.</p></div>
-      </div>
-      <div class="vc"><button id="vp" aria-label="Pause">❚❚</button><span class="pg"><i id="vbar"></i></span><span id="vt">0:00</span></div>
-    </div>
+<section class="fs g" id="receptionist" aria-label="AI receptionist">
+  <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">AI receptionist, calls and texts</span><h2 class="up">Picks up when you can't</h2><p>It answers on your business number, books and moves visits, and texts the client. Pick a call and watch what it does.</p></div>
+  <div class="kx kp-x" id="ka">
+    <div class="kx-fit" data-fit><div class="kx-tab" data-tab><i class="kx-cam"></i><div class="kx-scr" data-scr></div></div></div>
+    <div class="kx-ph" data-ph hidden><i class="kx-isl"></i><div class="kx-pscr" data-p></div></div>
+    <p class="kx-note">Live demo with sample calls. Names and numbers are made up.</p>
   </div>
+  <div class="ka-f"><div><b>7 of 10</b><span>calls answered by the AI on a busy day at a two-studio lash salon running Cleo</span></div><div><b>$49</b><span>a month, 150 minutes included</span></div></div>
+<style>
+.ka-l{width:304px;flex:none;border-right:1px solid var(--ln);padding:26px 14px}.ka-l>strong{font:300 40px/1.05 'Fraunces',serif;letter-spacing:-.02em;display:block;padding:0 12px}.ka-l>small{display:block;font-size:16px;color:var(--mut);padding:4px 12px 16px}
+.kx .ka-c{display:block;width:100%;border-radius:16px;padding:13px 14px;margin-bottom:5px;font-size:17px;line-height:1.3}.kx .ka-c:hover{background:#F6F1EC}.kx .ka-c.on{background:#F3E8E1}.ka-c b{display:flex;justify-content:space-between;font-weight:600}.ka-c b em{font-style:normal;font-weight:400;font-size:15px;color:var(--mut)}.ka-c>span{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:#4c4750;margin-top:3px}
+.ka-m{flex:1;min-width:0;padding:26px 28px;display:flex;flex-direction:column}
+.ka-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}.ka-h b{display:block;font-size:22px;font-weight:600;line-height:1.2}.ka-h small{font-size:16px;color:var(--mut)}
+.ka-t{flex:1;overflow:auto}.ka-b{margin:0 0 11px;width:fit-content;max-width:84%;border-radius:18px;padding:11px 16px;font-size:17px;line-height:1.38;background:#fff;border:1px solid var(--ln);color:var(--ink)}.ka-b small{display:block;font-size:14px;color:var(--mut)}.ka-b.a{margin-left:auto;background:var(--ink);border-color:var(--ink);color:#fff}.ka-b.a small{color:#cfc9d2}.ka-b.new{animation:kain .3s ease}@keyframes kain{from{opacity:0;transform:translateY(10px)}}
+.ka-b.dt.a{color:#fff}.ka-b.dt{color:var(--mut);letter-spacing:.25em}
+.ka-s{width:290px;flex:none;background:#F4EEE9;padding:26px 20px}.ka-k{background:#fff;border-radius:18px;padding:17px 18px;margin-bottom:12px;font-size:16.5px;line-height:1.4;color:var(--ink)}.ka-k h4{margin:0 0 6px;font:600 18px/1.3 'Jost',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}.ka-k .kx-r{border-top:1px solid #EFEBE8;padding:8px 0;font-size:16px}
+.ka-k.w{color:var(--mut);background:transparent;border:1.5px dashed #CDC3BB}
+.ka-f{display:flex;justify-content:center;gap:64px;max-width:900px;margin:34px auto 0;padding:0 20px;text-align:left}.ka-f div{display:flex;align-items:center;gap:18px;max-width:430px}.ka-f b{flex:none;font:300 44px/1 'Fraunces',serif;white-space:nowrap;color:#201D24}.ka-f span{font-size:16px;line-height:1.45;color:#5a554d}
+.kx-pscr .ka-l{width:auto;border:0;padding:6px 10px;overflow:auto;flex:1}.kx-pscr .ka-dr{padding:22px 18px 28px;top:52px;max-height:none}.kx-pscr .ka-h{padding-right:44px}.kx-pscr .ka-t{overflow:visible}.kx-pscr .ka-k{background:#F6F1EC}.kx-pscr .ka-k.w{background:none}
+@media(max-width:860px){.ka-f{flex-direction:column;gap:22px}}
+@media(prefers-reduced-motion:reduce){.ka-b.new{animation:none}}
+</style>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function shell(id,o){var R=document.getElementById(id),q=function(s){return R.querySelector(s)},F=q('[data-fit]'),T=q('[data-tab]'),A=q('[data-scr]'),H=q('[data-ph]'),P=q('[data-p]'),sm,toast='',tt,me={root:R};
+ me.draw=function(){sm=innerWidth<=860;me.small=sm;F.hidden=sm;H.hidden=!sm;var h=sm?P:A,l=h.querySelector('.kx-pl'),sc=l?l.scrollTop:0,had=h.querySelector('.kx-dr');h.innerHTML=(sm?'<div class="kx-ptime"><span>1:45</span><span>5G</span></div>'+o.phone():side(o.on)+o.tab())+(toast?'<div class="kx-toast" role="status">'+toast+'</div>':'');l=h.querySelector('.kx-pl');if(l)l.scrollTop=sc;var d=h.querySelector('.kx-dr');if(had&&d)d.style.animation='none';if(o.after)o.after(h);me.fit()};
+ me.fit=function(){if((innerWidth<=860)!=sm)return me.draw();var w=R.clientWidth-24;if(sm||w<=0)return;var z=Math.min(1,(w-8)/1248);T.style.transform='translate('+Math.max(4,(w-1248*z)/2)+'px,4px) scale('+z+')';F.style.height=(872*z+60)+'px'};
+ me.say=function(t){toast=t;clearTimeout(tt);tt=setTimeout(function(){toast='';var x=q('.kx-toast');x&&x.remove()},3200)};
+ R.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var k=b.dataset.k,x=b.dataset.x;if(k=='nav')me.say(x+' is in the full app. This demo shows '+o.what+'.');else o.click(k,x);me.draw();if(k!='nav'){var f=[].filter.call(R.querySelectorAll('button[data-k="'+k+'"]'),function(e){return e.dataset.x==x&&e.offsetParent})[0];if(f)f.focus({preventScroll:true})}});
+ new ResizeObserver(me.fit).observe(R);return me}
+function side(on){return '<div class="kx-nav"><div class="kx-logo">CLE<i></i></div>'+['Calendar','Appointments','Waitlist','Clients','Checkout','Payroll','Inbox','AI receptionist','Reports'].map(function(n){return n==on?'<button type="button" class="on" data-k="here" data-x="">'+n+'</button>':'<button type="button" data-k="nav" data-x="'+n+'">'+n+'</button>'}).join('')+'</div>'}
+function row(a,b,c){return '<div class="kx-r '+(c||'')+'"><span>'+a+'</span><b>'+b+'</b></div>'}
+/* checkout */
+var S=[['Volume full set',180],['Lash fill',75],['K-Facial',130]],A=[['Lash bath',15,1],['Brow tint',35,1],['Aftercare serum',28,0]],PY=['Tap card','Apple Pay','Cash'];
+var c={s:0,a:[1,0,0],t:.2,dep:1,mem:0,gift:0,p:0,done:0};
+function m(n){return '$'+n.toFixed(2)}
+function calc(){var sv=S[c.s][1],sub=sv;A.forEach(function(a,i){if(c.a[i]){sub+=a[1];if(a[2])sv+=a[1]}});var d=c.mem?Math.round(sv*10)/100:0,tip=Math.round((sv-d)*c.t*100)/100;return {sub:sub,d:d,tip:tip,tot:Math.max(0,sub-d+tip-(c.dep?50:0)-(c.gift?25:0))}}
+function opt(k,x,t,p,on){return '<button type="button" class="kc-o" data-k="'+k+'" data-x="'+x+'" aria-pressed="'+!!on+'">'+t+(p?'<small>'+p+'</small>':'')+'</button>'}
+function form(){function q(t,h){return '<div class="kc-q"><p>'+t+'</p><div>'+h+'</div></div>'}return q('Service',S.map(function(s,i){return opt('s',i,s[0],'$'+s[1],c.s==i)}).join(''))+q('Add-ons and retail',A.map(function(a,i){return opt('a',i,a[0],'$'+a[1],c.a[i])}).join(''))+q('Tip',[0,.15,.2,.25].map(function(t){return opt('t',t,t?Math.round(t*100)+'%':'No tip','',c.t==t)}).join(''))+q('Deposit, membership, gift card',opt('dep','','Deposit paid','−$50',c.dep)+opt('mem','','Member','10% off',c.mem)+opt('gift','','Gift card','−$25',c.gift))+q('Pay with',PY.map(function(p,i){return opt('p',i,p,'',c.p==i)}).join(''))}
+function ticket(){var t=calc();if(c.done)return '<div class="kc-t"><div class="kc-d"><div class="kc-ok"><svg viewBox="0 0 24 24" fill="none" stroke="#201D24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><b>'+m(t.tot)+'</b><span>Paid by '+['card','Apple Pay','cash'][c.p]+'</span>'+row('Receipt','Texted to Olivia')+(t.tip?row('Tip '+m(t.tip),'Added to Camille\'s pay'):'')+row('Next visit','Thu, Jan 7 at 11:00')+'</div><button type="button" class="kx-go" data-k="new" data-x="">Try another ticket</button></div>';
+ return '<div class="kc-t"><div class="kc-w"><span class="kx-av">OM</span><span><b>Olivia M.</b><span>With Camille R.</span></span></div>'+row(S[c.s][0],m(S[c.s][1]))+A.map(function(a,i){return c.a[i]?row(a[0],m(a[1])):''}).join('')+(t.d?row('Member 10% off','−'+m(t.d)):'')+(c.t?row('Tip '+Math.round(c.t*100)+'%',m(t.tip)):'')+(c.dep?row('Deposit paid online','−$50.00','m'):'')+(c.gift?row('Gift card','−$25.00','m'):'')+'<div class="kc-tt"><span>Total</span><b>'+m(t.tot)+'</b></div><button type="button" class="kx-go" data-k="pay" data-x="">'+['Tap to pay ','Pay with Apple Pay ','Take cash '][c.p]+m(t.tot)+'</button></div>'}
+var K=shell('kc',{on:'Checkout',what:'checkout',
+ tab:function(){return '<div class="kc-m"><div class="kc-l"><strong>Checkout</strong><small>Thursday, December 17</small>'+form()+'</div><div class="kc-r">'+ticket()+'</div></div>'},
+ phone:function(){return c.done?ticket():'<div class="kc-pt"><strong>Olivia M.</strong><span>With Camille R.</span></div><div class="kx-pl" style="padding:16px 18px">'+form()+'</div><div class="kc-pb"><button type="button" class="kx-go" data-k="pay" data-x="">'+['Tap to pay ','Apple Pay ','Take cash '][c.p]+m(calc().tot)+'</button></div>'},
+ click:function(k,x){if(k=='pay')c.done=1;else if(k=='new')c={s:0,a:[1,0,0],t:.2,dep:1,mem:0,gift:0,p:0,done:0};else if(k!='here'){c.done=0;if(k=='a')c.a[x]=c.a[x]?0:1;else if(k=='s'||k=='t'||k=='p')c[k]=+x;else c[k]=c[k]?0:1}}});
+K.draw();
+/* AI receptionist: each call = name, time, outcome, dot, lines (c caller, a AI), summary rows, text sent, team note */
+var CL=[
+{n:'Olivia M.',i:'OM',h:'7:48 PM',o:'Moved to Saturday',c:'#4F78B0',l:['aHi, thanks for calling Maison Lash & Skin. How can I help?','cCan I move my lash fill to Wednesday?','aWednesday is fully booked. I can put you on the waitlist, or Saturday at 11 with Camille is open.','cSaturday at 11 works.','aDone. You\'re moved to Saturday at 11:00 and your deposit carries over. I\'ll text you the details.'],r:[['New time','Sat 11:00'],['With','Camille R.'],['Deposit','Carried over']],x:'Hi Olivia, your lash fill is moved to Sat, Dec 19 at 11:00 AM with Camille. Reply C to confirm.'},
+{n:'Dana P.',i:'DP',h:'8:15 PM',o:'New client booked',c:'#2F8A5B',l:['aHi, thanks for calling Maison Lash & Skin. How can I help?','cHi, I\'ve never been. How much is a lash lift?','aA Korean lash lift is $110 and takes about an hour. Would you like me to find a time?','cYes, Tuesday afternoon if you can.','aElise is open Tuesday at 2:00. I\'ll text you a link to save your spot with a deposit.'],r:[['Booked','Tue 2:00'],['With','Elise W.'],['Client','New']],x:'Hi Dana, you\'re almost set for Tue, Dec 22 at 2:00 PM with Elise. Tap here to pay your deposit.'},
+{n:'Grace L.',i:'GL',h:'8:40 PM',o:'Question answered',c:'#8d8790',l:['aHi, thanks for calling Maison Lash & Skin. How can I help?','cAre you open on Sunday, and is there parking?','aYes, we\'re open Sunday from 10 to 6, with free parking behind the building.','cPerfect, thank you!','aYou\'re welcome. I\'ll text you the address.'],r:[['Asked about','Hours, parking'],['Follow-up','None needed']],x:'Hi Grace, here is the address for Maison Downtown. Free parking is behind the building.'},
+{n:'Mia P.',i:'MP',h:'9:05 PM',o:'Needs a call back',c:'#C0483C',l:['aHi, thanks for calling Maison Lash & Skin. How can I help?','cMy eyes are red after my appointment today.','aI\'m sorry to hear that. I\'m letting the manager know right now so someone can call you back.','cOkay, thank you.','aIf it hurts or gets worse, please contact a doctor tonight.'],r:[['Marked','Urgent'],['Sent to','Manager'],['Call back','Tonight']],x:'Urgent: Mia P. has red eyes after today\'s visit. Please call her back tonight.',team:1}];
+var sel=0,n=0,open=false,tm=null,vis=false;
+function E(s){return s.replace(/&/g,'&amp;')}
+function dt(k){return '<i class="kx-dot" style="background:'+k+'"></i>'}
+function list(){return '<div class="ka-l"><strong>Calls</strong><small>Tonight, after you closed</small>'+CL.map(function(k,i){return '<button type="button" class="ka-c'+(sel==i&&(!A2.small||open)?' on':'')+'" data-k="call" data-x="'+i+'"><b>'+k.n+'<em>'+k.h+'</em></b><span>'+dt(k.c)+k.o+'</span></button>'}).join('')+'</div>'}
+function head(){var k=CL[sel],f=n>=k.l.length;return '<div class="ka-h"><span><b>'+k.n+'</b><small>'+(f?'Call ended · '+k.h:'On the phone with the AI')+'</small></span><span class="kx-sp"></span><button type="button" class="kx-pill" data-k="'+(f?'again':'skip')+'" data-x="">'+(f?'Play again':'Skip')+'</button></div>'}
+function talk(){var k=CL[sel];return '<div class="ka-t">'+k.l.slice(0,n).map(function(t,i){var a=t[0]=='a';return '<p class="ka-b'+(a?' a':'')+(i==n-1&&fresh?' new':'')+'"><small>'+(a?'AI receptionist':k.n)+'</small>'+E(t.slice(1))+'</p>'}).join('')+(n<k.l.length?'<p class="ka-b dt'+(k.l[n][0]=='a'?' a':'')+'">•••</p>':'')+'</div>'}
+function sumy(){var k=CL[sel];if(n<k.l.length)return '<div class="ka-k w">The call summary and text show up here when the call ends.</div>';return '<div class="ka-k"><h4>'+k.o+'</h4>'+k.r.map(function(r){return row(r[0],r[1])}).join('')+'</div><div class="ka-k"><h4>'+(k.team?'Alert to the manager':'Text to '+k.n.split(' ')[0])+'</h4>'+E(k.x)+'</div>'}
+var fresh=false,A2={small:false};
+A2=shell('ka',{on:'AI receptionist',what:'the AI receptionist',
+ tab:function(){return list()+'<div class="ka-m">'+head()+talk()+'</div><div class="ka-s">'+sumy()+'</div>'},
+ phone:function(){return list()+(open?'<div class="kx-dr ka-dr" role="dialog" aria-label="Call details"><button type="button" class="kx-x" data-k="close" data-x="" aria-label="Close">×</button>'+head()+talk()+'<div style="margin-top:14px">'+sumy()+'</div></div>':'')},
+ after:function(h){fresh=false;var t=h.querySelector(A2.small?'.ka-dr':'.ka-t');if(t)t.scrollTop=n>=CL[sel].l.length&&A2.small&&!vis?0:t.scrollHeight},
+ click:function(k,x){if(k=='call'){sel=+x;open=true;start()}else if(k=='again')start();else if(k=='skip'){clearTimeout(tm);n=CL[sel].l.length}else if(k=='close'){open=false;clearTimeout(tm)}}});
+function start(){clearTimeout(tm);n=RM?CL[sel].l.length:1;fresh=true;if(!RM)tm=setTimeout(step,1500)}
+function step(){if(n>=CL[sel].l.length)return;if(vis){n++;fresh=true;A2.draw()}if(n<CL[sel].l.length)tm=setTimeout(step,1600)}
+start();A2.draw();
+new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.15}).observe(A2.root);
+})();
+</script>
 </section>
 
 <!-- PAYROLL IPAD -->
@@ -1746,21 +1790,6 @@ new ResizeObserver(fit).observe(root);draw();
   const $=id=>document.getElementById(id);
   // booking toggle
   const st=$('bkst');document.querySelector('.bk-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.dataset.v=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-  // receipt
-  const rc=$('rc');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){rc.classList.add('on')}}),{threshold:.35});io.observe(rc);
-  // video
-  const sc=[...document.querySelectorAll('#vid .scene')],D=[3500,9000,6500,5000],T=D.reduce((a,b)=>a+b,0);let t=0,play=true,last=performance.now(),seen=false;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function frame(now){const dt=now-last;last=now;if(play&&seen){t=(t+dt)%T}
-    let acc=0,idx=0;for(let i=0;i<D.length;i++){if(t<acc+D[i]){idx=i;break}acc+=D[i]}
-    sc.forEach((s,i)=>s.classList.toggle('on',i===idx));
-    const lt=t-acc;sc[idx].querySelectorAll('.ln').forEach((l,k)=>l.classList.toggle('on',lt>400+k*(idx===1?1650:1700)));
-    $('vbar').style.width=(t/T*100)+'%';const s=Math.floor(t/1000);$('vt').textContent='0:'+String(s).padStart(2,'0');
-    requestAnimationFrame(frame)}
-  if(reduce){play=false;t=T-1}
-  new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting})).observe($('vid'));
-  $('vp').onclick=()=>{play=!play;$('vp').textContent=play?'❚❚':'▶';$('vp').setAttribute('aria-label',play?'Pause':'Play')};
-  requestAnimationFrame(frame);
 })();
 </script>
 
@@ -2487,34 +2516,6 @@ html{scroll-padding-top:110px}
   const $=id=>document.getElementById(id);
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const money=n=>'$'+n.toFixed(2);
-  // checkout ticket builder
-  const S=[['Volume full set',180],['Lash fill',75],['K-Facial',130]],A=[['Lash bath',15,1],['Brow tint',35,1],['Aftercare serum (retail)',28,0]];
-  const ck={s:0,a:[1,0,0],t:.2,dep:1,mem:0,gift:0,pay:'Visa •••• 4242 · Tap'};
-  const rc=$('rc');let lastTip=0;
-  const draw=re=>{
-    const rows=[[S[ck.s][0],S[ck.s][1]]];A.forEach((a,i)=>{if(ck.a[i])rows.push([a[0],a[1]])});
-    const sub=rows.reduce((t,r)=>t+r[1],0);
-    const svc=S[ck.s][1]+A.reduce((t,a,i)=>t+(ck.a[i]&&a[2]?a[1]:0),0);
-    const disc=ck.mem?Math.round(svc*10)/100:0,tip=Math.round((svc-disc)*ck.t*100)/100;lastTip=tip;
-    const tot=Math.max(0,sub-disc+tip-(ck.dep?50:0)-(ck.gift?25:0));
-    let h=rows.map(r=>`<div class="r"><span>${r[0]}</span><span>${money(r[1])}</span></div>`).join('');
-    h+=`<div class="r s"><span>Subtotal</span><span>${money(sub)}</span></div>`;
-    if(disc)h+=`<div class="r"><span>Member 10% off</span><span>−${money(disc)}</span></div>`;
-    h+=`<div class="r"><span>Tip ${Math.round(ck.t*100)}%</span><span>${money(tip)}</span></div>`;
-    if(ck.dep)h+=`<div class="r s"><span>Deposit paid online</span><span>−$50.00</span></div>`;
-    if(ck.gift)h+=`<div class="r s"><span>Gift card</span><span>−$25.00</span></div>`;
-    $('rlines').innerHTML=h;$('rtot').textContent=money(tot);$('rpay').textContent=ck.pay;$('ckgo').textContent='Charge '+money(tot);
-    $('rsms').classList.remove('on');rc.classList.remove('paidon');
-    if(re){rc.classList.remove('on');void rc.offsetWidth;rc.classList.add('on')}
-  };
-  const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn(b);draw(true)});
-  seg('cks',b=>{ck.s=+b.dataset.v;$('cks').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-  seg('cka',b=>{const i=+b.dataset.v;ck.a[i]=ck.a[i]?0:1;b.setAttribute('aria-pressed',!!ck.a[i])});
-  seg('tipb',b=>{ck.t=+b.dataset.t;$('tipb').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-  seg('ckx',b=>{const k=b.dataset.v;ck[k]=ck[k]?0:1;b.setAttribute('aria-pressed',!!ck[k])});
-  seg('ckp',b=>{ck.pay=b.dataset.v;$('ckp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-  $('ckgo').addEventListener('click',()=>{rc.classList.add('on','paidon');$('rsms').textContent=`Receipt texted to Olivia ✓ ${lastTip?'· $'+lastTip.toFixed(2)+' tip added to Camille\u2019s payroll':''} (sample)`;$('rsms').classList.add('on')});
-  draw(false);
   // compare: columns and money stack
   const N=['Cleo','Vagaro','Mangomint'],f=n=>'$'+Math.round(n).toLocaleString();
   window.cvDraw=()=>{const L=window.cvLast;if(!L)return;const {C,o,d}=L,mx=Math.max(...C);
