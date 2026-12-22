@@ -1012,7 +1012,7 @@ return {ic:ic,side:side,keep:keep}})();
 /* hero: true runs the copy on the tablet in the top photo, which scrolls by itself */
 function cleoCal(hero){
 var $=function(i){return document.getElementById(hero?i.replace('kx','hx'):i)},root=$('kx'),scr=$('kxScr'),ph=$('kxP');
-var P='#FBDDE3',O='#FDE6D6',M='#D9F0E3',L='#E6DFF7',B='#D9E8FA',Y='#FCF2CB',G='#D9F0E3',V='#E6DFF7';
+var P='#FBDDE3',O=P,M=P,L=P,B='#D9E8FA',Y='#FCF2CB',G='#D9F0E3',V=G;
 var SV={CF:['Classic full set',90,130,P],CR:['Classic refill',60,65,P],DS:['Design full set',105,185,O],TH:['Lash bath',45,30,L],HF:['Hybrid full set',120,160,O],VR:['Volume refill',60,85,M],HR:['Hybrid refill',60,75,O],KL:['Korean lash lift',60,110,B],KT:['Lash lift and tint',75,130,B],SB:['Signature brow',45,65,Y],BL:['Brow lamination',60,90,Y],SF:['Signature facial',75,140,G],GF:['Glow facial',60,120,G],PC:['Personal color',120,180,V]};
 var ST=[['Elise W.','EW',0],['Iris P.','IP',0],['Camille R.','CR',0],['Noa S.','NS',0],['Mara L.','ML',1],['Sofie T.','ST',1],['Hana Y.','HY',1]];
 /* the sample day: start (minutes after 9:00), length, service or #blocked, client, status, marks (n new, m member, r repeating, s star, f form due, d deposit due, u to confirm) */
@@ -1032,7 +1032,7 @@ function all(d){return [].concat.apply([],days[d])}
 function live(a){return a.filter(function(e){return e.s>=0})}
 function sum(a){return live(a).reduce(function(x,e){return x+SV[e.k][2]},0)}
 function id(e){return e.day+'-'+e.i+'-'+days[e.day][e.i].indexOf(e)}
-function av(i,c){return '<svg class="kx-pic'+(c||'')+'" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="'+['#FBDDE3','#D9E8FA','#FCF2CB','#D9F0E3','#E6DFF7','#FDE6D6'][i%6]+'"/><g fill="'+['#E9A9B6','#9DBDE6','#DDC873','#94CBAC','#B5A6E0','#EDB490'][i%6]+'"><circle cx="20" cy="15.5" r="6.2"/><path d="M5 40c0-10 6-15 15-15s15 5 15 15z"/></g></svg>'}
+function av(i,c){return '<svg class="kx-pic'+(c||'')+'" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="'+'#EFEFEF'+'"/><g fill="'+'#B9B9B9'+'"><circle cx="20" cy="15.5" r="6.2"/><path d="M5 40c0-10 6-15 15-15s15 5 15 15z"/></g></svg>'}
 function get(x){x=x.split('-');return days[x[0]][x[1]][x[2]]}
 function dot(s){return '<i class="kx-dot" style="background:'+SC[s]+'"></i>'}
 function side(){return CLEO.side('Calendar',function(n){return 'data-a="'+(n=='Calendar'?'cal':n=='Waitlist'?'wait':'nav')+'" data-x="'+n.replace('&','&amp;')+'"'})}
@@ -1077,7 +1077,7 @@ function phone(){var I=CLEO.ic,l=live(all(day)),K=1.5,sh=who<0?shown():[who],pl=
  +'<div class="px-r"><span class="kx-num">'+(14+day)+'</span><div class="px-d"><small>'+DN[day].slice(0,3)+' · Dec</small>'+(day==T?'Today':DN[day])+'</div>'+b('go',-1,'‹','o','Previous day')+b('go',0,'Today')+b('go',1,'›','o','Next day')+b('nav','New appointment','+ New','k')+'</div>'
  +'<div class="px-c">'+b('nav','Pick a date',I('calendar-days'),'o','Pick a date')+b('nav','Client search',I('search'),'o','Find a client')+b('nav','Month view','Day ▾')+b('nav','Close a day',I('calendar-off'),'o','Close a day')+b('nav','Block time',I('ban'),'o','Block time')+b('nav','Find a time',I('calendar-search')+'Find a time')+'</div>'
  +'<div class="px-c"><span>'+(day==T?'Today':DN[day])+' <b>'+l.length+' appts</b></span><button type="button" class="y" data-a="wait">Waitlist <b>'+W.length+'</b> ▾</button><span>Services <b>'+usd(sum(l))+'</b></span></div>'
- +'<div class="px-c">'+['All','Downtown','Westside'].map(function(n,i){return b('loc',i-1,n,loc==i-1&&!one?'k':'')}).join('')+shown().map(function(i){return b('who',i,'<i class="kx-dot" style="background:'+['#5E748C','#B98A3C','#8F4F5F','#4F9088','#9A6BB0','#BC6B55','#7A8F5E'][i]+'"></i>'+ST[i][0],who==i?'k':'')}).join('')+'</div></div>'
+ +'<div class="px-c">'+['All','Downtown','Westside'].map(function(n,i){return b('loc',i-1,n,loc==i-1&&!one?'k':'')}).join('')+shown().map(function(i){return b('who',i,'<i class="kx-dot" style="background:'+'#9A9A9A'+'"></i>'+ST[i][0],who==i?'k':'')}).join('')+'</div></div>'
  +'<div class="kx-pl px"><div class="px-g" style="height:'+(top+480*K+90)+'px"><i class="px-gut"></i>';
  for(var j=0;j<8;j++)h+='<span class="kx-hr" style="top:'+(top+j*60*K+2)+'px">'+((j+8)%12+1)+(j<3?' AM':' PM')+'</span>';
  sh.forEach(function(i){var s=ST[i],a=days[day][i],nw=pl>=0&&pl!=s[2];pl=s[2];h+='<div class="px-col'+(nw?' loc':'')+'" style="background-size:100% '+60*K+'px"><div class="px-hd"><span>'+av(i)+'<em>'+live(a).length+'</em></span>'+(one?s[0]:s[0].split(' ')[0])+'</div>'
@@ -1689,10 +1689,10 @@ go('calendar');
       <div class="bk2-body">
         <div class="bk2-col">
           <h6>Choose a service</h6>
-          <div class="bk2-sv on"><i style="--c:#8FCFAB"></i><span>Volume full set<small>2 hr</small></span><b>$180</b></div>
-          <div class="bk2-sv"><i style="--c:#F7BE9C"></i><span>Lash fill<small>1 hr</small></span><b>$75</b></div>
+          <div class="bk2-sv on"><i style="--c:#F4A9B8"></i><span>Volume full set<small>2 hr</small></span><b>$180</b></div>
+          <div class="bk2-sv"><i style="--c:#F4A9B8"></i><span>Lash fill<small>1 hr</small></span><b>$75</b></div>
           <div class="bk2-sv"><i style="--c:#A3C5F0"></i><span>Lash lift &amp; tint<small>1 hr</small></span><b>$95</b></div>
-          <div class="bk2-sv"><i style="--c:#CDBFF0"></i><span>Signature facial<small>75 min</small></span><b>$130</b></div>
+          <div class="bk2-sv"><i style="--c:#A9D9BE"></i><span>Signature facial<small>75 min</small></span><b>$130</b></div>
           <h6 class="mt">Add-ons</h6>
           <div class="bk2-ad"><span class="on">✓ Lash bath +$15</span><span>Brow tint +$35</span></div>
         </div>
@@ -1701,7 +1701,7 @@ go('calendar');
           <div class="bk2-cal"><em>M</em><em>T</em><em>W</em><em>T</em><em>F</em><em>S</em><em>S</em><span class="x">14</span><span>15</span><span>16</span><span class="on">17</span><span>18</span><span>19</span><span class="x">20</span></div>
           <div class="bk2-tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span class="x">3:30</span><span>5:00</span></div>
           <h6 class="mt">Artist</h6>
-          <div class="bk2-art"><span class="on"><i style="--c:#CDBFF0">C</i>Camille</span><span><i style="--c:#B5E0C7">H</i>Hailey</span><span><i style="--c:#B7D2F4">S</i>Serena</span><span><i style="--c:#F1F1F1">+</i>Any</span></div>
+          <div class="bk2-art"><span class="on"><i style="--c:#FBDDE3">C</i>Camille</span><span><i style="--c:#EFEFEF">H</i>Hailey</span><span><i style="--c:#EFEFEF">S</i>Serena</span><span><i style="--c:#F1F1F1">+</i>Any</span></div>
           <div class="bk2-wl"><span>Want an earlier time?<small>We text you when a spot opens</small></span><b>Join waitlist</b></div>
         </div>
         <div class="bk2-sum">
@@ -1721,18 +1721,18 @@ go('calendar');
       <div class="bk2-pt"><b>MAISON</b><small>Lash &amp; Skin</small></div>
       <div class="bk2-pb">
         <h5>Book a visit</h5>
-        <div class="bk2-sv on"><i style="--c:#8FCFAB"></i><span>Volume full set<small>2 hr · + lash bath</small></span><b>$195</b></div>
+        <div class="bk2-sv on"><i style="--c:#F4A9B8"></i><span>Volume full set<small>2 hr · + lash bath</small></span><b>$195</b></div>
         <div class="bk2-mo sm"><strong>17</strong><span><small>Thu · Dec</small>Pick a time</span></div>
         <div class="bk2-dy"><span><small>Tue</small>15</span><span><small>Wed</small>16</span><span class="on"><small>Thu</small>17</span><span><small>Fri</small>18</span><span><small>Sat</small>19</span></div>
         <div class="bk2-tm"><span>9:30</span><span class="on">11:00</span><span>1:30</span><span>2:00</span><span class="x">3:30</span><span>5:00</span></div>
         <h6>Artist</h6>
-        <div class="bk2-art sm"><span class="on"><i style="--c:#CDBFF0">C</i>Camille</span><span><i style="--c:#B5E0C7">H</i>Hailey</span><span><i style="--c:#B7D2F4">S</i>Serena</span><span><i style="--c:#F1F1F1">+</i>Any</span></div>
+        <div class="bk2-art sm"><span class="on"><i style="--c:#FBDDE3">C</i>Camille</span><span><i style="--c:#EFEFEF">H</i>Hailey</span><span><i style="--c:#EFEFEF">S</i>Serena</span><span><i style="--c:#F1F1F1">+</i>Any</span></div>
         <div class="bk2-note">$50 deposit · free to cancel 24 hrs before</div>
         <div class="bk2-go">Confirm · $50 deposit</div>
       </div>
     </div></div>
   </div>
-  <div class="bk2-notes"><div><i style="--c:#CDBFF0"></i><b>Deposits</b>Hold the spot with a card, set per service.</div><div><i style="--c:#B5E0C7"></i><b>Policies</b>Cancellation rules shown before they book.</div><div><i style="--c:#B7D2F4"></i><b>Waitlist</b>Full day? Clients join in one tap.</div><div><i style="--c:#F6E08F"></i><b>Your domain</b>Your own web address and logo.</div></div>
+  <div class="bk2-notes"><div><i style="--c:#F4A9B8"></i><b>Deposits</b>Hold the spot with a card, set per service.</div><div><i style="--c:#F4A9B8"></i><b>Policies</b>Cancellation rules shown before they book.</div><div><i style="--c:#F4A9B8"></i><b>Waitlist</b>Full day? Clients join in one tap.</div><div><i style="--c:#F4A9B8"></i><b>Your domain</b>Your own web address and logo.</div></div>
   <div class="cta"><a class="btn k" href="booking.html">Try the booking page</a></div>
 </section>
 
@@ -1878,7 +1878,7 @@ function badge(e){return '<span class="kp-b '+CL[e.st]+'">'+LB[e.st]+'</span>'}
 function r(a,b){return '<div class="kx-r"><span>'+a+'</span><b>'+b+'</b></div>'}
 function drawer(){var e=cur;if(!e)return '';return '<div class="kx-dr" role="dialog" aria-label="Pay details"><button type="button" class="kx-x" data-a="close" aria-label="Close">×</button><h4>'+e.n+'</h4><div class="kp-big">'+u(e.c+e.t)+'</div>'+r('Services sold',u(e.s))+r('Commission at 50%',u(e.c))+r('Tips from checkout',u(e.t))+r('Hours on the clock',e.h.toFixed(1))+'<div class="kx-nt">'+u(e.c)+' commission + '+u(e.t)+' tips = '+u(e.c+e.t)+'</div>'+(e.st==0?'<button type="button" class="kx-go" data-a="ok">Approve</button>':e.st==1?'<button type="button" class="kx-go" data-a="one">Send pay stub</button><button type="button" class="kx-2" data-a="un">Undo approval</button>':'<p style="text-align:center;font-weight:500;margin:18px 0 0">Pay stub sent</p>')+'</div>'}
 function acts(){return '<button type="button" class="kx-pill" data-a="xls">Export to Excel</button><button type="button" class="kx-pill on" data-a="all">Send pay stubs</button>'}
-function tab(){var c=sum('c'),t=sum('t');return CLEO.side('Payroll',function(n){return 'data-a="'+(n=='Payroll'?'close':'nav')+'" data-x="'+n.replace('&','&amp;')+'"'})+'<div class="kx-main"><div class="kp-h"><div><strong>Pay sheet</strong><small>December 1 to 14, 2026</small></div><span class="kx-sp"></span>'+acts()+'</div><div class="kp-t"><div><span>Total payroll</span><b>'+u(c+t)+'</b></div><div class="kp-s"><i><i style="flex:'+c+';background:#F9CDB5"></i><i style="flex:'+t+';background:#BFE3CF"></i></i><p><span><u style="background:#F9CDB5"></u>Commission <b>'+u(c)+'</b></span><span><u style="background:#BFE3CF"></u>Tips <b>'+u(t)+'</b></span><span>Hours <b>'+sum('h')+'</b></span></p></div></div><div class="kp-g kp-hd"><span>Artist</span><span>Hours</span><span>Services</span><span>Commission</span><span>Tips</span><span>Total</span><span>Status</span></div>'+S.map(function(e,i){return '<button type="button" class="kp-g kp-r'+(cur==e?' sel':'')+'" data-i="'+i+'"><span class="kp-n"><span class="kx-av">'+e.a+'</span>'+e.n+'</span><span>'+e.h.toFixed(1)+'</span><span>'+u(e.s)+'</span><span>'+u(e.c)+'</span><span>'+u(e.t)+'</span><span style="font-weight:600">'+u(e.c+e.t)+'</span><span>'+badge(e)+'</span></button>'}).join('')+'<div class="kp-g kp-ft"><span>Total</span><span>'+sum('h')+'</span><span>'+u(sum('s'))+'</span><span>'+u(c)+'</span><span>'+u(t)+'</span><span>'+u(c+t)+'</span><span></span></div></div>'}
+function tab(){var c=sum('c'),t=sum('t');return CLEO.side('Payroll',function(n){return 'data-a="'+(n=='Payroll'?'close':'nav')+'" data-x="'+n.replace('&','&amp;')+'"'})+'<div class="kx-main"><div class="kp-h"><div><strong>Pay sheet</strong><small>December 1 to 14, 2026</small></div><span class="kx-sp"></span>'+acts()+'</div><div class="kp-t"><div><span>Total payroll</span><b>'+u(c+t)+'</b></div><div class="kp-s"><i><i style="flex:'+c+';background:#F4B8C4"></i><i style="flex:'+t+';background:#D6D6D6"></i></i><p><span><u style="background:#F4B8C4"></u>Commission <b>'+u(c)+'</b></span><span><u style="background:#D6D6D6"></u>Tips <b>'+u(t)+'</b></span><span>Hours <b>'+sum('h')+'</b></span></p></div></div><div class="kp-g kp-hd"><span>Artist</span><span>Hours</span><span>Services</span><span>Commission</span><span>Tips</span><span>Total</span><span>Status</span></div>'+S.map(function(e,i){return '<button type="button" class="kp-g kp-r'+(cur==e?' sel':'')+'" data-i="'+i+'"><span class="kp-n"><span class="kx-av">'+e.a+'</span>'+e.n+'</span><span>'+e.h.toFixed(1)+'</span><span>'+u(e.s)+'</span><span>'+u(e.c)+'</span><span>'+u(e.t)+'</span><span style="font-weight:600">'+u(e.c+e.t)+'</span><span>'+badge(e)+'</span></button>'}).join('')+'<div class="kp-g kp-ft"><span>Total</span><span>'+sum('h')+'</span><span>'+u(sum('s'))+'</span><span>'+u(c)+'</span><span>'+u(t)+'</span><span>'+u(c+t)+'</span><span></span></div></div>'}
 function pho(){return '<div class="kx-ptime"><span>1:45</span><span>5G</span></div><div class="kp-pt"><span>Pay sheet, Dec 1 to 14</span><strong>'+u(sum('c')+sum('t'))+'</strong><span>'+u(sum('c'))+' commission, '+u(sum('t'))+' tips</span></div><div class="kx-pl">'+S.map(function(e,i){return '<button type="button" class="kp-pr" data-i="'+i+'"><span class="kx-av" style="width:42px;height:42px">'+e.a+'</span><span><b>'+e.n+'</b><small>'+e.h.toFixed(1)+' hours</small></span><em>'+u(e.c+e.t)+'<small>'+LB[e.st]+'</small></em></button>'}).join('')+'<button type="button" class="kx-go" data-a="all">Send pay stubs</button><button type="button" class="kx-2" data-a="xls">Export to Excel</button></div>'}
 function draw(){small=innerWidth<=860;var H=small?ph:scr,had=H.querySelector('.kx-dr');$('kpFit').hidden=small;$('kpPh').hidden=!small;H.innerHTML=(small?pho():tab())+drawer()+(toast?'<div class="kx-toast" role="status">'+toast+'</div>':'');CLEO.keep(H);if(had&&cur)H.querySelector('.kx-dr').style.animation='none';fit()}
 function fit(){if((innerWidth<=860)!=small)return draw();var w=root.clientWidth-24;if(small||w<=0)return;z=Math.min(1,(w-8)/1248);$('kpTab').style.transform='translate('+Math.max(4,(w-1248*z)/2)+'px,4px) scale('+z+')';$('kpFit').style.height=(872*z+60)+'px'}
@@ -3478,9 +3478,9 @@ header .su,header a.si,.btn,.btn.k,.btn.ol,.fold-btn,.mbtn,.sheet button.sub,.ac
 .tg:has(input:checked){border-color:#111!important;background:#fff!important}
 @media(max-width:620px){.pr-inc ul{grid-template-columns:1fr}#compare .cv-bars .b b{font-size:28px}#compare .cv-bars .b.me b{font-size:32px}}
 
-/* templates default: one shared pastel (light mint) across all cards */
-#templates.mix .tp.cx{--b:#BFE3D0;--bt:#111;--bg:#FAFCFB;background:#FAFCFB!important;border-color:#DDEFE5!important}
-#templates.mix .tp.cx .cx-btn{background:#BFE3D0!important;color:#111!important}
+/* templates default: one shared pastel (light pink) across all cards */
+#templates.mix .tp.cx{--b:#FBDDE3;--bt:#111;--bg:#FFFBFC;background:#FFFBFC!important;border-color:#F6E3E7!important}
+#templates.mix .tp.cx .cx-btn{background:#FBDDE3!important;color:#111!important}
 
 @media(max-width:1279px){.ix{background:#F7F4EE!important}}
 
@@ -3754,8 +3754,8 @@ html body .nl-row{background:#FFFFFF!important}
 @media(min-width:1280px){html body .ix::before{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.95) 32%,rgba(255,255,255,.8) 39%,rgba(255,255,255,.3) 44%,rgba(255,255,255,0) 47.5%)!important}}
 </style>
 <style id="bw">
-/* Dec 21 (final): black text and buttons, one white background, and the calendar's own six pastels as accents */
-:root{--p1:#FBDDE3;--p2:#FDE6D6;--p3:#D9F0E3;--p4:#E6DFF7;--p5:#D9E8FA;--p6:#FCF2CB}
+/* Dec 21 (final): black text and buttons, one white background, one pastel (pink) on the page; other pastels only inside the calendar, by service */
+:root{--p1:#FBDDE3;--p2:#FBDDE3;--p3:#FBDDE3;--p4:#FBDDE3;--p5:#FBDDE3;--p6:#FBDDE3}
 html body #compare .seg2 button.on,html body #compare .tgs button[aria-pressed=true]{background:var(--p2)!important;border-color:var(--p2)!important;color:#111!important}
 html body #compare .cv-bars .b.me{background:var(--p2)!important}
 html body #compare .cash i:nth-child(3n+1){background:var(--p1)!important}html body #compare .cash i:nth-child(3n+2){background:var(--p6)!important}html body #compare .cash i:nth-child(3n){background:var(--p3)!important}
@@ -3784,7 +3784,7 @@ html body #features .wk-cd:nth-child(6n+1) .ic{background:var(--p1)}html body #f
 html body #tools .tl-n>div:nth-child(1) i{background:var(--p1)}html body #tools .tl-n>div:nth-child(2) i{background:var(--p5)}html body #tools .tl-n>div:nth-child(3) i{background:var(--p3)}html body #tools .tl-n>div:nth-child(4) i{background:var(--p6)}
 html body #tools .tl-c .m-g span.on{background:var(--p2)!important;border-color:var(--p2)!important;color:#111}
 html body #tools .tl-c .m-ok{background:var(--p3)!important}
-html body #tools .tl-c .m-bar i,html body #tools .tl-c .m-ch i{background:#F9CDB5!important}html body #tools .tl-c .m-ch i:nth-child(2n){background:#BFD7F3!important}
+html body #tools .tl-c .m-bar i,html body #tools .tl-c .m-ch i{background:#F4B8C4!important}html body #tools .tl-c .m-ch i:nth-child(2n){background:#E3E3E3!important}
 html body #tools .tl-c .m-ph span{background:var(--p2)!important}html body #tools .tl-c .m-ph span:nth-child(2n){background:var(--p4)!important}
 /* calendar: soft pastels throughout */
 html body .kx-band,html body .kx-gut,html body .px-hd,html body .px-gut{background:#F5F3FA!important}
@@ -3802,7 +3802,7 @@ html body #features .wk-cd,html body #ask .qz-k,html body #pricing .calc,html bo
 html body #ask .qz-p{background:var(--p4)!important}html body #ask .qz-k{border:0!important}
 html body #compare .cv-body{border:1px solid #E8E8E8!important}
 html body #compare .cv-bars .b:not(.me){background:#fff!important;box-shadow:inset 0 0 0 1px #E8E8E8}
-html body #compare .sbs .me,html body #compare .sbs thead th.me,html body #compare .sbs tbody tr:hover td.me{background:var(--p2)!important;border-bottom-color:#F5D3BC!important}
+html body #compare .sbs .me,html body #compare .sbs thead th.me,html body #compare .sbs tbody tr:hover td.me{background:var(--p2)!important;border-bottom-color:#F3C6CF!important}
 html body #compare .sbs .add{background:#F1F1F1}
 html body #compare .cnt button{background:#fff;border:1px solid #DDD}
 html body .mo-btn{background:#fff!important;box-shadow:inset 0 0 0 1px #DDD!important}
@@ -3875,6 +3875,21 @@ html body #pocket .pk-g{position:static;padding:14px 16px;border-radius:16px;tex
 html body #pocket .pk-g b{font-size:26px}html body #pocket .pk-g span{font-size:12.5px}
 }
 @media(max-width:860px){.bk2-notes{padding:0 20px}}
+/* one accent: cards stay white, only the active one is pink */
+html body #compare .why-g>div:nth-child(n):not(.on),html body #switching li:nth-child(n):not(.on){background:#fff!important;box-shadow:inset 0 0 0 1px #E3E3E3}
+html body #compare .why-g>div.on:nth-child(n),html body #switching li.on:nth-child(n){background:var(--p1)!important;box-shadow:none}
+html body #compare .why-g>div,html body #switching li{transition:background .25s}
+html body #switching .mg-lane em:nth-child(n){background:#fff!important;box-shadow:inset 0 0 0 1px #DDD!important}
+html body #pocket .pk-g{background:#fff!important;border:1px solid #E3E3E3!important}html body #pocket .pk-g.g4{background:var(--p1)!important;border-color:var(--p1)!important}
+html body #compare .cash i:nth-child(n){box-shadow:none!important}
+html body #booking .bk2 .bk2-steps .dn{background:#F1F1F1}
+html body #booking .bk2 .bk2-bar i:nth-child(n){background:#E3E3E3}
+html body #tools .tl-c .m-g span.on{background:#111!important;border-color:#111!important;color:#fff!important}
+html body .kx-av{background:#EFEFEF!important;color:#444!important}
+html body .kx .ka-c.on{background:var(--p1)!important}
+html body .kp-b{background:#F1F1F1}html body .kp-b.ok{background:var(--p1)}
+html body .kx-band,html body .kx-gut,html body .px-hd,html body .px-gut{background:#F7F7F7!important}
+html body .kx .kx-e.tc{border-color:#E59AAA!important}
 </style>
 </body>
 
