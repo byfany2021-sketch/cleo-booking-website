@@ -1694,9 +1694,14 @@ go('calendar');
   <div class="bk2-notes"><div><i style="--c:#111"></i><b>Deposits</b>Hold the spot with a card, set per service.</div><div><i style="--c:#111"></i><b>Policies</b>Cancellation rules shown before they book.</div><div><i style="--c:#111"></i><b>Waitlist</b>Full day? Clients join in one tap.</div><div><i style="--c:#111"></i><b>Your domain</b>Your own web address and logo.</div></div>
   <div class="cv2" aria-label="What your clients see">
     <div class="cv2-hd"><span class="eb up">What your clients see</span><p>Your own booking page, on their phone or laptop. One question at a time, done in under a minute.</p></div>
-    <div class="cv2-st">
+    <div class="cv2-tabs" role="tablist"><button class="on" data-v="app" role="tab">Booking page</button><button data-v="site" role="tab">On your website</button></div>
+    <div class="cv2-st" data-v="app">
       <div class="cv2-web"><div class="cv2-bar"><i></i><i></i><i></i><span>book.lumibeauty.example</span></div><video src="assets/demo-booking-desktop.mp4" poster="assets/demo-booking-desktop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Booking page on a laptop"></video></div>
       <div class="cv2-ph"><video src="assets/demo-booking-phone.mp4" poster="assets/demo-booking-phone-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Booking page on a phone"></video></div>
+    </div>
+    <div class="cv2-st" data-v="site" hidden>
+      <div class="cv2-web"><div class="cv2-bar"><i></i><i></i><i></i><span>lumibeauty.example</span></div><video src="assets/demo-site-desktop.mp4" poster="assets/demo-site-desktop.jpg" muted loop playsinline preload="none" aria-label="Booking built into the salon's own website, on a laptop"></video></div>
+      <div class="cv2-ph"><video src="assets/demo-site-phone.mp4" poster="assets/demo-site-phone.jpg" muted loop playsinline preload="none" aria-label="Booking built into the salon's own website, on a phone"></video></div>
     </div>
   </div>
   <div class="cta"><a class="btn k" href="booking.html">Try the booking page</a></div>
@@ -4302,7 +4307,10 @@ html body:not(#z1):not(#z2) #templates .tp.cx.bkimg video{display:block;width:10
 .cv2-ph{position:absolute;right:0;bottom:-30px;width:230px;padding:8px;border-radius:40px;background:#fff;box-shadow:0 40px 70px -30px rgba(60,45,30,.45),0 0 0 1px rgba(0,0,0,.08)}
 .cv2-ph video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:32px}
 @media(max-width:860px){.cv2-st{padding-right:0}.cv2-web{display:none}.cv2-ph{position:relative;right:auto;bottom:auto;margin:0 auto;width:min(270px,78vw)}}
-</style></body>
+.cv2-tabs{display:flex;justify-content:center;gap:6px;margin:0 0 24px}.cv2-tabs button{border:0!important;padding:9px 18px;border-radius:99px;background:#EFEBE4;font-size:13px;color:#222026}.cv2-tabs button.on{background:#222026;color:#fff}
+.cv2-st[hidden]{display:none!important}
+</style>
+<script>(function(){var t=document.querySelectorAll('.cv2-tabs button');t.forEach(function(b){b.onclick=function(){t.forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.cv2-st').forEach(function(st){var on=st.dataset.v===b.dataset.v;st.hidden=!on;st.querySelectorAll('video').forEach(function(v){if(on){v.play().catch(function(){})}else{v.pause()}})})}})})();</script></body>
 
 
 </html>
