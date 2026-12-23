@@ -2051,12 +2051,12 @@ new ResizeObserver(fit).observe(root);draw();
 <section id="pricing">
   <div class="pr-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Pricing</span><h2 class="up">One plan. Everything in it.</h2><p class="pr-sub">Starting price a month</p></div>
   <div class="wrap2">
-    <div class="pr-inc"><h3 class="up">Included in $15</h3><div class="fold" data-h="300"><ul><li>Online booking</li><li>Checkout</li><li>Payroll</li><li>Forms &amp; waivers</li><li>Text &amp; email campaigns</li><li>Loyalty &amp; referrals</li><li>Gift cards &amp; memberships</li><li>Inventory</li><li>Reports</li><li>Kiosk &amp; time clock</li><li>Photo gallery</li><li>Automations</li></ul></div><button type="button" class="fold-btn" data-more="See all 12 tools" data-less="Show less">See all 12 tools</button><p class="pr-fine">Card rates under Vagaro's · 30 days free · no card · no contract</p></div>
+    <div class="pr-inc"><h3 class="up pr-tab sand">Included in <mark class="hl">$15</mark></h3><div class="fold" data-h="300"><ul><li>Online booking</li><li>Checkout</li><li>Payroll</li><li>Forms &amp; waivers</li><li>Text &amp; email campaigns</li><li>Loyalty &amp; referrals</li><li>Gift cards &amp; memberships</li><li>Inventory</li><li>Reports</li><li>Kiosk &amp; time clock</li><li>Photo gallery</li><li>Automations</li></ul></div><button type="button" class="fold-btn" data-more="See all 12 tools" data-less="Show less">See all 12 tools</button><p class="pr-fine">Card rates under Vagaro's · 30 days free · no card · no contract</p></div>
     <div class="calc" id="calc">
-      <h3 class="up">Build your plan</h3>
-      <div class="row"><span>Active staff<small>$10 each after the first · inactive free</small></span><span class="stp"><button type="button" data-k="s" data-d="-1" aria-label="Fewer staff">−</button><output id="os">3</output><button type="button" data-k="s" data-d="1" aria-label="More staff">+</button></span></div>
-      <div class="row"><span>Locations<small>$29 each extra</small></span><span class="stp"><button type="button" data-k="l" data-d="-1" aria-label="Fewer locations">−</button><output id="ol">1</output><button type="button" data-k="l" data-d="1" aria-label="More locations">+</button></span></div>
-      <label class="tg"><input type="checkbox" id="ot" checked><span><b>Business number</b><small>$15 a month · 100 texts included, then 2¢</small></span></label>
+      <h3 class="up pr-tab lav">Build your plan</h3>
+      <div class="row"><span>Active staff<small><em class="pp">$10</em> each after the first · inactive free</small></span><span class="stp"><button type="button" data-k="s" data-d="-1" aria-label="Fewer staff">−</button><output id="os">3</output><button type="button" data-k="s" data-d="1" aria-label="More staff">+</button></span></div>
+      <div class="row"><span>Locations<small><em class="pp">$29</em> each extra</small></span><span class="stp"><button type="button" data-k="l" data-d="-1" aria-label="Fewer locations">−</button><output id="ol">1</output><button type="button" data-k="l" data-d="1" aria-label="More locations">+</button></span></div>
+      <label class="tg"><input type="checkbox" id="ot" checked><span><b>Business number</b><small><em class="pp">$15</em> a month · 100 texts included, then 2¢</small></span></label>
       <div class="row"><span>Texts a month</span><span class="stp"><button type="button" data-k="x" data-d="-100" aria-label="Fewer texts">−</button><output id="ox">300</output><button type="button" data-k="x" data-d="100" aria-label="More texts">+</button></span></div>
       <label class="tg"><input type="checkbox" id="oa"><span><b>AI receptionist</b><small>$49 a month · 150 minutes included, then 25¢</small></span></label>
       <div class="row"><span>AI minutes</span><span class="stp"><button type="button" data-k="m" data-d="-50" aria-label="Fewer minutes">−</button><output id="om">150</output><button type="button" data-k="m" data-d="50" aria-label="More minutes">+</button></span></div>
@@ -4254,7 +4254,33 @@ html body:not(#z1):not(#z2) #faq{background:#fff!important}html body:not(#z1):no
 </style>
 <script id="order1222js">(function(){var ids=['pocket','features','tools','ftabs','booking','checkout','receptionist','payroll','templates','pricing','compare','switching','story','voices','faq','start'];
 var ref=document.querySelector('.ix-st')||document.getElementById('intro');ids.forEach(function(i){var e=document.getElementById(i);if(e&&ref){ref.after(e);ref=e}});})();</script>
-</body>
+
+<style id="prpal1222">
+html body:not(#z1):not(#z2) #pricing{background:linear-gradient(180deg,#F7F4F0 0%,#F3F0F6 50%,#FAF7F3 100%)!important;color:#222026}
+html body:not(#z1):not(#z2) #pricing .eb{color:#8C76B8!important}html body:not(#z1):not(#z2) #pricing h2{color:#222026!important}
+html body:not(#z1):not(#z2) #pricing .pr-inc,html body:not(#z1):not(#z2) #pricing .calc{position:relative;background-color:#fff!important;background-image:radial-gradient(#ECE6E2 1px,transparent 1.5px)!important;background-size:16px 16px!important;padding-left:64px!important;border:0!important;box-shadow:0 1px 0 rgba(0,0,0,.02)!important}
+html body:not(#z1):not(#z2) #pricing .pr-inc::before,html body:not(#z1):not(#z2) #pricing .calc::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:30px;background:radial-gradient(circle at 18px 50%,#F6F2EF 0 5px,#D9D1CC 5px 6.5px,transparent 7px) 0 0/30px 34px repeat-y;pointer-events:none}
+html body:not(#z1):not(#z2) #pricing .pr-inc::after,html body:not(#z1):not(#z2) #pricing .calc::after{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:1.5px dashed #E2DBD6;pointer-events:none}
+html body:not(#z1):not(#z2) #pricing .calc{box-shadow:inset 0 0 0 1.5px #151317!important}
+html body:not(#z1):not(#z2) #pricing .pr-tab{display:inline-block;width:fit-content!important;max-width:100%;padding:7px 14px!important;border-radius:99px;color:#222026!important;margin-bottom:14px!important}
+html body:not(#z1):not(#z2) #pricing .pr-tab.sand{background:#E9DFD2}html body:not(#z1):not(#z2) #pricing .pr-tab.lav{background:#D9CCF2}
+html body:not(#z1):not(#z2) #pricing mark.hl{background:linear-gradient(transparent 55%,#EADFD1 55%);color:#8C76B8;padding:0 2px}
+html body:not(#z1):not(#z2) #pricing .pr-tab.sand mark.hl{background:linear-gradient(transparent 55%,#F4ECE1 55%)}
+html body:not(#z1):not(#z2) #pricing em.pp{font-style:normal;color:#8C76B8;font-weight:600}
+html body:not(#z1):not(#z2) #pricing li,html body:not(#z1):not(#z2) #pricing .row>span:first-child,html body:not(#z1):not(#z2) #pricing .tg b{color:#222026!important}
+html body:not(#z1):not(#z2) #pricing small,html body:not(#z1):not(#z2) #pricing #brk,html body:not(#z1):not(#z2) #pricing .tg small{color:#6B6870!important}
+html body:not(#z1):not(#z2) #pricing li{background:linear-gradient(#EEE8E4,#EEE8E4) 56px 100%/calc(100% - 56px) 1px no-repeat!important}
+html body:not(#z1):not(#z2) #pricing li:last-child{background:none!important}
+html body:not(#z1):not(#z2) #pricing li::before{background-color:#222026!important;border-color:#222026!important}
+html body:not(#z1):not(#z2) #pricing .calc .row{border-bottom:1px solid #EEE8E4!important}
+html body:not(#z1):not(#z2) #pricing .stp button{background:#E7E0F3!important;color:#222026!important;border-color:transparent!important}
+html body:not(#z1):not(#z2) #pricing .stp button[data-k="l"]{background:#DCEBDB!important}
+html body:not(#z1):not(#z2) #pricing .tg input:checked+span,html body:not(#z1):not(#z2) #pricing .tg:has(input:checked){border-color:#222026!important}
+html body:not(#z1):not(#z2) #pricing .tg input{accent-color:#222026}
+html body:not(#z1):not(#z2) #pricing #ototal{color:#222026;background:linear-gradient(transparent 58%,#DED5F1 58%);padding:0 4px}
+html body:not(#z1):not(#z2) #pricing .calc a.btn.k{background:#151317!important;color:#fff!important}
+html body:not(#z1):not(#z2) #pricing .pr-inc a.btn,html body:not(#z1):not(#z2) #pricing .pr-inc .btn{background:#222026!important}
+</style></body>
 
 
 </html>
