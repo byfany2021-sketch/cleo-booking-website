@@ -236,6 +236,8 @@
 [data-ct-root]:not(:has([data-ct-form-look])) main>.mb-3.justify-between:has(>a.rounded-full){margin-bottom:8px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) main>p.mb-3:has(>.lucide-map-pin){margin:-35px 80px 8px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) main>ol{margin-bottom:8px!important}
+[data-ct-root]:not(:has([data-ct-form-look])) main>ol a{margin-top:-12px;min-height:22px;position:relative}
+[data-ct-root]:not(:has([data-ct-form-look])) main>ol>li[aria-current]>span:first-child{top:13px}
 [data-ct-root]:not(:has([data-ct-form-look])) main h1,[data-ct-root]:not(:has([data-ct-form-look])) main>ol~.mb-4:has(>h1){font-size:21px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) main>ol~.mb-4:has(>h1){margin-bottom:14px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) main>ol:has(>li:nth-child(2)[aria-current])~.mb-4>p{display:none!important}
