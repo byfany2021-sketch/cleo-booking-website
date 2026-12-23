@@ -1692,6 +1692,13 @@ go('calendar');
   <div class="bk-notes"><div><b>Deposits</b>Hold the spot with a card, set per service.</div><div><b>Policies</b>Cancellation rules shown before they book.</div><div><b>Waitlist</b>Full day? Clients join the waitlist in one tap.</div><div><b>Your domain</b>Use your own web address and logo.</div></div>
   <div class="pln pln-big" data-pln="big"></div>
   <div class="bk2-notes"><div><i style="--c:#111"></i><b>Deposits</b>Hold the spot with a card, set per service.</div><div><i style="--c:#111"></i><b>Policies</b>Cancellation rules shown before they book.</div><div><i style="--c:#111"></i><b>Waitlist</b>Full day? Clients join in one tap.</div><div><i style="--c:#111"></i><b>Your domain</b>Your own web address and logo.</div></div>
+  <div class="cv2" aria-label="What your clients see">
+    <div class="cv2-hd"><span class="eb up">What your clients see</span><p>Your own booking page, on their phone or laptop. One question at a time, done in under a minute.</p></div>
+    <div class="cv2-st">
+      <div class="cv2-web"><div class="cv2-bar"><i></i><i></i><i></i><span>book.lumibeauty.example</span></div><video src="assets/demo-booking-desktop.mp4" poster="assets/demo-booking-desktop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Booking page on a laptop"></video></div>
+      <div class="cv2-ph"><video src="assets/demo-booking-phone.mp4" poster="assets/demo-booking-phone-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Booking page on a phone"></video></div>
+    </div>
+  </div>
   <div class="cta"><a class="btn k" href="booking.html">Try the booking page</a></div>
 </section>
 
@@ -1919,7 +1926,7 @@ new ResizeObserver(fit).observe(root);draw();
     <p class="ds-n">The same settings you get in Cleo under Settings → Design. Change one and every page your clients see changes with it. Sample salon.</p>
   </div>
   <div class="tpl-g">
-    <figure><div class="tp cx bkimg"><img src="assets/demo-booking-phone.jpg" alt="Client booking page on a phone: choose a service" loading="lazy"></div><figcaption>Booking page</figcaption></figure>
+    <figure><div class="tp cx bkimg"><video src="assets/demo-booking-phone.mp4" poster="assets/demo-booking-phone-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Client booking page on a phone"></video></div><figcaption>Booking page</figcaption></figure>
     <figure><div class="tp cx sm"><div class="cx-hd"><span class="mlogo"></span><small>Text message · Today 9:41 AM</small></div><div class="cx-bu">Hi Olivia, a reminder of your volume fill with Camille tomorrow at 11:00. Reply C to confirm.</div><div class="cx-bu me">C</div><div class="cx-bu">Thank you, you're confirmed. See you tomorrow.</div><div class="cx-ts">Three weeks later</div><div class="cx-bu">Time for your fill? Book in one tap: cleo.link/maison</div></div><figcaption>Reminder texts</figcaption></figure>
     <figure><div class="tp cx em2"><div class="cx-hero"></div><div class="cx-em"><span class="mlogo sm"></span><b>Holiday glow</b><p>15% off every facial this week. Book by Sunday, December 21.</p><div class="cx-btn">Book now</div><div class="cx-ft">Unsubscribe · View in browser</div></div></div><figcaption>Email campaigns</figcaption></figure>
     <figure><div class="tp cx"><div class="cx-hd">E-gift card</div><div class="cx-card"><span class="mlogo inv"></span><em>$100</em></div><div class="cx-lb">Amount</div><div class="cx-am"><i>$50</i><i class="on">$100</i><i>$150</i></div><div class="cx-f"><label>To<span>Mia</span></label><label>From<span>Olivia</span></label></div><div class="cx-btn">Send gift card</div></div><figcaption>Gift cards</figcaption></figure>
@@ -4281,7 +4288,21 @@ html body:not(#z1):not(#z2) #pricing #ototal{color:#222026;background:linear-gra
 html body:not(#z1):not(#z2) #pricing .calc a.btn.k{background:#151317!important;color:#fff!important}
 html body:not(#z1):not(#z2) #pricing .pr-inc a.btn,html body:not(#z1):not(#z2) #pricing .pr-inc .btn{background:#222026!important}
 </style>
-<style id="bkimg1223">html body:not(#z1):not(#z2) #templates .tp.cx.bkimg{padding:0!important;overflow:hidden;background:#fff!important}html body:not(#z1):not(#z2) #templates .tp.cx.bkimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}</style></body>
+<style id="bkimg1223">html body:not(#z1):not(#z2) #templates .tp.cx.bkimg{padding:0!important;overflow:hidden;background:#fff!important}html body:not(#z1):not(#z2) #templates .tp.cx.bkimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}</style>
+<style id="cv2css">
+html body:not(#z1):not(#z2) #templates .tp.cx.bkimg video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cv2{max-width:1180px;margin:70px auto 10px;padding:0 20px}
+.cv2-hd{text-align:center;margin-bottom:28px}.cv2-hd p{max-width:560px;margin:10px auto 0;color:#6B6870;font-size:17px;line-height:1.6}
+.cv2-st{position:relative;padding-right:150px}
+.cv2-web{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,45,30,.3),0 0 0 1px rgba(0,0,0,.06)}
+.cv2-bar{display:flex;align-items:center;gap:6px;padding:11px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
+.cv2-bar i{width:9px;height:9px;border-radius:50%;background:#E6E1DA}
+.cv2-bar span{margin-left:12px;background:#F6F3EE;border-radius:99px;padding:4px 14px;font-size:11px;color:#8a8580}
+.cv2-web video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cv2-ph{position:absolute;right:0;bottom:-30px;width:230px;padding:8px;border-radius:40px;background:#fff;box-shadow:0 40px 70px -30px rgba(60,45,30,.45),0 0 0 1px rgba(0,0,0,.08)}
+.cv2-ph video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:32px}
+@media(max-width:860px){.cv2-st{padding-right:0}.cv2-web{display:none}.cv2-ph{position:relative;right:auto;bottom:auto;margin:0 auto;width:min(270px,78vw)}}
+</style></body>
 
 
 </html>
