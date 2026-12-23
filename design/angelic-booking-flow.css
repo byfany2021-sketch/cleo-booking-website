@@ -171,20 +171,20 @@
 [data-ct-root]:not(:has([data-ct-form-look])) main>ol>li[aria-current]>span:first-child{position:static}
 }
 @media(min-width:1024px){
-[data-ct-root]:not(:has([data-ct-form-look])) [data-ct-header]{padding:0;height:67px;overflow:visible;position:static!important}
+[data-ct-root]:not(:has([data-ct-form-look])) [data-ct-header]{padding:0;height:67px;overflow:visible;position:relative!important}
 [data-ct-root]:not(:has([data-ct-form-look])) [data-ct-header]>div:not([data-ct-cover]):not(.absolute)>.items-start{height:66px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) [data-ct-header] .items-start>img{left:3.4vw;top:16px;width:34px!important;height:34px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) [data-ct-header] .items-start h1{font-size:17px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) [data-ct-header]>.absolute{height:67px}
 [data-ct-root]:not(:has([data-ct-form-look])) [data-ct-header] nav{justify-content:flex-start!important;padding:0 0 0 calc(3.4vw + 54px)!important;height:66px}
-[data-ct-root]:not(:has([data-ct-form-look])) main{max-width:none!important;margin:0!important;padding:28px 3.4vw 60px!important}
+[data-ct-root]:not(:has([data-ct-form-look])) main{position:relative;max-width:none!important;margin:0!important;padding:28px 3.4vw 60px!important}
 [data-ct-root]:not(:has([data-ct-form-look]))>footer>.border{max-width:none;margin:0;padding:34px 3.4vw 26px!important}
 [data-ct-root]:not(:has([data-ct-form-look])):not(:has([data-ct-header] nav a:is([href="/"],[href="/book/angelic-beauty"]))) main,[data-ct-root]:not(:has([data-ct-form-look])):not(:has([data-ct-header] nav a:is([href="/"],[href="/book/angelic-beauty"])))>footer>.border{padding-left:33.2vw!important}
 [data-ct-root]:not(:has([data-ct-form-look])):not(:has([data-ct-header] nav a:is([href="/"],[href="/book/angelic-beauty"]))) main{min-height:680px}
 [data-ct-root]:not(:has([data-ct-form-look])):not(:has([data-ct-header] nav a:is([href="/"],[href="/book/angelic-beauty"]))) [data-ct-cover]{display:block!important;position:absolute!important;top:91px;left:3.4vw;width:26.8vw!important;height:23.2vw!important;z-index:2;transition:none!important}
 [data-ct-root]:not(:has([data-ct-form-look])) [data-ct-cover] img{object-position:62% 40%!important}
 [data-ct-root]:not(:has([data-ct-form-look])) [data-compact=false] [data-ct-header]>div:not([data-ct-cover]):not(.absolute)>.flex-wrap{position:absolute;top:calc(23.2vw + 104px);left:3.4vw;width:26.8vw;margin:0!important;justify-content:flex-start!important}
-[data-ct-root]:not(:has([data-ct-form-look])) main>ol~.mb-5:has(>div>dl){position:absolute;left:3.4vw;top:calc(23.2vw + 110px);width:26.8vw;margin:0!important;padding:0!important;background:none!important;display:block!important}
+[data-ct-root]:not(:has([data-ct-form-look])) main>ol~.mb-5:has(>div>dl){position:absolute;left:3.4vw;top:calc(23.2vw + 43px);width:26.8vw;margin:0!important;padding:0!important;background:none!important;display:block!important}
 [data-ct-root]:not(:has([data-ct-form-look])) main>ol~.mb-5:has(>div>dl)>img{display:none}
 [data-ct-root]:not(:has([data-ct-form-look])) main>ol~.mb-5 dl{gap:0!important;grid-template-columns:86px 1fr!important;margin-top:8px!important}
 [data-ct-root]:not(:has([data-ct-form-look])) main>ol~.mb-5 dl :is(dt,dd){border-top:1px solid #e6e6e6;padding:9px 0}
