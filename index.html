@@ -406,6 +406,28 @@ header nav{align-items:center!important}
 #top .aix{animation:aibob 3.2s ease-in-out 1s infinite!important;transform-origin:50% 100%}
 #top .aix svg{animation:aitw 2.4s ease-in-out infinite!important}
 @media (prefers-reduced-motion:reduce){#top .aix,#top .aix svg{animation:none!important}}
+
+/* lens reports 1224 */
+@media (max-width:860px){.lens-call{position:relative!important;left:auto!important;top:auto!important;width:auto!important;max-width:320px;margin:16px auto 0;text-align:center}.lens-call::before,.lens-call::after{display:none}.lens-stage{overflow:hidden}}
+
+.lens-stage{position:relative;max-width:1040px;margin:0 auto;border-radius:14px;overflow:visible;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.25),0 0 0 1px #E5E5E5;cursor:none}
+.lens-img{display:block;width:100%;border-radius:14px}
+.lens-glass{position:absolute;left:0;top:0;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;border:3px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 6px rgba(255,255,255,.7);background-repeat:no-repeat;pointer-events:none;transition:left .9s cubic-bezier(.65,0,.35,1),top .9s cubic-bezier(.65,0,.35,1);z-index:3}
+.lens-glass i{position:absolute;width:16px;height:70px;background:#111;border-radius:8px;right:-30px;bottom:-62px;transform:rotate(-45deg);transform-origin:top center}
+.lens-stage.follow .lens-glass{transition:none}
+.lens-call{position:absolute;z-index:4;width:250px;padding:16px 18px;background:#111;color:#fff;text-align:left;border-radius:10px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.lens-call.on{opacity:1;transform:none}
+.lens-call b{display:block;font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.lens-call span{display:block;font:300 14px/1.5 Jost,Arial,sans-serif;color:#E8E8E8}
+.lens-call::before{content:"";position:absolute;top:50%;width:46px;height:2px;background:#111}
+.lens-call::after{content:"";position:absolute;top:calc(50% - 6px);width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.lens-call.r::before{right:100%}.lens-call.r::after{right:calc(100% + 42px);border-right:10px solid #111}
+.lens-call.l::before{left:100%}.lens-call.l::after{left:calc(100% + 42px);border-left:10px solid #111}
+.lens-dots{display:flex;gap:10px;justify-content:center;margin-top:26px}
+.lens-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid #111;background:transparent;cursor:pointer}
+.lens-dots button.on{background:#111}
+.lens-note{margin:14px 0 0;font-size:12px;color:#8A8590}
+@media (max-width:860px){#lens2{padding:72px 18px 80px!important}#lens2 h2{font-size:30px!important}.lens-glass{width:120px;height:120px;margin:-60px 0 0 -60px;border-width:2px}.lens-glass i{width:10px;height:40px;right:-16px;bottom:-34px}.lens-call{width:170px;padding:10px 12px}.lens-call span{font-size:12px}.lens-call b{font-size:9.5px}.lens-call::before{width:22px}.lens-call.r::after{right:calc(100% + 18px)}.lens-call.l::after{left:calc(100% + 18px)}.lens-stage{cursor:default}}
 </style>
 
 </head>
@@ -582,6 +604,25 @@ header nav{align-items:center!important}
   <div class="sqline"></div>
   <div class="sqg"><div class="sqc rv"><p class="sql">Day one</p><h3 class="sqt">Online booking</h3><p class="sqx">Your own booking page, deposits and card on file, waitlist and gift cards, live the same afternoon.</p><div class="sqf"><details class="sqq"><summary>How do clients book?</summary><p>From your booking page link, on any phone or computer. Nothing to download.</p></details><details class="sqq"><summary>Can I take deposits?</summary><p>Yes. Deposits and card on file are built in, with your own cancellation rules.</p></details><details class="sqq"><summary>Does it work for a team?</summary><p>Yes. Each staff member gets their own calendar and hours.</p></details></div><a class="sqb" href="#does">Learn more</a></div><div class="sqc rv"><p class="sql">Around the clock</p><h3 class="sqt">AI receptionist</h3><p class="sqx">It answers calls and texts on your business number, books and moves visits, and hands off to your team.</p><div class="sqf"><details class="sqq"><summary>What does it cost?</summary><p>$49 a month with 150 minutes included, then 25¢ a minute.</p></details><details class="sqq"><summary>Can I hear it first?</summary><p>Yes. Play the sample call above. AI voices, sample names.</p></details><details class="sqq"><summary>Does it replace my front desk?</summary><p>It picks up when your team can’t, and hands the hard ones back to them.</p></details></div><a class="sqb" href="#aiday">Hear a sample call</a></div><div class="sqc rv"><p class="sql">Every visit</p><h3 class="sqt">Checkout &amp; payroll</h3><p class="sqx">Checkout, packages, memberships, tips and payroll in the same app your team books in.</p><div class="sqf"><details class="sqq"><summary>What are the card rates?</summary><p>In person from 2.1% + 15¢.</p></details><details class="sqq"><summary>Packages and memberships?</summary><p>Yes, sold and tracked at checkout.</p></details><details class="sqq"><summary>Is payroll included?</summary><p>Yes, payroll is part of the $15 plan.</p></details></div><a class="sqb" href="#pricing2">See pricing</a></div></div>
 </section>
+
+<section id="lens2" style="background: #F7F7F7; padding: 100px 32px 110px">
+  <div style="max-width: 1120px; margin: 0 auto; text-align: center">
+    <p style="margin: 0 0 18px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400">Reports, out in the open</p>
+    <h2 style="margin: 0 auto; max-width: 760px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1.15">See every number. <em>Nothing hidden.</em></h2>
+    <p style="margin: 18px auto 0; max-width: 600px; font-size: 15.5px; line-height: 1.75; color: #4F494B">Sales, bookings, staff and calls for every location, in plain view. Move the glass over the screen, or let it walk you through.</p>
+    <div class="lens-wrap" style="margin-top: 46px">
+      <div class="lens-stage">
+        <img class="lens-img" src="assets/app/tool-2.jpg" alt="Cleo Reports screen with sample numbers: sales, tips, discounts, bookings by day, for each location">
+        <div class="lens-glass" aria-hidden="true"><i></i></div>
+        <div class="lens-call" aria-live="polite"><b></b><span></span></div>
+      </div>
+      <div class="lens-dots" role="tablist" aria-label="Report highlights"></div>
+      <p class="lens-note">Sample numbers from a demo studio.</p>
+    </div>
+  </div>
+</section>
+
+
 <div class="pr" style="position: relative; height: 620px; background: #F0F0F0"><img src="assets/home/tab4.jpg" alt="Cleo booking site, self checkout, calendar and AI receptionist screens on tablets" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div class="ovl"><p class="ovk">The salon app</p><h2 class="ovh">One calm app</h2><a class="ovb" href="#features2">See more</a></div></div>
 
 <section id="why" style="padding: 90px 32px 110px">
@@ -782,6 +823,42 @@ function init(){
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const io4 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io4.unobserve(e.target); } }), { threshold: 0.6 });
         cs.forEach((c) => { c.textContent = '0' + (c.dataset.suf || ''); io4.observe(c); });
+      }
+    }
+    {
+      const st = d.querySelector('.lens-stage');
+      if (st) {
+        const img = st.querySelector('.lens-img'), gl = st.querySelector('.lens-glass'), cl = st.querySelector('.lens-call'), dots = d.querySelector('.lens-dots');
+        const Z = 2.4;
+        const spots = [
+          [49, 8, 'Every location', 'Switch between studios, or see them all at once.'],
+          [30, 32, 'Sales at a glance', 'Sales, tips and discounts, each compared with last month.'],
+          [60, 21, 'AI daily summary', 'Yesterday explained in a few plain sentences.'],
+          [56, 68, 'Bookings by day', 'Booked and cancelled, day by day. Spot the slow days.'],
+          [52, 14, 'One tap deeper', 'Staff, refunds, memberships and calls, each its own report.']
+        ];
+        let k = 0, timer = null, following = false;
+        const place = (xp, yp) => { const w = st.clientWidth, h = st.clientHeight, x = xp / 100 * w, y = yp / 100 * h, r = gl.offsetWidth / 2;
+          gl.style.left = x + 'px'; gl.style.top = y + 'px';
+          gl.style.backgroundImage = 'url(' + img.currentSrc + ')'; gl.style.backgroundSize = (w * Z) + 'px ' + (h * Z) + 'px';
+          gl.style.backgroundPosition = (r - x * Z) + 'px ' + (r - y * Z) + 'px'; };
+        const show = (i) => { k = i; const sp = spots[i], w = st.clientWidth, r = gl.offsetWidth / 2, gap = (w < 600 ? 22 : 46) + 10;
+          place(sp[0], sp[1]); cl.classList.remove('on');
+          setTimeout(() => { cl.querySelector('b').textContent = sp[2]; cl.querySelector('span').textContent = sp[3];
+            const x = sp[0] / 100 * w, y = sp[1] / 100 * st.clientHeight, right = x < w * 0.55;
+            cl.className = 'lens-call ' + (right ? 'r' : 'l');
+            cl.style.left = right ? (x + r + gap) + 'px' : (x - r - gap - cl.offsetWidth) + 'px';
+            cl.style.top = Math.max(-20, y - cl.offsetHeight / 2) + 'px'; cl.classList.add('on'); }, 650);
+          dots.querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); }); };
+        spots.forEach((sp, i) => { const b = d.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', sp[2]); b.addEventListener('click', () => { show(i); restart(); }); dots.appendChild(b); });
+        const restart = () => { clearInterval(timer); timer = setInterval(() => { if (!following) show((k + 1) % spots.length); }, 4200); };
+        const go = () => { show(0); restart(); };
+        if (img.complete) go(); else img.addEventListener('load', go);
+        window.addEventListener('resize', () => show(k));
+        if (matchMedia('(hover: hover)').matches) {
+          st.addEventListener('mousemove', (e) => { const rc = st.getBoundingClientRect(); following = true; st.classList.add('follow'); cl.classList.remove('on'); place((e.clientX - rc.left) / rc.width * 100, (e.clientY - rc.top) / rc.height * 100); });
+          st.addEventListener('mouseleave', () => { following = false; st.classList.remove('follow'); show(k); });
+        }
       }
     }
     d.querySelectorAll('h2 .cwin, h3 .cwin').forEach((im) => {
