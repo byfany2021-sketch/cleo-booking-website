@@ -545,7 +545,7 @@ section.lux h1.ht{margin:0;font-size:20px;font-weight:600;letter-spacing:1.2px;l
 section.lux .bt{flex-wrap:nowrap;width:100%}section.lux .btn{flex:1;white-space:nowrap;height:44px;padding:0 4px;font-size:10px;font-weight:600;letter-spacing:.1px;display:inline-flex;align-items:center;justify-content:center}
 }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -707,9 +707,9 @@ header.slim nav{display:none}
   <div class="ix-w">
     <div class="ix-t">
       <span class="ix-eb">All-in-one salon software</span>
-      <h1 class="ix-h"><span>The whole salon,</span> <span>run from one app</span></h1>
+      <h1 class="ix-h"><span>The whole salon,</span> <span>run from <em class="ix-em">one app.</em></span></h1>
       <p class="ix-p">Booking, checkout, payroll, texts, forms and an AI receptionist in one app. From $15 a month, with card rates under Vagaro's.</p>
-      <div class="ix-cta"><a class="ix-b" href="https://app.cleobooking.com/sign-up"><span class="bb"></span>Start free for 30 days</a><a class="ix-l" href="#booking">See the app</a></div>
+      <div class="ix-cta"><a class="ix-b" href="https://app.cleobooking.com/sign-up"><span class="bb"></span>Start free for 30 days</a><a class="ix-l ix-demo" href="https://app.cleobooking.com/demo/demo-twosites">Try the demo</a></div>
       <ul class="ix-ch"><li>Card rates from 2.1%</li><li>30 days free</li><li>No card · no contract</li></ul>
     </div>
     <div class="ix-v">
@@ -4339,7 +4339,40 @@ html body:not(#z1):not(#z2) footer .bot{margin-top:18px!important;color:#8C8790!
 </style><style id="logo-o1223">
 html body:not(#z1):not(#z2) .bo::before{width:.80em!important;height:.80em!important;top:.08em!important;transform:none!important;transform:none!important;transform:none!important;left:-.02em!important;box-shadow:inset 0 0 0 .125em currentColor!important}
 html body:not(#z1):not(#z2) .bo::after{width:.45em!important;height:.45em!important;margin-top:-.26em!important;left:.165em!important}
-</style></body>
+</style><style id="warm1223">
+/* hero accent + demo button */
+html body:not(#z1):not(#z2) .ix-h .ix-em{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;text-transform:none;letter-spacing:0;color:#8C76B8;font-size:1.12em;line-height:1}
+html body:not(#z1):not(#z2) a.ix-l.ix-demo{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #222026!important;color:#222026;text-decoration:none!important;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+html body:not(#z1):not(#z2) a.ix-l.ix-demo:hover{background:#222026;color:#fff}
+html body:not(#z1):not(#z2) a.ix-l.ix-demo::after{display:none!important}
+/* hero floating cards: solid and readable */
+html body:not(#z1):not(#z2) .pln[data-pln="hero"] .pln-x{background:#fff!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 14px 34px rgba(34,32,38,.16)!important;border:1px solid rgba(34,32,38,.06)!important;filter:none!important}
+html body:not(#z1):not(#z2) .pln[data-pln="hero"] .pln-x *{opacity:1!important;color:#222026}
+/* features: pastel icons, big numbers, serif titles */
+html body:not(#z1):not(#z2) #features .wk-cd{position:relative}
+html body:not(#z1):not(#z2) #features .wk-cd .ic{background:var(--fc)!important;border:0!important}
+html body:not(#z1):not(#z2) #features .wk-cd .ic svg{stroke:#3a3640!important}
+html body:not(#z1):not(#z2) #features .wk-cd:nth-child(5n+1){--fc:#E7E0F3}
+html body:not(#z1):not(#z2) #features .wk-cd:nth-child(5n+2){--fc:#DCEBDB}
+html body:not(#z1):not(#z2) #features .wk-cd:nth-child(5n+3){--fc:#DCE7F3}
+html body:not(#z1):not(#z2) #features .wk-cd:nth-child(5n+4){--fc:#EADFD1}
+html body:not(#z1):not(#z2) #features .wk-cd:nth-child(5n+5){--fc:#F2E8C9}
+html body:not(#z1):not(#z2) #features .wk-cd .n{font-family:'Fraunces',Georgia,serif!important;font-weight:300!important;font-size:34px!important;line-height:1!important;color:#DDD5D0!important;letter-spacing:0!important;position:absolute;top:20px;right:22px}
+html body:not(#z1):not(#z2) #features .wk-cd h3{font-family:'Fraunces',Georgia,serif!important;font-weight:400!important;font-size:24px!important;line-height:1.15!important;text-transform:none!important;letter-spacing:0!important;margin:14px 0 8px!important}
+@media (max-width:700px){
+html body:not(#z1):not(#z2) #features .wk-g9{grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body:not(#z1):not(#z2) #features .wk-cd{padding:16px 14px 14px!important;cursor:pointer;min-height:0!important}
+html body:not(#z1):not(#z2) #features .wk-cd .ic{width:34px!important;height:34px!important}
+html body:not(#z1):not(#z2) #features .wk-cd .n{font-size:22px!important;top:12px;right:12px}
+html body:not(#z1):not(#z2) #features .wk-cd h3{font-size:17px!important;margin:10px 18px 0 0!important}
+html body:not(#z1):not(#z2) #features .wk-cd p{display:none!important;font-size:14px!important;line-height:1.5!important;margin-top:8px!important}
+html body:not(#z1):not(#z2) #features .wk-cd.open{grid-column:1/-1}
+html body:not(#z1):not(#z2) #features .wk-cd.open p{display:block!important}
+html body:not(#z1):not(#z2) #features .wk-cd::after{content:"+";position:absolute;right:14px;bottom:10px;font-size:18px;color:#8C8790}
+html body:not(#z1):not(#z2) #features .wk-cd.open::after{content:"−"}
+}
+</style>
+<script id="warm1223js">document.querySelectorAll('#features .wk-cd').forEach(c=>c.addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches)c.classList.toggle('open')}))</script></body>
 
 
 </html>
