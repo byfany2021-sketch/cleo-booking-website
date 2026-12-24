@@ -812,6 +812,12 @@ header.slim nav{display:none}
     <div class="wk-cd lil"><div class="ic"><svg viewBox="0 0 32 32"><path d="M16 4l11 6v12l-11 6-11-6V10z"/><path d="M5 10l11 6 11-6M16 16v12"/></svg></div><span class="n">09</span><h3>Forms and inventory</h3><p>Intake and consent forms clients sign on their phone, plus stock per location with barcode scanning.</p></div>
   </div>
 </div></section>
+<section id="aiday" aria-label="A day with Cleo AI"><div class="ad-w">
+<div class="ad-hd"><span class="ad-k"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">AI receptionist</span><h2>A day with Cleo, <em>while you work.</em></h2><p>Your AI receptionist answers calls and texts on your business number, books and moves visits, and hands off to your team when it should. You stay with the client in your chair.</p></div>
+<div class="ad-g"><article class="ad-c" style="--ac:#E7E0F3"><span class="ad-t">8:52 AM</span><h3>Calls before you open</h3><p class="ad-x">It answers on your business number and books a lash refill at 11.</p><div class="ad-ch"><p class="ad-b c">Anything open this morning?</p><p class="ad-b a">Yes, 11:00 with Elise. Want it?</p></div></article><article class="ad-c" style="--ac:#DCEBDB"><span class="ad-t">10:15 AM</span><h3>You're with a client. It picks up.</h3><p class="ad-x">It moves a 2:00 visit to Thursday and texts the new time.</p><div class="ad-ch"><p class="ad-b c">Can I move my 2pm?</p><p class="ad-b a">Done, Thursday at 2:00. See you then.</p></div></article><article class="ad-c" style="--ac:#DCE7F3"><span class="ad-t">12:40 PM</span><h3>A price question, by text</h3><p class="ad-x">It answers from your own service menu and sends your booking link.</p><div class="ad-ch"><p class="ad-b c">How much is a lash lift?</p><p class="ad-b a">$85, about an hour. Here’s your booking link.</p></div></article><article class="ad-c" style="--ac:#EADFD1"><span class="ad-t">2:30 PM</span><h3>Hands off when it should</h3><p class="ad-x">A question that needs a person becomes a message for your front desk.</p><div class="ad-ch"><p class="ad-b c">I had a reaction last time…</p><p class="ad-b a">I’ll have the studio call you today.</p></div></article><article class="ad-c" style="--ac:#F2E8C9"><span class="ad-t">6:00 PM</span><h3>Rebook nudges go out</h3><p class="ad-x">Reminders, rebook nudges and review requests, inside your quiet hours.</p><div class="ad-ch"><p class="ad-b a">Time for your refill? Tap to book.</p><p class="ad-b c">Yes! Friday please</p></div></article><article class="ad-c" style="--ac:#E7E0F3"><span class="ad-t">9:14 PM</span><h3>After hours, still booking</h3><p class="ad-x">It answers the late call, books tomorrow at 10:00 and texts the confirmation.</p><div class="ad-ch"><p class="ad-b c">Are you open tomorrow?</p><p class="ad-b a">Booked: tomorrow 10:00. Confirmation sent.</p></div></article></div>
+<div class="ad-f"><a class="ad-l" href="#receptionist">Hear a sample call</a></div>
+</div></section>
+
 <section class="wkx" id="calendar" aria-label="The calendar" hidden><div class="wk-w kx-w">
   <div class="wk-hd"><span class="wk-k">The calendar</span><h2>One calendar, on every screen</h2><p class="wk-ld">The same day on your iPad and on your phone. Try it: open any visit to check a client in, take payment or fill a canceled spot.</p></div>
 </div>
@@ -1672,7 +1678,7 @@ go('calendar');
 @media(max-width:700px){.fs{padding:70px 14px}.lap{width:100%}.bkd{grid-template-columns:1fr}.bkd>div:nth-child(2),.bkd .sm{display:none}.ph2{position:relative;margin:24px auto 0;right:auto;width:200px}.bk-stage[data-v="phone"] .ph2{right:auto;transform:none}.bk-stage{padding-bottom:0}.rc{width:100%;max-width:320px}.ipd{padding:8px;border-radius:22px}.ipd main{padding:14px}.ipd table{font-size:11px}.ipd th:nth-child(3),.ipd td:nth-child(3){display:none}.vid .scr2{height:560px}}
 </style>
 
-<div class="ftabs" id="ftabs"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">See it work</span><h2 class="up">Pick a feature</h2><div role="tablist" aria-label="Features"><button role="tab" data-f="booking" class="on" aria-selected="true">Online booking</button><button role="tab" data-f="checkout" aria-selected="false">Checkout</button><button role="tab" data-f="receptionist" aria-selected="false">AI receptionist</button><button role="tab" data-f="payroll" aria-selected="false">Payroll</button></div></div>
+<div class="ftabs" id="ftabs"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">See it work</span><h2 class="up">Pick a feature</h2><div role="tablist" aria-label="Features"><button role="tab" data-f="booking" class="on" aria-selected="true">Online booking</button><button role="tab" data-f="checkout" aria-selected="false">Checkout</button><button role="tab" data-f="payroll" aria-selected="false">Payroll</button></div></div>
 <!-- BOOK ONLINE -->
 <section class="fs w" id="booking" aria-label="Online booking">
   <div class="sec-hd"><span class="eb up"><img class="bu-i" src="assets/bubble.svg" alt="" aria-hidden="true">Online booking · What you see</span><h2 class="up">Every booking lands on your calendar</h2><p>Clients book on your own page, with deposits, policies and add-ons. Each visit shows up on your calendar, and the front desk sees who is next.</p></div>
@@ -2538,7 +2544,7 @@ html{scroll-padding-top:110px}
   const $=id=>document.getElementById(id);
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // feature tabs
-  const F=['booking','checkout','receptionist','payroll'],bar=$('ftabs');
+  const F=['booking','checkout','payroll'],bar=$('ftabs');
   const show=(f,go)=>{F.forEach(x=>{const s=$(x),on=x===f;s.classList.toggle('fhide',!on);if(on){s.classList.remove('fin');void s.offsetWidth;s.classList.add('fin')}});bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(go)bar.scrollIntoView({behavior:red?'auto':'smooth'})};
   bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f)});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const f=a.getAttribute('href').slice(1);if(F.includes(f)){e.preventDefault();show(f,true)}});
@@ -4264,7 +4270,7 @@ html body:not(#z1):not(#z2) #switching{background:#FAF6F0!important}
 html body:not(#z1):not(#z2) #story{background:#fff!important}
 html body:not(#z1):not(#z2) #faq{background:#fff!important}html body:not(#z1):not(#z2) #faq .ct{background:#F7F4EE!important}
 </style>
-<script id="order1222js">(function(){var ids=['pocket','features','tools','ftabs','booking','checkout','receptionist','payroll','templates','pricing','compare','switching','story','voices','faq','start'];
+<script id="order1222js">(function(){var ids=['pocket','features','aiday','receptionist','tools','ftabs','booking','checkout','payroll','templates','pricing','compare','switching','story','voices','faq','start'];
 var ref=document.querySelector('.ix-st')||document.getElementById('intro');ids.forEach(function(i){var e=document.getElementById(i);if(e&&ref){ref.after(e);ref=e}});})();</script>
 
 <style id="prpal1222">
@@ -4372,7 +4378,50 @@ html body:not(#z1):not(#z2) #features .wk-cd::after{content:"+";position:absolut
 html body:not(#z1):not(#z2) #features .wk-cd.open::after{content:"−"}
 }
 </style>
-<script id="warm1223js">document.querySelectorAll('#features .wk-cd').forEach(c=>c.addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches)c.classList.toggle('open')}))</script></body>
+<script id="warm1223js">document.querySelectorAll('#features .wk-cd').forEach(c=>c.addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches)c.classList.toggle('open')}))</script><style id="aiday1223">
+html body:not(#z1):not(#z2) #aiday{background:#F3F0F6;padding:96px 0}
+html body:not(#z1):not(#z2) .ad-w{max-width:1240px;margin:0 auto;padding:0 32px}
+html body:not(#z1):not(#z2) .ad-hd{text-align:center;max-width:760px;margin:0 auto 44px}
+html body:not(#z1):not(#z2) .ad-k{display:inline-flex;align-items:center;gap:8px;font:500 12px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#8C76B8}
+html body:not(#z1):not(#z2) .ad-k img{width:14px;height:14px}
+html body:not(#z1):not(#z2) .ad-hd h2{font-family:Jost,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin:14px 0 16px;color:#222026}
+html body:not(#z1):not(#z2) .ad-hd h2 em{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;text-transform:none;letter-spacing:0;color:#8C76B8;font-size:1.1em}
+html body:not(#z1):not(#z2) .ad-hd p{font-size:18px;line-height:1.6;color:#6B6870;margin:0}
+html body:not(#z1):not(#z2) .ad-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+html body:not(#z1):not(#z2) .ad-c{background:#fff;border-radius:22px;padding:22px 22px 20px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(60,40,90,.06)}
+html body:not(#z1):not(#z2) .ad-t{align-self:flex-start;background:var(--ac);border-radius:999px;padding:6px 12px;font:500 12px 'DM Mono',monospace;letter-spacing:.06em;color:#3a3640}
+html body:not(#z1):not(#z2) .ad-c h3{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:23px;line-height:1.15;margin:14px 0 6px;color:#222026;text-transform:none;letter-spacing:0}
+html body:not(#z1):not(#z2) .ad-x{font-size:15.5px;line-height:1.5;color:#6B6870;margin:0 0 16px}
+html body:not(#z1):not(#z2) .ad-ch{margin-top:auto;background:color-mix(in srgb,var(--ac) 45%,#fff);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+html body:not(#z1):not(#z2) .ad-b{margin:0;max-width:86%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.35;background:#fff;color:#222026;align-self:flex-start}
+html body:not(#z1):not(#z2) .ad-b.a{align-self:flex-end;background:#222026;color:#fff}
+html body:not(#z1):not(#z2) .ad-f{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 14px;margin-top:34px}
+html body:not(#z1):not(#z2) .ad-p{background:#fff;border-radius:999px;padding:10px 18px;font-size:15px;color:#6B6870}
+html body:not(#z1):not(#z2) .ad-p b{color:#222026;font-weight:600;margin-right:4px}
+html body:not(#z1):not(#z2) a.ad-l{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#222026;color:#fff;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+html body:not(#z1):not(#z2) #receptionist{display:block!important;background:#fff}
+html body:not(#z1):not(#z2) #receptionist.fhide{display:block!important}
+@media (max-width:1000px){html body:not(#z1):not(#z2) .ad-g{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+html body:not(#z1):not(#z2) #aiday{padding:52px 0}
+html body:not(#z1):not(#z2) .ad-w{padding:0 0}
+html body:not(#z1):not(#z2) .ad-hd{padding:0 20px;margin-bottom:26px}
+html body:not(#z1):not(#z2) .ad-hd p{font-size:17px}
+html body:not(#z1):not(#z2) .ad-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 20px 14px;scrollbar-width:none}
+html body:not(#z1):not(#z2) .ad-g::-webkit-scrollbar{display:none}
+html body:not(#z1):not(#z2) .ad-c{flex:0 0 82%;scroll-snap-align:center}
+html body:not(#z1):not(#z2) .ad-f{padding:0 20px;flex-direction:column}
+html body:not(#z1):not(#z2) a.ad-l{width:100%;justify-content:center;min-height:52px}
+html body:not(#z1):not(#z2) .ad-p{text-align:center;border-radius:16px}
+}
+/* more color further down */
+html body:not(#z1):not(#z2) #tools{background:#F3EFF8!important}
+html body:not(#z1):not(#z2) #templates{background:#EDF4ED!important}
+html body:not(#z1):not(#z2) #switching{background:#ECF2F8!important}
+html body:not(#z1):not(#z2) #story{background:#FAF6F0!important}
+html body:not(#z1):not(#z2) #voices{background:#F0ECF5!important}
+html body:not(#z1):not(#z2) #start{background:#EDF4ED!important}
+</style></body>
 
 
 </html>
