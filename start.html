@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Started | Cleo Booking</title>
+<meta name="description" content="Start Cleo free for 30 days and choose how your studio will take payments.">
+<link rel="canonical" href="https://cleobooking.com/start.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:title" content="Get Started | Cleo Booking">
+<meta property="og:image" content="https://cleobooking.com/assets/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@500;600;700&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:300 16px/1.65 Jost,'Helvetica Neue',Arial,sans-serif}
+a{color:#000}
+.wrap{max-width:980px;margin:0 auto;padding:0 40px}
+.eyebrow{font:600 10.5px Montserrat,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#000}
+.mut{color:#6B6870}
+.script{font-family:'Pinyon Script',cursive}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;background:#000;color:#fff;border:1px solid #000;font:600 10.5px Montserrat,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.pill:hover{background:#fff;color:#000}
+.pill.ghost{background:transparent;color:#000}
+.pill.ghost:hover{background:#000;color:#fff}
+.pill[disabled]{opacity:.35;pointer-events:none}
+
+header{position:sticky;top:0;z-index:50;background:#fff;border-top:6px solid #000;border-bottom:1px solid #E5E5E5;padding:18px 40px 14px;display:flex;flex-direction:column;align-items:center;gap:14px}
+header .logo img{height:24px;display:block}
+header nav{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center}
+header nav a{font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#000}
+.navsu{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;background:#000;color:#fff!important;border:1px solid #000;border-radius:999px;font:600 10px Montserrat,Arial,sans-serif!important;letter-spacing:.16em!important}
+.navsu:hover{background:#fff;color:#000!important}
+.msign{display:none;font:600 10px Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+
+.top{background:#F4F4F4;text-align:center;padding:64px 0 56px}
+.top h1{margin:12px 0 0;font:400 54px/1.05 'Cormorant Garamond',serif}
+.top .script{font-size:30px;margin:6px auto 0}
+.top p{margin:14px auto 0;max-width:560px;color:#4F494B}
+
+.prog{display:flex;justify-content:center;gap:10px;margin:40px 0 8px}
+.prog span{display:flex;align-items:center;gap:8px;font:600 10px Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A9A9A}
+.prog span i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid #CFCFCF;display:inline-flex;align-items:center;justify-content:center}
+.prog span.on{color:#000}.prog span.on i{background:#000;border-color:#000;color:#fff}
+.prog span.ok i{background:#fff;border-color:#000;color:#000}
+.prog b{width:40px;height:1px;background:#D9D9D9;align-self:center}
+
+.step{display:none;padding:34px 0 90px}
+.step.show{display:block}
+.step h2{text-align:center;margin:0;font:400 40px/1.1 'Cormorant Garamond',serif}
+.step .sub{text-align:center;margin:10px auto 34px;max-width:560px;color:#6B6870}
+
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.opt{position:relative;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#fff;border:1px solid #E2E2E2;padding:26px 24px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s}
+.opt:hover{border-color:#000}
+.opt.sel{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.opt h3{margin:0;font:400 26px/1.15 'Cormorant Garamond',serif}
+.opt p{margin:8px 0 0;font-size:14px;color:#6B6870}
+.opt .tag{position:absolute;top:-10px;left:22px;font:600 9px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:#000;color:#fff;border-radius:999px;padding:4px 10px}
+.opt .ck{position:absolute;top:18px;right:18px;width:22px;height:22px;border-radius:50%;border:1px solid #CFCFCF}
+.opt.sel .ck{background:#000;border-color:#000;box-shadow:inset 0 0 0 5px #fff}
+.items{border-top:1px solid #EFEFEF;margin-top:16px}
+.items div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EFEFEF;font-size:13.5px}
+.tba{font:500 10px Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6B6870;margin-top:14px;display:block}
+
+.field{max-width:460px;margin:26px auto 0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.field select,.field input{font:300 16px Jost,sans-serif;padding:13px 14px;border:1px solid #CFCFCF;border-radius:0;background:#fff}
+
+.nav2{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+
+.sum{border:1px solid #E2E2E2;padding:28px;max-width:640px;margin:0 auto}
+.sum .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #EFEFEF;font-size:15px}
+.sum .row:last-child{border-bottom:0}
+.sum .row span:first-child{color:#6B6870}
+.free{margin:22px auto 0;max-width:640px;background:#F4F4F4;padding:16px 20px;font-size:14px;text-align:center}
+.next{max-width:640px;margin:34px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+.next div{font-size:13px;color:#4F494B}
+.next b{display:flex;margin:0 auto 8px;width:34px;height:34px;border-radius:50%;border:1px solid #000;align-items:center;justify-content:center;font:600 11px Montserrat,Arial,sans-serif}
+
+footer{background:#F7F7F7;border-top:1px solid #E5E5E5;padding:40px}
+footer .in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+footer a{text-decoration:none}
+footer .links{display:flex;gap:24px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .wrap{padding:0 22px}
+  header{padding:12px 16px 10px;flex-direction:row;justify-content:space-between}
+  header .logo img{height:20px}
+  header nav{display:none}
+  .msign{display:inline}
+  .top{padding:44px 0 40px}
+  .top h1{font-size:40px}
+  .prog{gap:6px}.prog span em{display:none}.prog b{width:18px}
+  .step h2{font-size:32px}
+  .opts{grid-template-columns:1fr}
+  .next{grid-template-columns:1fr 1fr}
+  footer{padding:32px 22px}
+  footer .in{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="https://cleobooking.com/" aria-label="Cleo Booking home"><img src="assets/home/logo-line-black.png" alt="Cleo Booking"></a>
+  <nav aria-label="Main">
+    <a href="https://cleobooking.com/#top">Home</a>
+    <a href="https://cleobooking.com/#features2">Features</a>
+    <a href="https://cleobooking.com/#pricing2">Pricing</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="https://cleobooking.com/faq.html">FAQ</a>
+    <a href="https://app.cleobooking.com">Sign in</a>
+  </nav>
+  <a class="msign" href="https://app.cleobooking.com">Sign in</a>
+</header>
+
+<section class="top">
+  <div class="wrap">
+    <span class="eyebrow">Get started</span>
+    <h1>Start Cleo free for 30 days</h1>
+    <p class="script">and take payments from day one</p>
+    <p>Two quick questions about checkout, then you create your account. No card needed and nothing is charged today.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="prog" aria-label="Progress">
+    <span id="p1" class="on"><i>1</i><em>Payments</em></span><b></b>
+    <span id="p2"><i>2</i><em>Your setup</em></span><b></b>
+    <span id="p3"><i>3</i><em>Review</em></span>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step show" id="s1">
+    <h2>How will you take payments?</h2>
+    <p class="sub">Cleo checkout runs on Stax, so tips, receipts and deposits stay on each client's visit.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-pay="setup"><span class="tag">Most studios</span><span class="ck"></span><h3>Get a Cleo setup</h3><p>Pick a card reader or a front desk bundle. We ship it once your payment account is approved.</p></button>
+      <button class="opt" type="button" data-pay="have"><span class="ck"></span><h3>I already have a Stax terminal</h3><p>Keep the terminal you use today. We help you connect it to Cleo.</p></button>
+      <button class="opt" type="button" data-pay="later"><span class="ck"></span><h3>I'll decide later</h3><p>Start booking now and add card readers any time from your Setup Guide.</p></button>
+    </div>
+    <div class="nav2"><button class="pill" id="n1" type="button" disabled onclick="go(2)">Continue</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="s2">
+    <div id="s2setup">
+      <h2>Choose your setup</h2>
+      <p class="sub">Prices are confirmed by your Cleo specialist before anything ships. You can change this later.</p>
+      <div class="opts" id="bundles"></div>
+    </div>
+    <div id="s2have">
+      <h2>Which terminal do you have?</h2>
+      <p class="sub">We'll register it to your Cleo account after your payment account is connected.</p>
+      <label class="field">Terminal
+        <select id="term"><option value="">Choose one</option><option>Dejavoo QD4</option><option>Dejavoo QD2</option><option>IDTECH VP3350</option><option>Other / not sure</option></select>
+      </label>
+      <label class="field">How many?
+        <select id="termQty"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+      </label>
+    </div>
+    <div class="nav2"><button class="pill ghost" type="button" onclick="go(1)">Back</button><button class="pill" id="n2" type="button" onclick="go(3)">Continue</button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="s3">
+    <h2>Review &amp; create your account</h2>
+    <p class="sub">Here's what we'll set up for you.</p>
+    <div class="sum" id="sum"></div>
+    <div class="free">Nothing is charged today. Hardware is billed and shipped only after your payment account is approved.</div>
+    <div class="next">
+      <div><b>1</b>Create your free account</div>
+      <div><b>2</b>Connect payments (1–2 business days)</div>
+      <div><b>3</b>We confirm price &amp; ship your reader</div>
+      <div><b>4</b>Pair it and take your first payment</div>
+    </div>
+    <div class="nav2"><button class="pill ghost" type="button" onclick="back3()">Back</button><a class="pill" id="go" href="https://app.cleobooking.com/sign-up">Continue to free sign-up</a></div>
+  </section>
+</div>
+
+<footer>
+  <div class="in">
+    <a href="https://cleobooking.com/" aria-label="Cleo Booking home"><img src="assets/home/logo-line-black.png" alt="Cleo Booking" style="height:19px;display:block"></a>
+    <div class="links"><a href="https://cleobooking.com/#features2">Features</a><a href="https://cleobooking.com/#pricing2">Pricing</a><a href="hardware.html">Hardware</a><a href="https://cleobooking.com/faq.html">FAQ</a><a href="https://cleobooking.com/privacy.html">Privacy</a><a href="https://cleobooking.com/terms.html">Terms</a></div>
+    <a href="mailto:cleobookingpro@gmail.com" style="text-transform:none;letter-spacing:.04em;font-size:12.5px">cleobookingpro@gmail.com</a>
+    <span class="mut">© 2026 Cleo Booking</span>
+  </div>
+</footer>
+
+<script>
+/* Keep names in step with hardware.html */
+const NAMES={mini:'Cleo Mini Reader',desk:'Cleo Desk Terminal',go:'Cleo Go Terminal',stand:'iPad Desk Stand'};
+const BUNDLES=[
+ {id:'solo',name:'Solo Starter',for:'For one artist who checks out at the chair.',items:{mini:1}},
+ {id:'front',name:'Front Desk Bundle',for:'The classic studio setup at one counter.',items:{desk:1,stand:1},best:true},
+ {id:'studio',name:'Studio Bundle',for:'A front desk plus artists on the floor.',items:{desk:1,mini:2,stand:1}}
+];
+const $=s=>document.querySelector(s);
+const q=new URLSearchParams(location.search);
+let pay=null, bundle=null;
+
+/* An order built on the hardware page arrives as ?items=desk:1,stand:1 */
+const fromCart={};
+(q.get('items')||'').split(',').forEach(p=>{const [k,n]=p.split(':');if(NAMES[k]&&+n>0)fromCart[k]=Math.min(+n,20)});
+if(Object.keys(fromCart).length)BUNDLES.unshift({id:'cart',name:'Your order',for:'The readers you picked on the Hardware page.',items:fromCart,best:false});
+
+function itemsHTML(it){return '<div class="items">'+Object.entries(it).map(([k,n])=>`<div><span>${NAMES[k]}</span><span>× ${n}</span></div>`).join('')+'</div>'}
+$('#bundles').innerHTML=BUNDLES.map(b=>`<button class="opt" type="button" data-b="${b.id}">${b.best?'<span class="tag">Most popular</span>':''}<span class="ck"></span><h3>${b.name}</h3><p>${b.for}</p>${itemsHTML(b.items)}<span class="tba">Price on request</span></button>`).join('');
+
+function pick(sel,attr,val){document.querySelectorAll(sel).forEach(e=>e.classList.toggle('sel',e.getAttribute(attr)===val))}
+document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{pay=b.dataset.pay;pick('[data-pay]','data-pay',pay);$('#n1').disabled=false});
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{bundle=b.dataset.b;pick('[data-b]','data-b',bundle);$('#n2').disabled=false});
+
+/* Arriving with a setup already chosen (?setup=front or ?items=…) */
+const pre=fromCart&&Object.keys(fromCart).length?'cart':q.get('setup');
+if(pre&&BUNDLES.some(b=>b.id===pre)){pay='setup';bundle=pre;pick('[data-pay]','data-pay','setup');pick('[data-b]','data-b',pre);$('#n1').disabled=false}
+
+function prog(n){[1,2,3].forEach(i=>{const e=$('#p'+i);e.className=i===n?'on':(i<n?'ok':'');e.querySelector('i').textContent=i<n?'✓':i})}
+function show(n){['s1','s2','s3'].forEach((id,i)=>$('#'+id).classList.toggle('show',i+1===n));prog(n);window.scrollTo({top:0,behavior:'smooth'})}
+function go(n){
+  if(n===2&&pay==='later'){summary();return show(3)}
+  if(n===2){$('#s2setup').style.display=pay==='setup'?'':'none';$('#s2have').style.display=pay==='have'?'':'none';$('#n2').disabled=pay==='setup'&&!bundle}
+  if(n===3)summary();
+  show(n);
+}
+function back3(){show(pay==='later'?1:2)}
+function summary(){
+  let rows=[['Plan','30-day free trial, then $15 / month']];
+  if(pay==='setup'){const b=BUNDLES.find(x=>x.id===bundle);rows.push(['Payments','New Stax account through Cleo']);rows.push(['Hardware',b.name+' — '+Object.entries(b.items).map(([k,n])=>n+' × '+NAMES[k]).join(', ')]);rows.push(['Hardware price','Confirmed by your Cleo specialist'])}
+  if(pay==='have'){rows.push(['Payments','Connect my existing Stax account']);rows.push(['My terminal',($('#term').value||'Not sure yet')+' × '+$('#termQty').value])}
+  if(pay==='later')rows.push(['Payments','Decide later in my Setup Guide']);
+  $('#sum').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1].replace(/</g,'&lt;')}</span></div>`).join('');
+  /* Pass the choice to the app so step 7 of the Setup Guide is pre-filled */
+  const p=new URLSearchParams({payments:pay});
+  if(pay==='setup'){p.set('setup',bundle);if(bundle==='cart')p.set('items',q.get('items'))}
+  if(pay==='have'){p.set('terminal',$('#term').value||'unknown');p.set('qty',$('#termQty').value)}
+  $('#go').href='https://app.cleobooking.com/sign-up?'+p.toString();
+  try{localStorage.setItem('cleoSetup',p.toString())}catch(e){}
+}
+</script>
+</body>
+</html>
