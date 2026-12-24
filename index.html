@@ -508,6 +508,21 @@ header.scd>span{max-height:0!important;opacity:0;margin-bottom:0!important;point
 .cwx.cwai img.cwin{clip-path:inset(-10% 23.4% -10% 0)}
 .cwx.cwai .aix{position:relative!important;top:0!important;width:.74em!important;height:.74em!important;margin:0 0 0 -.74em!important;flex:none;background:url(assets/home/logo-O-black.png) center/contain no-repeat!important;filter:none!important;animation:aibounce 1.6s cubic-bezier(.3,0,.4,1) infinite!important;transform-origin:50% 100%;display:flex!important;align-items:center;justify-content:center}
 .cwx.cwai .aix b{font-size:.3em!important;font-weight:700!important;color:#111!important;margin-left:.04em;text-shadow:none!important}
+.mnb{display:none}
+@media (max-width:860px){
+header{position:sticky}
+.mnb{display:flex;flex-direction:column;justify-content:center;gap:5px;position:absolute;right:14px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0 9px;border:0;background:transparent;cursor:pointer;z-index:3}
+.mnb i{display:block;height:2px;background:#000;border-radius:2px;transition:transform .3s,opacity .2s}
+header.mopen .mnb{top:30px}
+header.mopen .mnb i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.mopen .mnb i:nth-child(2){opacity:0}
+header.mopen .mnb i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+header.mopen>nav{display:flex!important;flex:0 0 100%!important;flex-direction:column!important;align-items:center!important;gap:20px!important;padding:14px 0 6px}
+header.mopen>nav+span+nav{padding-bottom:22px}
+header.mopen .tiny{font-size:13px!important}
+#top>img+div:not(.hs){background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.5) 36%,rgba(0,0,0,.2) 52%,rgba(0,0,0,0) 64%)!important;opacity:1!important}
+#top .hs h1,#top .hs p{text-shadow:0 1px 14px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}
+}
 </style>
 
 </head>
@@ -527,6 +542,7 @@ header.scd>span{max-height:0!important;opacity:0;margin-bottom:0!important;point
     <a class="tiny" href="https://app.cleobooking.com" style="text-decoration: none">Sign in</a>
     <a class="navsu" href="https://app.cleobooking.com/sign-up">Sign up</a>
   </nav>
+  <button class="mnb" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
 
 <section id="top" style="position: relative; min-height: 700px; clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%); background: #F4F4F4; overflow: hidden">
@@ -1045,6 +1061,7 @@ function init(){
     const row = d.querySelector('#aiday tbody tr'); if (row) row.classList.add('shine');
     d.querySelectorAll('.cwx').forEach((w) => { let n = w.nextSibling; while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling; if (n && n.nodeType === 1 && n.classList.contains('aix')) { w.appendChild(n); w.classList.add('cwai'); } });
     { const hd = d.querySelector('header'); if (hd) { const f = () => hd.classList.toggle('scd', window.scrollY > 80); window.addEventListener('scroll', f, { passive: true }); f(); } }
+    { const hd = d.querySelector('header'), mb = hd && hd.querySelector('.mnb'); if (mb) { mb.addEventListener('click', () => { const o = hd.classList.toggle('mopen'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }); hd.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { hd.classList.remove('mopen'); mb.setAttribute('aria-expanded', 'false'); })); } }
     root.classList.add('anim-on');
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     $$('.rv, .pr, .scr, .shine').forEach((e) => io.observe(e));
