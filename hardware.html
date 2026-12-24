@@ -199,6 +199,36 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
   footer{padding:32px 22px}
   footer .in{flex-direction:column;text-align:center}
 }
+
+/* ===== Cleo Booking homepage style (Dec 24) ===== */
+.hero h1,.head h2,.screen h2,.start-h,.top h1{font:600 40px/1.12 Montserrat,Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
+.hero h1 em,.top h1 em{font-style:normal}
+.head h2,.screen h2{font-size:30px!important}
+.card h3,.bund h3,.rec h3,.drawer .dh h3{font:600 15px/1.3 Montserrat,Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
+.bund h3{font-size:18px!important}
+.rec h3{font-size:20px!important}
+.price,.rates b{font:300 26px Jost,Arial,sans-serif!important;font-variant-numeric:lining-nums}
+.step .n{font:300 48px/1 Jost,Arial,sans-serif!important}
+.script{display:none!important}
+.pill{border-radius:0!important;letter-spacing:.16em}
+.pill.sm{border-radius:0!important}
+.navsu{border-radius:999px!important}
+.cartbtn{border-radius:999px}
+.hero{clip-path:none!important;background:#F3F3F3}
+.hero p.lead{color:#4F494B}
+.chip{border-radius:999px}
+.cta{background:#000!important}
+.cta h2{color:#fff!important}
+.cta .mut{color:#bbb!important}
+.cta .pill{background:#fff;color:#000;border-color:#fff}
+.cta .pill:hover{background:#000;color:#fff}
+.stax{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:600 10px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6B6870}
+.stax i{width:6px;height:6px;border-radius:50%;background:#9ED8B0}
+@media (max-width:760px){.hero h1,.top h1{font-size:28px!important}.head h2,.screen h2{font-size:22px!important}}
+.price.tba{font:500 10px Montserrat,Arial,sans-serif!important;letter-spacing:.1em!important;white-space:nowrap}
+.step h2{font:600 26px/1.2 Montserrat,Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
+.opt h3{font:600 14px/1.3 Montserrat,Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
+@media (max-width:760px){.step h2{font-size:20px!important}}
 </style>
 </head>
 <body>
@@ -222,14 +252,15 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <div class="txt">
       <span class="eyebrow">Hardware</span>
-      <h1>Take payments<br>the <em>Cleo</em> way</h1>
+      <h1>Take payments<br>the Cleo way</h1>
       <p class="script">tap, tip, done</p>
-      <p class="lead">Card readers and front desk setups made to work with Cleo checkout. Clients tap to pay, add a tip and sign on screen, and the sale lands on the right appointment.</p>
+      <p class="lead">Stax card readers and front desk setups that work with Cleo checkout. Clients tap to pay, add a tip and sign on screen, and the sale lands on the right appointment.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="pill" href="#shop">Shop readers</a>
         <a class="pill ghost" href="#finder">Find my setup</a>
       </div>
       <div class="chips"><span class="chip">Tap · chip · swipe</span><span class="chip">Apple Pay &amp; Google Pay</span><span class="chip">Tips on screen</span><span class="chip">Synced to the calendar</span></div>
+      <div class="stax"><i></i>Payments processed by Stax</div>
     </div>
     <div class="ill">
       <svg viewBox="0 0 520 420" width="100%" style="max-width:520px" aria-label="Cleo front desk with a card terminal and an iPad stand">
@@ -293,7 +324,7 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
 
 <section class="shop" id="shop">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Shop</span><h2>Card readers</h2><p>Every reader pairs with Cleo, so payments, tips and receipts stay on the client's appointment.</p></div>
+    <div class="head"><span class="eyebrow">Shop</span><h2>Card readers</h2><p>Cleo payments run on Stax. Every reader pairs with Cleo, so payments, tips and receipts stay on the client's appointment.</p></div>
     <div class="grid" id="grid"></div>
     <p class="mut" style="text-align:center;font-size:12.5px;margin:22px 0 0">Pictures are illustrations. Final models, prices and shipping are confirmed by email before anything is charged.</p>
   </div>
@@ -355,9 +386,9 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
     <div class="head"><span class="eyebrow">Questions</span><h2>Before you order</h2></div>
     <div class="faq">
       <details><summary>Do I need a card reader to use Cleo?</summary><p>No. Online booking, deposits and payment links work without any hardware. A reader is for taking cards in person at checkout.</p></details>
-      <details><summary>Can I keep the terminal I have now?</summary><p>Terminals from other payment companies usually only work with their own software. Send us the model and we will tell you whether it can connect to Cleo.</p></details>
-      <details><summary>Which phones and tablets work?</summary><p>The Mini Reader pairs over Bluetooth with the Cleo app on a phone or iPad. Desk and Go terminals work on their own over Wi-Fi, so they do not need a phone.</p></details>
-      <details><summary>How many readers do I need?</summary><p>One for each place you check out at the same time. Most studios use one desk terminal, plus a Mini Reader for each artist who checks out at the chair.</p></details>
+      <details><summary>Can I keep the terminal I have now?</summary><p>Cleo payments are processed by Stax. If you already use a Dejavoo terminal on Stax, it may connect. Terminals from other payment companies usually only work with their own software. Send us the model and we will check.</p></details>
+      <details><summary>Which phones and tablets work?</summary><p>The VP3350 reader pairs with the Cleo app on an iPhone, iPad or Android device. The QD4 and QD2 terminals work on their own over Wi-Fi (the QD2 also on 4G LTE), so they do not need a phone.</p></details>
+      <details><summary>How many readers do I need?</summary><p>One for each place you check out at the same time. Most studios use one QD4 at the desk, plus a QD2 or a VP3350 for each artist who checks out at the chair.</p></details>
       <details><summary>Is there a monthly fee for the reader?</summary><p>You buy the reader once. Card processing has no monthly fee; you only pay the rate per sale shown above.</p></details>
       <details><summary>What if something goes wrong?</summary><p>Write to us at cleobookingpro@gmail.com and we will help you get set up or sort out a faulty reader.</p></details>
     </div>
@@ -410,15 +441,15 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
 <script>
 /* ===== Edit prices here (null = "Price on request") ===== */
 const PRODUCTS=[
- {id:'mini',name:'Cleo Mini Reader',tag:'At the chair',price:null,
-  desc:'Pocket-size Bluetooth reader that pairs with the Cleo app on a phone or iPad.',
-  feats:['Tap, chip and swipe','Apple Pay and Google Pay','All-day battery']},
- {id:'desk',name:'Cleo Desk Terminal',tag:'Front desk',price:null,
-  desc:'Countertop terminal with a color touchscreen for tips, signatures and receipts.',
-  feats:['Touchscreen for tips and signatures','Wi-Fi and Ethernet','Stays plugged in at the desk']},
- {id:'go',name:'Cleo Go Terminal',tag:'Anywhere',price:null,
-  desc:'Wireless touchscreen terminal you can hand to the client wherever they are.',
-  feats:['Wi-Fi and 4G LTE','Long-life battery','Tips and signatures on screen']},
+ {id:'mini',name:'IDTECH VP3350 Reader',tag:'At the chair',price:null,
+  desc:'Pocket card reader that pairs with the Cleo app on a phone or tablet, iOS or Android.',
+  feats:['Chip, swipe and tap','Apple Pay, Google Pay and Samsung Pay','Fits in an apron pocket']},
+ {id:'desk',name:'Dejavoo QD4 Countertop',tag:'Front desk',price:null,
+  desc:'The dependable front desk terminal, with a color touchscreen and a built-in receipt printer.',
+  feats:['Built-in receipt printer','Tips and signatures on screen','Wi-Fi and Ethernet']},
+ {id:'go',name:'Dejavoo QD2 Wireless',tag:'Anywhere',price:null,
+  desc:'Wireless touchscreen terminal you can hand to the client at the chair or the bed.',
+  feats:['Wi-Fi and 4G LTE','5.5" touchscreen','Two batteries for long days']},
  {id:'stand',name:'iPad Desk Stand',tag:'Accessory',price:null,
   desc:'Swivel stand that turns an iPad into a client-facing checkout screen.',
   feats:['Turns to face the client','Fits most iPad sizes','Tidy cable path']}
@@ -474,8 +505,8 @@ function recommend(){
  if(!pick.where||!pick.spots)return;
  const n=pick.spots==='1'?1:pick.spots==='2'?2:4;let t,d;
  if(pick.where==='desk'){recItems={desk:Math.min(n,3),stand:Math.min(n,3)};t=n===1?'Front Desk Bundle':'Front Desk Bundle × '+Math.min(n,3);d='A desk terminal with a client-facing iPad stand at each counter.'}
- else if(pick.where==='chair'){recItems={mini:n};t=n===1?'Cleo Mini Reader':'Mini Reader × '+n;d='One pocket reader per artist, paired with the Cleo app on their phone.'}
- else{recItems={desk:1,stand:1,mini:Math.max(1,n-1)};t='Studio Bundle';d='A desk terminal and stand for the counter, plus '+Math.max(1,n-1)+' Mini Reader'+(n-1>1?'s':'')+' for artists on the floor.'}
+ else if(pick.where==='chair'){recItems={mini:n};t=n===1?'IDTECH VP3350 Reader':'VP3350 Reader × '+n;d='One pocket reader per artist, paired with the Cleo app on their phone.'}
+ else{recItems={desk:1,stand:1,mini:Math.max(1,n-1)};t='Studio Bundle';d='A desk terminal and stand for the counter, plus '+Math.max(1,n-1)+' VP3350 reader'+(n-1>1?'s':'')+' for artists on the floor.'}
  if(n===4)d+=' For several locations, we will plan readers per location with you.';
  $('#recT').textContent=t;$('#recD').textContent=d;$('#rec').classList.add('show');
 }
