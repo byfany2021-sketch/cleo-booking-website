@@ -642,7 +642,7 @@ header nav{align-items:center!important}
     <p style="margin: 18px auto 0; max-width: 600px; font-size: 15.5px; line-height: 1.75; color: #4F494B">Sales, bookings, staff and calls for every location, in plain view. Move the glass over the screen, or let it walk you through.</p>
     <div class="lens-wrap" style="margin-top: 46px">
       <div class="lens-stage">
-        <img class="lens-img" src="assets/app/tool-2.jpg" alt="Cleo Reports screen with sample numbers: sales, tips, discounts, bookings by day, for each location">
+        <img class="lens-img" src="assets/home/reports-new.jpg" alt="Cleo Reports screen with sample numbers: sales, tips, discounts, bookings by day, for each location">
         <div class="lens-glass" aria-hidden="true"><span class="lv"></span><span class="ls"></span><span class="lh"><b></b></span></div>
         <div class="lens-call" aria-live="polite"><b></b><span></span></div>
       </div>
@@ -861,11 +861,11 @@ function init(){
         const img = st.querySelector('.lens-img'), gl = st.querySelector('.lens-glass'), cl = st.querySelector('.lens-call'), dots = d.querySelector('.lens-dots');
         const Z = 2.4;
         const spots = [
-          [49, 8, 'Every location', 'Switch between studios, or see them all at once.'],
-          [30, 32, 'Sales at a glance', 'Sales, tips and discounts, each compared with last month.'],
-          [60, 21, 'AI daily summary', 'Yesterday explained in a few plain sentences.'],
-          [56, 68, 'Bookings by day', 'Booked and cancelled, day by day. Spot the slow days.'],
-          [52, 14, 'One tap deeper', 'Staff, refunds, memberships and calls, each its own report.']
+          [52, 4, 'Every location', 'Switch between studios, or see them all at once.'],
+          [16.5, 29.5, 'Sales at a glance', 'Sales, tips and discounts, each compared with last month.'],
+          [52, 19.5, 'AI daily summary', 'Yesterday explained in a few plain sentences.'],
+          [45, 68, 'Bookings by day', 'Booked and cancelled, day by day. Spot the slow days.'],
+          [40, 9, 'One tap deeper', 'Staff, refunds, memberships and calls, each its own report.']
         ];
         let k = 0, timer = null, following = false;
         const place = (xp, yp) => { const w = st.clientWidth, h = st.clientHeight, x = xp / 100 * w, y = yp / 100 * h, r = gl.offsetWidth / 2;
