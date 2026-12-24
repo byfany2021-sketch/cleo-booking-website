@@ -458,6 +458,18 @@ header nav{align-items:center!important}
 .aix svg{display:none!important}
 .aix b{font-size:.5em;letter-spacing:.03em;line-height:1;position:relative;font-weight:600}
 #top .aix{color:#111!important;background:rgba(255,255,255,.94)!important}
+
+/* stats band 1224 */
+#stats2{background:#111;color:#fff;padding:84px 32px 92px}
+#stats2 .stk{margin:0 0 16px;font:500 11px Montserrat,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#BDBDBD}
+#stats2 .sth{margin:0 auto!important;max-width:780px;color:#fff!important;font-size:34px!important;line-height:1.2!important}
+#stats2 .stsub{margin:14px 0 46px;font-size:14px;color:#A8A8A8}
+#stats2 .stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#333;border:1px solid #333}
+#stats2 .stc{background:#111;padding:38px 18px 34px}
+#stats2 .cnt{margin:0;font-family:Jost,Arial,sans-serif;font-weight:300;font-size:72px;line-height:1;color:#fff;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+#stats2 .stl{margin:14px 0 0;font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+#stats2 .sts{margin:8px 0 0;font-size:13px;color:#9E9E9E}
+@media (max-width:860px){#stats2{padding:64px 18px 70px}#stats2 .sth{font-size:24px!important}#stats2 .stg{grid-template-columns:repeat(2,minmax(0,1fr))}#stats2 .cnt{font-size:54px}#stats2 .stc{padding:28px 10px 24px}}
 </style>
 
 </head>
@@ -505,15 +517,16 @@ header nav{align-items:center!important}
   </div>
 </section>
 
-<section id="stats2" style="background: #fff; padding: 64px 32px 70px">
-  <div style="max-width: 1060px; margin: 0 auto; text-align: center">
-    <p style="margin: 0 0 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400">One real studio · this month</p>
-    <p style="margin: 0 0 28px; font-size: 13px; color: #6B6870">A Virginia lash studio running on Cleo, December 1 to 24</p>
-    <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #E5E5E5; border: 1px solid #E5E5E5">
-      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="392" data-suf="" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">392</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">Visits booked</p></div>
-      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="92" data-suf="%" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">92%</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">Of calls answered</p></div>
-      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="90" data-suf="" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">90</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">Calls the AI picked up</p></div>
-      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="61" data-suf="" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">61</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">New clients</p></div>
+<section id="stats2">
+  <div style="max-width: 1120px; margin: 0 auto; text-align: center">
+    <p class="stk">Real results · one studio · this month</p>
+    <h2 class="sth">What Cleo did for one lash studio in December</h2>
+    <p class="stsub">A real Virginia studio running on Cleo, December 1 to 24</p>
+    <div class="stg">
+      <div class="stc"><p class="cnt" data-to="392" data-suf="">392</p><p class="stl">Visits booked</p><p class="sts">About 16 a day</p></div>
+      <div class="stc"><p class="cnt" data-to="92" data-suf="%">92%</p><p class="stl">Calls answered</p><p class="sts">192 of 208 calls</p></div>
+      <div class="stc"><p class="cnt" data-to="90" data-suf="">90</p><p class="stl">Calls the AI took</p><p class="sts">Even after closing</p></div>
+      <div class="stc"><p class="cnt" data-to="61" data-suf="">61</p><p class="stl">New clients</p><p class="sts">First visit ever</p></div>
     </div>
   </div>
 </section>
@@ -642,7 +655,7 @@ header nav{align-items:center!important}
     <p style="margin: 18px auto 0; max-width: 600px; font-size: 15.5px; line-height: 1.75; color: #4F494B">Sales, bookings, staff and calls for every location, in plain view. Move the glass over the screen, or let it walk you through.</p>
     <div class="lens-wrap" style="margin-top: 46px">
       <div class="lens-stage">
-        <img class="lens-img" src="assets/home/reports-pastel.jpg" alt="Cleo Reports screen with sample numbers: sales, tips, discounts, bookings by day, for each location">
+        <img class="lens-img" src="assets/home/reports-pastel2.jpg" alt="Cleo Reports screen with sample numbers: sales, tips, discounts, bookings by day, for each location">
         <div class="lens-glass" aria-hidden="true"><span class="lv"></span><span class="ls"></span><span class="lh"><b></b></span></div>
         <div class="lens-call" aria-live="polite"><b></b><span></span></div>
       </div>
