@@ -499,6 +499,10 @@ header nav{align-items:center!important}
 .cwx.cwai .aix{width:1.5em!important;height:1.5em!important;animation:aibounce 1.6s cubic-bezier(.3,0,.4,1) infinite!important;transform-origin:50% 100%;filter:drop-shadow(0 .1em .14em rgba(0,0,0,.18))!important}
 .cwx.cwai .aix b{font-size:.4em!important;font-weight:700!important;margin-left:.06em}
 @media (prefers-reduced-motion:reduce){.cwx.cwai .aix{animation:none!important}}
+@media (min-width:861px){header>span{transition:max-height .35s ease,opacity .25s ease,margin .35s ease;max-height:80px;overflow:hidden}
+header{transition:padding .35s ease}
+header.scd{padding-top:10px!important;padding-bottom:10px!important}
+header.scd>span{max-height:0!important;opacity:0;margin-bottom:0!important;pointer-events:none}}
 </style>
 
 </head>
@@ -1035,6 +1039,7 @@ function init(){
     $$('.scr').forEach((e) => { if (!e.querySelector('span')) { const sp = d.createElement('span'); sp.textContent = e.textContent; e.textContent = ''; e.appendChild(sp); } });
     const row = d.querySelector('#aiday tbody tr'); if (row) row.classList.add('shine');
     d.querySelectorAll('.cwx').forEach((w) => { let n = w.nextSibling; while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling; if (n && n.nodeType === 1 && n.classList.contains('aix')) { w.appendChild(n); w.classList.add('cwai'); } });
+    { const hd = d.querySelector('header'); if (hd) { const f = () => hd.classList.toggle('scd', window.scrollY > 80); window.addEventListener('scroll', f, { passive: true }); f(); } }
     root.classList.add('anim-on');
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     $$('.rv, .pr, .scr, .shine').forEach((e) => io.observe(e));
