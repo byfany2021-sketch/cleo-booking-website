@@ -781,30 +781,6 @@ function init(){
     }
     const mark = (els, cls, step) => els.forEach((e, i) => { e.classList.add(cls); if (step) e.style.transitionDelay = (i % 6) * step + 's'; });
     mark($$('#does .tile'), 'rv', 0.09);
-    mark($$('#aiday article'), 'rv', 0.12);
-    const chatBoxes = $$('#aiday article > div:last-child');
-    chatBoxes.forEach((box, i) => {
-      const bs = Array.from(box.querySelectorAll(':scope > p'));
-      if (bs.length < 2) return;
-      box.style.minHeight = box.offsetHeight + 'px';
-      const ty = d.createElement('p'); ty.className = 'typing'; ty.setAttribute('aria-hidden', 'true');
-      ty.innerHTML = '<i></i><i></i><i></i>';
-      ty.style.cssText = bs[1].getAttribute('style') + ';padding:12px 14px;display:none';
-      box.insertBefore(ty, bs[1]);
-      bs.forEach((b) => b.classList.add('cb'));
-      let timers = [];
-      const run = () => {
-        timers.forEach(clearTimeout); timers = [];
-        bs.forEach((b) => b.classList.remove('on')); ty.style.display = 'none';
-        const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-        at(300, () => bs[0].classList.add('on'));
-        at(1100, () => { ty.style.display = 'flex'; });
-        at(2500, () => { ty.style.display = 'none'; bs[1].classList.add('on'); });
-        at(7200, run);
-      };
-      const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { timers.push(setTimeout(run, i * 450)); io2.disconnect(); } }), { threshold: 0.4 });
-      io2.observe(box);
-    });
     mark($$('#why .tile'), 'rv', 0.1);
     mark($$('section h2, section h3.cap'), 'rv', 0);
     $$('#ai2 > div:first-child, #how2 > div:last-child, #features2 .lap').forEach((e) => e.classList.add('pr'));
