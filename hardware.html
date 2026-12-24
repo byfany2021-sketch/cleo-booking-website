@@ -229,6 +229,59 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
 .step h2{font:600 26px/1.2 Montserrat,Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
 .opt h3{font:600 14px/1.3 Montserrat,Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
 @media (max-width:760px){.step h2{font-size:20px!important}}
+
+/* HF-style hero + checkerboard (Dec 24) */
+.hx{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;clip-path:polygon(0 0,100% 0,100% 86%,50% 100%,0 86%);overflow:hidden}
+.hx-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.35)}
+.hx::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.30) 60%,rgba(0,0,0,.38));z-index:1}
+.hx-in{position:relative;z-index:2;padding:70px 24px 110px}
+.hx-o{width:54px;height:54px;display:block;margin:0 auto 14px}
+.hx-k{margin:0;font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+.hx h1{margin:10px 0 0;font:600 46px/1.1 Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.hx-s{margin:14px auto 0;max-width:520px;font-size:15.5px;color:rgba(255,255,255,.9)}
+.hx-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hx .pill{background:#fff;color:#000;border-color:#fff}
+.hx .pill:hover{background:transparent;color:#fff}
+.hx .pill.ghost{background:transparent;color:#fff;border-color:#fff}
+.hx .pill.ghost:hover{background:#fff;color:#000}
+.hx-dn{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:2;color:#fff;text-decoration:none;font-size:22px;line-height:1}
+.ckshop{background:#fff!important}
+.ck{display:grid;grid-template-columns:repeat(3,1fr);max-width:1040px;margin:0 auto}
+.ckt{aspect-ratio:1/1;position:relative;overflow:hidden}
+.ckimg{background:linear-gradient(160deg,#F7F7F7,#E9E9E9);display:flex;align-items:center;justify-content:center}
+.ckimg svg{width:64%;height:64%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ckimg:hover svg{transform:scale(1.05) rotate(-2deg)}
+.ckimg .tag{position:absolute;left:14px;top:14px;font:600 9px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:#fff;border-radius:999px;padding:5px 10px}
+.ckpho img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.ckpho:hover img{transform:scale(1.04)}
+.cktx{background:#F7F7F7;padding:20px;display:flex}
+.cktx>div{flex:1;border:1px solid #E2E2E2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 16px;transition:border-color .4s}
+.cktx:hover>div{border-color:#000}
+.cktx h3{margin:0 0 12px;font:600 17px/1.3 Montserrat,Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase}
+.ckl{margin:0 0 14px;font:500 10.5px/2.1 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#3F3A3C}
+.ckf{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.cktx .pill{min-height:34px;padding:0 20px}
+@media (max-width:760px){
+ .hx{min-height:520px;clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%)}
+ .hx h1{font-size:32px}
+ .ck{grid-template-columns:1fr 1fr}
+ .ckt{order:var(--o)}
+ .ckhide{display:none}
+ .cktx{padding:8px}
+ .cktx>div{padding:10px 6px}
+ .cktx h3{font-size:12px!important;margin-bottom:6px}
+ .ckl{font-size:8.5px;line-height:1.8;margin-bottom:8px}
+ .ckf{flex-direction:column;gap:6px;margin-bottom:8px}
+ .ckf .qty{height:30px}
+ .cktx .pill{min-height:28px;padding:0 12px;font-size:8.5px}
+}
+@media (max-width:760px){
+ .ckt{aspect-ratio:auto;min-height:200px}
+ .ckimg svg{width:70%;height:auto;max-height:170px}
+ .ckf .qty{display:none}
+ .ckl{font-size:8px;letter-spacing:.08em}
+ .cktx h3{font-size:11px!important;letter-spacing:.06em!important}
+}
 </style>
 </head>
 <body>
@@ -248,54 +301,16 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
   <button class="cartbtn" type="button" onclick="openCart()" aria-label="Open your order">Order <b id="ccount">0</b></button>
 </header>
 
-<section class="hero" style="padding:0">
-  <div class="wrap">
-    <div class="txt">
-      <span class="eyebrow">Hardware</span>
-      <h1>Take payments<br>the Cleo way</h1>
-      <p class="script">tap, tip, done</p>
-      <p class="lead">Stax card readers and front desk setups that work with Cleo checkout. Clients tap to pay, add a tip and sign on screen, and the sale lands on the right appointment.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="pill" href="#shop">Shop readers</a>
-        <a class="pill ghost" href="#finder">Find my setup</a>
-      </div>
-      <div class="chips"><span class="chip">Tap · chip · swipe</span><span class="chip">Apple Pay &amp; Google Pay</span><span class="chip">Tips on screen</span><span class="chip">Synced to the calendar</span></div>
-      <div class="stax"><i></i>Payments processed by Stax</div>
-    </div>
-    <div class="ill">
-      <svg viewBox="0 0 520 420" width="100%" style="max-width:520px" aria-label="Cleo front desk with a card terminal and an iPad stand">
-        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E7E7E7"/></linearGradient></defs>
-        <ellipse cx="260" cy="388" rx="230" ry="14" fill="#000" opacity=".07"/>
-        <!-- ipad stand -->
-        <rect x="236" y="300" width="20" height="82" rx="6" fill="#CFCFCF"/>
-        <rect x="186" y="376" width="120" height="12" rx="6" fill="#BDBDBD"/>
-        <rect x="120" y="70" width="252" height="232" rx="22" fill="#111"/>
-        <rect x="134" y="84" width="224" height="204" rx="12" fill="#fff"/>
-        <text x="246" y="122" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22">Add a tip?</text>
-        <g font-family="Jost,sans-serif" font-size="13">
-          <rect x="152" y="140" width="58" height="46" rx="23" fill="#F2F2F2"/><text x="181" y="168" text-anchor="middle">18%</text>
-          <rect x="217" y="140" width="58" height="46" rx="23" fill="#000"/><text x="246" y="168" text-anchor="middle" fill="#fff">20%</text>
-          <rect x="282" y="140" width="58" height="46" rx="23" fill="#F2F2F2"/><text x="311" y="168" text-anchor="middle">25%</text>
-        </g>
-        <rect x="152" y="202" width="188" height="1" fill="#E5E5E5"/>
-        <text x="152" y="226" font-family="Jost,sans-serif" font-size="12" fill="#6B6870">Lash Lift · Mia K</text>
-        <text x="340" y="226" text-anchor="end" font-family="Jost,sans-serif" font-size="12">$108.00</text>
-        <rect x="152" y="244" width="188" height="30" rx="15" fill="#000"/><text x="246" y="264" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" fill="#fff" letter-spacing="2">PAY $108.00</text>
-        <!-- reader -->
-        <g transform="translate(360 268)">
-          <rect x="0" y="20" width="118" height="96" rx="18" fill="url(#g1)" stroke="#D5D5D5"/>
-          <rect x="10" y="106" width="98" height="12" rx="6" fill="#DADADA"/>
-          <g fill="none" stroke="#9A9A9A" stroke-width="3" stroke-linecap="round"><path d="M52 52c6 6 6 18 0 24"/><path d="M62 46c10 10 10 26 0 36"/><path d="M72 40c14 14 14 34 0 48"/></g>
-        </g>
-        <!-- card -->
-        <g transform="translate(392 214) rotate(-18)">
-          <rect width="96" height="60" rx="8" fill="#000"/>
-          <rect x="12" y="16" width="18" height="14" rx="3" fill="#C9C9C9"/>
-          <text x="12" y="50" font-family="Montserrat,sans-serif" font-size="7" fill="#999" letter-spacing="1.5">•••• 4417</text>
-        </g>
-      </svg>
-    </div>
+<section class="hx">
+  <img class="hx-bg" src="assets/pay.jpg" alt="" aria-hidden="true">
+  <div class="hx-in">
+    <img class="hx-o" src="assets/home/logo-O-white.png" alt="">
+    <p class="hx-k">Cleo Booking</p>
+    <h1>Hardware</h1>
+    <p class="hx-s">Card readers that work with Cleo checkout · Payments processed by Stax</p>
+    <div class="hx-b"><a class="pill" href="#shop">Shop readers</a><a class="pill ghost" href="#finder">Find my setup</a></div>
   </div>
+  <a class="hx-dn" href="#shop" aria-label="Scroll down">&#8964;</a>
 </section>
 
 <section class="finder" id="finder">
@@ -322,10 +337,10 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="shop" id="shop">
+<section class="shop ckshop" id="shop">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Shop</span><h2>Card readers</h2><p>Cleo payments run on Stax. Every reader pairs with Cleo, so payments, tips and receipts stay on the client's appointment.</p></div>
-    <div class="grid" id="grid"></div>
+    <div class="head"><h2>Card readers</h2><div class="rule"></div><p>Cleo payments run on Stax. Every reader pairs with Cleo, so payments, tips and receipts stay on the client's appointment.</p></div>
+    <div class="ck" id="grid"></div>
     <p class="mut" style="text-align:center;font-size:12.5px;margin:22px 0 0">Pictures are illustrations. Final models, prices and shipping are confirmed by email before anything is charged.</p>
   </div>
 </section>
@@ -472,7 +487,11 @@ const money=v=>'$'+v.toFixed(2).replace('.00','');
 function priceHTML(p){return p==null?'<span class="price tba">Price on request</span>':'<span class="price">'+money(p)+'</span>'}
 function bundlePrice(b){let t=0;for(const k in b.items){const p=PRODUCTS.find(x=>x.id===k).price;if(p==null)return null;t+=p*b.items[k]}return t}
 function renderGrid(){
- $('#grid').innerHTML=PRODUCTS.map(p=>`<article class="card"><div class="pic"><span class="tag">${p.tag}</span>${ICON[p.id]}</div><div class="bd"><h3>${p.name}</h3><p class="ds">${p.desc}</p><ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul><div class="ft">${priceHTML(p.price)}<div class="qty"><button type="button" onclick="step('${p.id}',-1)" aria-label="Less">–</button><span id="q_${p.id}">1</span><button type="button" onclick="step('${p.id}',1)" aria-label="More">+</button></div></div><button class="pill sm add" type="button" onclick="addItem('${p.id}')">Add to order</button></div></article>`).join('');
+ const P=id=>PRODUCTS.find(x=>x.id===id);
+ const img=(id,o)=>`<div class="ckt ckimg" style="--o:${o}"><span class="tag">${P(id).tag}</span>${ICON[id]}</div>`;
+ const pho=(src,o,cls)=>`<div class="ckt ckpho ${cls||''}" style="--o:${o}"><img src="${src}" alt="" loading="lazy"></div>`;
+ const txt=(id,o)=>{const p=P(id);return `<div class="ckt cktx" style="--o:${o}"><div><h3>${p.name}</h3><p class="ckl">${p.feats.join('<br>')}</p><div class="ckf">${priceHTML(p.price)}<div class="qty"><button type="button" onclick="step('${p.id}',-1)" aria-label="Less">–</button><span id="q_${p.id}">1</span><button type="button" onclick="step('${p.id}',1)" aria-label="More">+</button></div></div><button class="pill sm" type="button" onclick="addItem('${p.id}')">Add to order</button></div></div>`};
+ $('#grid').innerHTML=img('desk',1)+txt('desk',2)+pho('assets/desk-out.jpg',9,'ckhide')+txt('go',4)+img('go',3)+txt('mini',6)+img('mini',5)+txt('stand',8)+pho('assets/home/why-2.jpg',7);
  $('#bgrid').innerHTML=BUNDLES.map(b=>`<div class="bund${b.best?' best':''}">${b.best?'<span class="badge">Most popular</span>':''}<h3>${b.name}</h3><p class="for">${b.for}</p><div class="items">${Object.entries(b.items).map(([k,n])=>`<div><span>${PRODUCTS.find(x=>x.id===k).name}</span><span>× ${n}</span></div>`).join('')}</div><div class="ft" style="flex-direction:column;align-items:stretch;gap:14px">${priceHTML(bundlePrice(b))}<span style="display:flex;gap:8px"><button class="pill sm ghost" style="flex:1" type="button" onclick="addBundle('${b.id}')">Add to order</button><a class="pill sm" style="flex:1" href="start.html?setup=${b.id}">Start free</a></span></div></div>`).join('');
 }
 const pick={};
