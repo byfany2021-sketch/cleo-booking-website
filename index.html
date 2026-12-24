@@ -399,6 +399,13 @@ header nav{align-items:center!important}
 .mq-t{animation:none!important;transform:none!important;width:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .mq-t>div{width:auto!important}.mq-t>div:nth-child(n+4){display:none!important}
 @media (max-width:860px){.mq-t{display:flex!important}}
+
+/* hero AI bubble motion 1224 */
+@keyframes aibob{0%,55%,100%{transform:none}62%{transform:translateY(-.12em) scale(1.05,.95)}70%{transform:translateY(0) scale(.98,1.02)}78%{transform:none}}
+@keyframes aitw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.7) rotate(45deg);opacity:.55}}
+#top .aix{animation:aibob 3.2s ease-in-out 1s infinite!important;transform-origin:50% 100%}
+#top .aix svg{animation:aitw 2.4s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){#top .aix,#top .aix svg{animation:none!important}}
 </style>
 
 </head>
@@ -448,12 +455,13 @@ header nav{align-items:center!important}
 
 <section id="stats2" style="background: #fff; padding: 64px 32px 70px">
   <div style="max-width: 1060px; margin: 0 auto; text-align: center">
-    <p style="margin: 0 0 26px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400">Running two real studios today</p>
+    <p style="margin: 0 0 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400">One real studio · this month</p>
+    <p style="margin: 0 0 28px; font-size: 13px; color: #6B6870">A Virginia lash studio running on Cleo, December 1 to 24</p>
     <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #E5E5E5; border: 1px solid #E5E5E5">
-      <div style="background: #fff; padding: 30px 18px"><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">700+</p><p class="tiny" style="margin: 10px 0 0; font-size: 10px; color: #6B6870">Visits booked in December</p></div>
-      <div style="background: #fff; padding: 30px 18px"><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">100+</p><p class="tiny" style="margin: 10px 0 0; font-size: 10px; color: #6B6870">Calls answered by AI this month</p></div>
-      <div style="background: #fff; padding: 30px 18px"><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">4,700+</p><p class="tiny" style="margin: 10px 0 0; font-size: 10px; color: #6B6870">Texts sent this month</p></div>
-      <div style="background: #fff; padding: 30px 18px"><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">20</p><p class="tiny" style="margin: 10px 0 0; font-size: 10px; color: #6B6870">Staff on it every day</p></div>
+      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="392" data-suf="" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">392</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">Visits booked</p></div>
+      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="92" data-suf="%" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">92%</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">Of calls answered</p></div>
+      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="90" data-suf="" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">90</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">Calls the AI picked up</p></div>
+      <div style="background: #fff; padding: 30px 18px"><p class="cnt" data-to="61" data-suf="" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1">61</p><p class="tiny" style="margin: 10px 0 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B6870">New clients</p></div>
     </div>
   </div>
 </section>
@@ -764,6 +772,16 @@ function init(){
         au2.addEventListener('play', () => { dv.classList.add('started'); if (au2.currentTime < 0.6) paint(0); });
         au2.addEventListener('timeupdate', () => paint(au2.currentTime));
         au2.addEventListener('ended', () => paint(99));
+      }
+    }
+    {
+      const cs = d.querySelectorAll('.cnt');
+      const run = (el) => { const to = +el.dataset.to, suf = el.dataset.suf || '', t0 = performance.now(), dur = 1800;
+        const step = (now) => { const p = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString() + suf; if (p < 1) requestAnimationFrame(step); };
+        el.textContent = '0' + suf; requestAnimationFrame(step); };
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io4 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io4.unobserve(e.target); } }), { threshold: 0.6 });
+        cs.forEach((c) => { c.textContent = '0' + (c.dataset.suf || ''); io4.observe(c); });
       }
     }
     d.querySelectorAll('h2 .cwin, h3 .cwin').forEach((im) => {
