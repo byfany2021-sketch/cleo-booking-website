@@ -368,6 +368,26 @@ footer{border-top:1px solid #000!important}
 .clg{display:block;width:auto;max-width:100%}
 .clgs{display:block;margin-top:6px;font:400 11px Jost,Arial,sans-serif;letter-spacing:.06em;color:#777}
 @media (max-width:860px){.clg{max-width:74px;height:auto!important;max-height:15px}.clgs{font-size:10px}}
+
+/* live call reveal 1224 */
+.cpv{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;z-index:2;pointer-events:none;transition:opacity .45s ease}
+.cpv.off{opacity:0}
+.scbig{position:absolute;left:44.2%;top:34%;width:29.8%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1cqw;background:none;border:0;cursor:pointer;font:400 1.05cqw/1.45 Jost,system-ui,sans-serif;color:#555;text-align:center}
+.scbig b{display:inline-flex;align-items:center;gap:.8cqw;background:#222024;color:#fff;border-radius:999px;padding:1.1cqw 2.2cqw;font:500 1.25cqw Montserrat,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;animation:scpulse 2s infinite}
+.scbig b i{width:0;height:0;border-left:1cqw solid #fff;border-top:.6cqw solid transparent;border-bottom:.6cqw solid transparent}
+.scbig:hover b{background:#3E9B6A}
+.dvs.started .scbig{display:none}
+.schit{position:absolute;z-index:3;cursor:pointer;border-radius:.8cqw;background:transparent;border:0}
+.schit.row:hover{background:rgba(62,155,106,.07)}
+.dvs.alt .cpv,.dvs.alt .scbig,.dvs.alt .schit{display:none}
+
+/* nav sign up + bubble AI 1224 */
+header nav{align-items:center!important}
+.navsu{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 22px;margin-left:6px;background:#000;color:#fff!important;border:1px solid #000;border-radius:999px;font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+.navsu:hover{background:#fff;color:#000!important}
+.aix{background:#EDEDED!important;color:#111!important;padding:.2em .5em .22em .42em!important;margin:0 .16em!important;box-shadow:0 .06em .3em rgba(0,0,0,.08)!important}
+.aix svg{fill:#111!important;color:#111!important}
+@media (max-width:860px){.navsu{min-height:32px;padding:0 14px;font-size:10px}}
 </style>
 
 </head>
@@ -385,6 +405,7 @@ footer{border-top:1px solid #000!important}
     <a class="tiny" href="#pricing2" style="text-decoration: none">Pricing</a>
     <a class="tiny" href="https://cleobooking.com/faq.html" style="text-decoration: none">FAQ</a>
     <a class="tiny" href="https://app.cleobooking.com" style="text-decoration: none">Sign in</a>
+    <a class="navsu" href="https://app.cleobooking.com/sign-up">Sign up</a>
   </nav>
 </header>
 
@@ -707,6 +728,32 @@ function init(){
       au.addEventListener('pause', () => cp.classList.remove('play'));
       au.addEventListener('timeupdate', () => { show(au.currentTime); bar.style.width = (au.currentTime / (au.duration || 29.2) * 100) + '%'; });
       au.addEventListener('ended', () => { hs.forEach((h) => h.classList.remove('on')); lbl.textContent = 'A sample call to the AI receptionist · 0:29'; bar.style.width = '0'; });
+    }
+    {
+      const dv = d.querySelector('.dvs'), au2 = d.querySelector('.cpa'), sb = d.querySelector('.scb');
+      if (dv && au2 && sb) {
+        const P = 0.6, covers = [];
+        const base = dv.querySelector('img');
+        const mk = (l, t, w, h) => { const c = d.createElement('img'); c.src = 'assets/home/ai-chat-empty.jpg'; c.alt = ''; c.className = 'cpv'; c.setAttribute('aria-hidden', 'true');
+          c.style.clipPath = 'inset(' + t + '% ' + (100 - l - w) + '% ' + (100 - t - h) + '% ' + l + '%)'; dv.appendChild(c); return c; };
+        d.querySelectorAll('.dvs .cph').forEach((h) => { covers.push(mk(parseFloat(h.style.left) - P, parseFloat(h.style.top) - P, parseFloat(h.style.width) + 2 * P, parseFloat(h.style.height) + 2 * P)); });
+        const rt = mk(75.8, 5.2, 21, 39.5);
+        const cues = [4.8, 8.98, 12.6, 19.98, 23.36], rtAt = 26.2;
+        const paint = (t) => { covers.forEach((c, i) => c.classList.toggle('off', t >= cues[i])); rt.classList.toggle('off', t >= rtAt); };
+        paint(0);
+        const big = d.createElement('button'); big.type = 'button'; big.className = 'scbig';
+        big.innerHTML = '<b><i></i>Hear the AI answer</b><span>Tap to listen to a sample call.<br>Watch the chat fill in as it talks.</span>';
+        dv.appendChild(big);
+        const start = () => { const ai = d.querySelector('.dvb'); if (ai && !ai.classList.contains('on')) ai.click(); if (au2.paused) { if (au2.ended || au2.currentTime > 28.5) au2.currentTime = 0; au2.play(); } };
+        big.addEventListener('click', start);
+        [['left:20.4%;top:15%;width:22.1%;height:8%', 'Play Olivia M. call'], ['left:44.2%;top:12%;width:29.8%;height:62%', 'Play the call']].forEach(([st, lb]) => {
+          const h = d.createElement('button'); h.type = 'button'; h.className = 'schit' + (lb.indexOf('Olivia') > -1 ? ' row' : ''); h.style.cssText = st; h.setAttribute('aria-label', lb);
+          h.addEventListener('click', () => { if (au2.paused) start(); else au2.pause(); }); dv.appendChild(h);
+        });
+        au2.addEventListener('play', () => { dv.classList.add('started'); if (au2.currentTime < 0.6) paint(0); });
+        au2.addEventListener('timeupdate', () => paint(au2.currentTime));
+        au2.addEventListener('ended', () => paint(99));
+      }
     }
     d.querySelectorAll('h2 .cwin, h3 .cwin').forEach((im) => {
       if (im.parentElement.classList.contains('cwx')) return;
