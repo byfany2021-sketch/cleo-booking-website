@@ -523,6 +523,28 @@ header.mopen .tiny{font-size:13px!important}
 #top>img+div:not(.hs){background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.5) 36%,rgba(0,0,0,.2) 52%,rgba(0,0,0,0) 64%)!important;opacity:1!important}
 #top .hs h1,#top .hs p{text-shadow:0 1px 14px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}
 }
+@media (max-width:860px){
+#top{min-height:0!important;height:clamp(540px,calc(100svh - 250px),600px)!important}
+#top>img{top:auto!important;bottom:0!important;height:118%!important;object-position:80% 100%!important}
+#top .hs{padding:34px 20px 0!important}
+#stats2{padding-top:40px!important}
+}
+@media (max-width:860px){
+#top .hs div[style*="flex-wrap: wrap"]{flex-wrap:nowrap!important;justify-content:center!important;gap:8px!important}
+#top .hs .bk{min-height:42px!important;padding:0 14px!important;font-size:10px!important;white-space:nowrap}
+#top .hs p:last-child{font-size:12px!important;margin-top:12px!important}
+#does{padding:56px 14px 64px!important}
+#does .g3{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:30px!important;gap:0!important}
+#does .g3>.tile{display:block!important}
+#does .tt{padding:8px!important}
+#does .tt>div{padding:10px 6px!important;gap:2px!important}
+#does .tt h3{font-size:14px!important;margin:0 0 6px!important;letter-spacing:.06em}
+#does .tt p.tiny{font-size:8.5px!important;line-height:1.8!important;letter-spacing:.08em!important}
+#does .tt .bk{min-height:28px!important;padding:0 12px!important;font-size:9px!important;margin-top:8px!important}
+#does .tt span[style*="border-radius"]{font-size:8px!important;margin-bottom:4px!important}
+#does .hchip{display:none!important}
+#does .morebtn{display:none!important}
+}
 </style>
 
 </head>
@@ -1027,7 +1049,6 @@ function init(){
         if (!el) return; el.classList.add('mhide'); const b = mkBtn(label); el.before(b);
         b.addEventListener('click', () => { el.classList.remove('mhide'); b.remove(); });
       };
-      more(d.querySelectorAll('#does .g3 > .tile'), 2, 'See all features');
       more(d.querySelectorAll('#aiday .g3 > article'), 2, 'See the full day');
       more(d.querySelectorAll('#features2 .g3 > div'), 1, 'See more screens');
       more(d.querySelectorAll('#services2 .sqg > .sqc'), 1, 'See all services');
