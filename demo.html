@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cleo Booking — Live demo studio</title>
+<meta name="description" content="Try Cleo Booking with a sample lash studio. No sign-in, no card. Book, check out and see reports.">
+<link rel="icon" href="assets/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mut:#6B6870;--line:#E5E5E5;--bg:#F7F7F7;
+--b1:#FBEAF0;--b2:#E7B3C4;--l1:#EFEAFA;--l2:#C3B5E8;--m1:#E7F4EE;--m2:#A8D5C0}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:300 14px/1.5 Jost,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.cap{font:600 10.5px/1 Montserrat,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.top{height:44px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 16px;font-size:12.5px;letter-spacing:.04em}
+.top a{color:#fff}.top .go{background:#fff;color:#111;border-radius:999px;padding:6px 14px;text-decoration:none;font:600 10px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.app{display:grid;grid-template-columns:220px 1fr;height:calc(100% - 44px)}
+.side{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.side img{height:auto;width:100%;max-width:170px;margin:2px 8px 18px;align-self:flex-start;display:block}
+.loc{margin:0 4px 16px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;font:400 13px Jost,sans-serif;width:calc(100% - 8px)}
+.nav{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14px;color:#3F3A3C}
+.nav:hover{background:var(--bg)}.nav.on{background:var(--ink);color:#fff}
+.nav svg{width:17px;height:17px;flex:none}
+.side .sp{flex:1}
+.reset{all:unset;cursor:pointer;margin:6px 12px;font-size:12px;color:var(--mut);text-decoration:underline}
+.main{overflow:auto;background:var(--bg);min-width:0}.view>*{min-width:0}.rp>*,.co>*,.kp>*{min-width:0}
+.view{display:none;padding:26px 30px 60px;max-width:1180px}.view.on{display:block}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+h1{margin:0;font:600 28px/1.15 Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.sub{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.pill{border:0;border-radius:999px;padding:10px 18px;background:var(--ink);color:#fff;font:600 10px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.pill.lt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+/* calendar */
+.cal{overflow:auto}
+.cg{display:grid;min-width:640px}
+.ch{position:sticky;top:0;background:#fff;z-index:3;border-bottom:1px solid var(--line);padding:12px 10px;display:flex;align-items:center;gap:9px;font-size:13.5px}
+.ch i{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:500 11px Montserrat;font-style:normal;background:var(--bg)}
+.tc{border-right:1px solid var(--line)}
+.tl{height:56px;font-size:11px;color:var(--mut);text-align:right;padding:2px 8px 0 0;border-bottom:1px solid #F0F0F0}
+.col{position:relative;border-right:1px solid var(--line)}
+.slot{height:28px;border-bottom:1px solid #F3F3F3}.slot:nth-child(2n){border-bottom-color:#E9E9E9}
+.slot:hover{background:#FAFAFA;cursor:copy}
+.ap{position:absolute;left:4px;right:4px;border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;border:1px solid;border-left-width:4px;transition:transform .15s,box-shadow .15s}
+.ap:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.ap b{display:block;font-weight:500;font-size:12.5px}
+.ap.paid{opacity:.62}.ap.paid::after{content:"Paid";position:absolute;right:6px;top:6px;font:600 8.5px Montserrat;letter-spacing:.12em;text-transform:uppercase;background:#111;color:#fff;border-radius:99px;padding:3px 6px}
+.k-lash{background:var(--b1);border-color:var(--b2)}.k-lift{background:var(--l1);border-color:var(--l2)}.k-face{background:var(--m1);border-color:var(--m2)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.now{position:absolute;left:0;right:0;height:0;border-top:1.5px solid #111;z-index:2}
+.now::before{content:"";position:absolute;left:-4px;top:-4.5px;width:7px;height:7px;border-radius:50%;background:#111}
+/* stats */
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kp .card{padding:16px 18px}.kp b{display:block;font:500 24px/1.15 Montserrat,Arial,sans-serif;margin-top:8px}
+.kp small{color:var(--mut);font-size:12px}
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+.list .row{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.list .row:last-child{border-bottom:0}.list .row:hover{background:#FCFCFC}.list .row.sel{background:#FAFAFA;box-shadow:inset 3px 0 0 #111}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.row .r{margin-left:auto;text-align:right;font-size:13px}
+.tag{font:600 8.5px Montserrat;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:4px 8px;background:var(--bg);color:var(--mut)}
+.tag.p{background:#111;color:#fff}
+.bill{padding:22px}
+.ln{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.ln.t{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font:600 22px/1 Montserrat,Arial,sans-serif}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.tips button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 0;font-size:13px}
+.tips button.on{border-color:#111;background:#111;color:#fff}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.pay button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;font-size:13px}.pay button.on{border-color:#111}
+.charge{width:100%;margin-top:16px;padding:15px}
+.empty{padding:40px 22px;text-align:center;color:var(--mut)}
+/* clients */
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cc{padding:18px}.cc .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:500 12px Montserrat;margin-bottom:10px}
+.cc h3{margin:0;font:500 15px Jost}.cc p{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+.cc .nt{margin-top:10px;font-size:12.5px;color:#3F3A3C;border-top:1px solid var(--line);padding-top:10px}
+.search{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:400 13.5px Jost;min-width:240px;background:#fff}
+/* reports */
+.rp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px}
+.bars{display:flex;align-items:flex-end;gap:clamp(6px,2vw,14px);height:220px;padding:22px 22px 0}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:#111;transition:height .5s}
+.bars i.td{background:var(--b2)}
+.bars span{font-size:11.5px;color:var(--mut)}
+.mix{padding:22px}.mix .mr{margin-bottom:14px}.mix .mr div{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:6px}.mix .mr i{display:block;height:100%;border-radius:99px}
+/* inbox */
+.ib{display:grid;grid-template-columns:300px 1fr;min-height:520px}
+.ib .th{padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer}.ib .th.on{background:#FAFAFA;box-shadow:inset 3px 0 0 #111}
+.ib .th b{font-weight:500}.ib .th p{margin:2px 0 0;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px;background:#FCFCFC}
+.bb{max-width:72%;padding:10px 14px;border-radius:16px;font-size:14px;background:#fff;border:1px solid var(--line);align-self:flex-start}
+.bb.me{align-self:flex-end;background:#111;color:#fff;border-color:#111}
+.bb.sys{align-self:center;background:var(--l1);border:0;font-size:12px;border-radius:99px;padding:5px 12px}
+.ai{font:600 8.5px Montserrat;letter-spacing:.12em;background:#111;color:#fff;border-radius:99px;padding:3px 6px;margin-left:6px;vertical-align:2px}
+/* modal */
+.mw{position:fixed;inset:0;background:rgba(17,17,17,.36);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.mw.on{display:flex}
+.md{background:#fff;border-radius:18px;width:100%;max-width:420px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.md h2{margin:0 0 4px;font:600 22px/1.1 Montserrat,Arial,sans-serif;text-transform:uppercase}
+.md label{display:block;margin-top:14px;font:600 9.5px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.md input,.md select{width:100%;margin-top:6px;border:0;border-bottom:1px solid #CFCFCF;padding:9px 0;font:400 15px Jost;background:transparent;border-radius:0}
+.md input:focus,.md select:focus{outline:0;border-bottom-color:#111}
+.ma{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.ma .pill{flex:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:#111;color:#fff;border-radius:999px;padding:11px 20px;font-size:13.5px;transition:.3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.tour{position:fixed;right:22px;bottom:22px;width:280px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.12);z-index:40}
+.tour h4{margin:0 0 10px;font:600 10px Montserrat;letter-spacing:.18em;text-transform:uppercase}
+.tour li{margin:6px 0;font-size:13.5px;color:#3F3A3C}.tour li.done{color:#AAA;text-decoration:line-through}
+.tour ol{margin:0;padding-left:18px}.tour .x{all:unset;cursor:pointer;position:absolute;right:14px;top:12px;color:var(--mut)}
+.tour .pill{width:100%;margin-top:12px;display:none;text-align:center;text-decoration:none}
+.tab-m{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr);height:auto}
+ .side{display:none}
+ .main{overflow:visible;padding-bottom:70px}
+ .view{padding:20px 14px 40px}
+ h1{font-size:22px}
+ .kp{grid-template-columns:1fr 1fr}.co,.rp,.ib{grid-template-columns:1fr}.cl{grid-template-columns:1fr}
+ .chat{border-left:0;border-top:1px solid var(--line)}
+ .tab-m{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;justify-content:space-around;padding:6px 0 10px}
+ .tab-m button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--mut);padding:4px 6px}
+ .tab-m button.on{color:#111}.tab-m svg{width:20px;height:20px}
+ .mloc{display:block!important;margin-bottom:12px}
+ .tour{position:relative;right:auto;bottom:auto;width:auto;margin:14px 14px 0;box-shadow:none}
+ .top{font-size:11px;gap:10px}.top .hide{display:none}
+}
+.mloc{display:none}.mshow{display:none}@media(max-width:860px){.mshow{display:inline}}
+</style>
+</head>
+<body>
+<div class="top"><span><span class="hide">You're in a demo studio: sample data, nothing is real.</span><span class="mshow">Demo studio · sample data</span></span><a class="go" href="https://app.cleobooking.com/sign-up">Start free 30 days</a></div>
+<div class="app">
+ <aside class="side">
+  <a href="index.html" aria-label="Cleo Booking home"><img src="assets/home/logo-line-black.png" alt="Cleo Booking"></a>
+  <select class="loc" id="loc" aria-label="Location"><option value="d">Maison Lash · Downtown</option><option value="w">Maison Lash · Westside</option></select>
+  <button class="nav on" data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+  <button class="nav" data-v="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Checkout</button>
+  <button class="nav" data-v="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.8.7 3 2.6 3.5 5.4"/></svg>Clients</button>
+  <button class="nav" data-v="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>AI inbox</button>
+  <button class="nav" data-v="rp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
+  <div class="sp"></div>
+  <button class="reset" id="reset">Reset demo</button>
+ </aside>
+ <main class="main">
+  <!-- calendar -->
+  <section class="view on" id="v-cal">
+   <select class="loc mloc" id="loc2" aria-label="Location"><option value="d">Maison Lash · Downtown</option><option value="w">Maison Lash · Westside</option></select>
+   <div class="hd"><div><p class="cap" style="color:var(--mut);margin:0 0 10px" id="today"></p><h1>Today</h1><p class="sub">Tap an empty time to book. Tap a visit to move it or check out.</p></div><button class="pill" id="newb">+ New booking</button></div>
+   <div class="kp" id="kp"></div>
+   <div class="card cal"><div class="cg" id="cg"></div></div>
+   <div class="legend"><span style="--c:var(--b2)">Lash sets &amp; fills</span><span style="--c:var(--l2)">Lift &amp; brow</span><span style="--c:var(--m2)">Facials</span></div>
+  </section>
+  <!-- checkout -->
+  <section class="view" id="v-co">
+   <div class="hd"><div><h1>Checkout</h1><p class="sub">Pick a visit, add a tip and charge. In the demo, no card is charged.</p></div></div>
+   <div class="co"><div class="card list" id="colist"></div><div class="card bill" id="bill"></div></div>
+  </section>
+  <!-- clients -->
+  <section class="view" id="v-cli">
+   <div class="hd"><div><h1>Clients</h1><p class="sub">Every visit, note and preference in one place.</p></div><input class="search" id="q" placeholder="Search clients" aria-label="Search clients"></div>
+   <div class="cl" id="cl"></div>
+  </section>
+  <!-- inbox -->
+  <section class="view" id="v-ib">
+   <div class="hd"><div><h1>AI inbox</h1><p class="sub">Calls and texts the AI receptionist answered on the studio number.</p></div></div>
+   <div class="card ib"><div id="ths"></div><div class="chat" id="chat"></div></div>
+  </section>
+  <!-- reports -->
+  <section class="view" id="v-rp">
+   <div class="hd"><div><h1>Reports</h1><p class="sub">This week, updated the moment you check out.</p></div></div>
+   <div class="kp" id="rkp"></div>
+   <div class="rp"><div class="card"><p class="cap" style="padding:20px 22px 0;margin:0">Sales by day</p><div class="bars" id="bars"></div><p style="padding:10px 22px 18px;margin:0;font-size:12px;color:var(--mut)">Pink bar = today</p></div>
+   <div class="card mix" id="mix"></div></div>
+  </section>
+ </main>
+</div>
+<nav class="tab-m" aria-label="Demo sections">
+ <button class="on" data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>Calendar</button>
+ <button data-v="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Checkout</button>
+ <button data-v="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.6 3.6-5.5 7-5.5s6 1.9 7 5.5"/></svg>Clients</button>
+ <button data-v="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>Inbox</button>
+ <button data-v="rp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>Reports</button>
+</nav>
+
+<div class="mw" id="mw"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<div class="tour" id="tour"><button class="x" id="tx" aria-label="Close">✕</button><h4>Try these 4 things</h4><ol>
+ <li data-t="book">Book a client on an empty time</li><li data-t="move">Move a visit to another time</li><li data-t="pay">Check out a visit with a tip</li><li data-t="rep">See today's sales in Reports</li></ol>
+ <a class="pill" id="tdone" href="https://app.cleobooking.com/sign-up">Start your own · 30 days free</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SV=[
+ {id:'cf',n:'Classic full set',k:'lash',m:120,p:150},{id:'vf',n:'Volume full set',k:'lash',m:150,p:190},{id:'fill',n:'Lash fill · 2 weeks',k:'lash',m:60,p:75},
+ {id:'lift',n:'Lash lift & tint',k:'lift',m:60,p:85},{id:'brow',n:'Brow lamination',k:'lift',m:45,p:70},
+ {id:'kf',n:'Korean signature facial',k:'face',m:60,p:120},{id:'hf',n:'Hydro glow facial',k:'face',m:45,p:95}];
+const ST={d:[{id:'e',n:'Elise W.'},{id:'c',n:'Camille R.'},{id:'j',n:'Jade P.'}],w:[{id:'n',n:'Nora K.'},{id:'s',n:'Sofia L.'},{id:'m',n:'Mina C.'}]};
+const CL=[['Olivia M.','Volume, curl D, 12mm on outer corners','(571) 555-0142'],['Grace L.','Sensitive eyes: use sensitive glue','(703) 555-0188'],['Mia P.','Prefers mornings, books every 2 weeks','(571) 555-0119'],['Hannah K.','Lift + tint every 6 weeks','(703) 555-0151'],['Ava S.','Loves the hydro glow facial','(571) 555-0177'],['Chloe D.','First visit in March, referred by Olivia','(703) 555-0103'],['Lily T.','Brow lamination, no tint','(571) 555-0136'],['Ella R.','Gift card balance $50','(703) 555-0164'],['Zoe B.','Allergic to latex','(571) 555-0190']];
+const DAY0=9,DAY1=19,ROW=28;
+const seed=()=>({loc:'d',tour:{},n:100,ap:[
+ {id:1,l:'d',st:'e',c:'Olivia M.',s:'vf',t:9.5},{id:2,l:'d',st:'e',c:'Mia P.',s:'fill',t:13},{id:3,l:'d',st:'e',c:'Chloe D.',s:'cf',t:15,paid:0},
+ {id:4,l:'d',st:'c',c:'Hannah K.',s:'lift',t:10},{id:5,l:'d',st:'c',c:'Lily T.',s:'brow',t:11.5},{id:6,l:'d',st:'c',c:'Zoe B.',s:'fill',t:14},
+ {id:7,l:'d',st:'j',c:'Ava S.',s:'hf',t:9},{id:8,l:'d',st:'j',c:'Grace L.',s:'kf',t:12},{id:9,l:'d',st:'j',c:'Ella R.',s:'kf',t:16},
+ {id:10,l:'w',st:'n',c:'Grace L.',s:'cf',t:10},{id:11,l:'w',st:'s',c:'Olivia M.',s:'lift',t:13},{id:12,l:'w',st:'m',c:'Ava S.',s:'hf',t:11},{id:13,l:'w',st:'n',c:'Mia P.',s:'fill',t:15.5}
+ ],sales:[]});
+let S;try{S=JSON.parse(localStorage.getItem('cleoDemo'))}catch(e){}if(!S||!S.ap)S=seed();
+const save=()=>{try{localStorage.setItem('cleoDemo',JSON.stringify(S))}catch(e){}};
+const sv=id=>SV.find(x=>x.id===id);
+const fmt=t=>{const h=Math.floor(t),m=Math.round((t-h)*60);const hh=((h+11)%12)+1;return hh+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')};
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
+const done=k=>{S.tour[k]=1;save();tourUI()};
+function tourUI(){let all=1;$$('#tour li').forEach(li=>{const d=!!S.tour[li.dataset.t];li.classList.toggle('done',d);if(!d)all=0});$('#tdone').style.display=all?'block':'none'}
+$('#tx').onclick=()=>{$('#tour').style.display='none'};
+$('#today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+function overlap(a,ignore){const s=sv(a.s);return S.ap.some(b=>b.id!==ignore&&b.l===a.l&&b.st===a.st&&b.t<a.t+s.m/60&&a.t<b.t+sv(b.s).m/60)}
+/* calendar */
+function drawCal(){
+ const staff=ST[S.loc],g=$('#cg');g.style.gridTemplateColumns='64px repeat('+staff.length+',minmax(160px,1fr))';
+ let h='<div class="ch tc" style="padding:12px 4px"></div>'+staff.map(s=>'<div class="ch"><i>'+s.n.split(' ').map(x=>x[0]).join('')+'</i>'+s.n+'</div>').join('');
+ h+='<div class="tc">';for(let t=DAY0;t<DAY1;t++)h+='<div class="tl">'+fmt(t).replace(':00','')+'</div>';h+='</div>';
+ staff.forEach(s=>{h+='<div class="col" data-st="'+s.id+'">';for(let t=DAY0;t<DAY1;t+=.5)h+='<div class="slot" data-t="'+t+'"></div>';
+  S.ap.filter(a=>a.l===S.loc&&a.st===s.id).forEach(a=>{const x=sv(a.s);h+='<div class="ap k-'+x.k+(a.paid?' paid':'')+'" data-id="'+a.id+'" style="top:'+((a.t-DAY0)*2*ROW+2)+'px;height:'+(x.m/30*ROW-4)+'px"><b>'+a.c+'</b>'+fmt(a.t)+' · '+x.n+'</div>'});
+  h+='</div>'});
+ g.innerHTML=h;
+ const n=new Date(),nt=n.getHours()+n.getMinutes()/60;if(nt>DAY0&&nt<DAY1)$$('.col').forEach(c=>c.insertAdjacentHTML('beforeend','<div class="now" style="top:'+((nt-DAY0)*2*ROW)+'px"></div>'));
+ $$('.slot').forEach(el=>el.onclick=()=>bookModal(el.parentNode.dataset.st,+el.dataset.t));
+ $$('.ap').forEach(el=>el.onclick=e=>{e.stopPropagation();apModal(+el.dataset.id)});
+ const mine=S.ap.filter(a=>a.l===S.loc),rev=mine.reduce((v,a)=>v+sv(a.s).p,0),paid=mine.filter(a=>a.paid).length;
+ $('#kp').innerHTML=[['Visits today',mine.length],['Booked value',money(rev)],['Checked out',paid+' of '+mine.length],['Open 30-min spots',Math.max(0,ST[S.loc].length*20-mine.reduce((v,a)=>v+sv(a.s).m/30,0))]].map(([a,b])=>'<div class="card"><small>'+a+'</small><b>'+b+'</b></div>').join('');
+}
+function opts(sel){return SV.map(s=>'<option value="'+s.id+'"'+(s.id===sel?' selected':'')+'>'+s.n+' · '+s.m+' min · $'+s.p+'</option>').join('')}
+function times(sel){let o='';for(let t=DAY0;t<DAY1;t+=.5)o+='<option value="'+t+'"'+(t===sel?' selected':'')+'>'+fmt(t)+'</option>';return o}
+function staffOpts(sel){return ST[S.loc].map(s=>'<option value="'+s.id+'"'+(s.id===sel?' selected':'')+'>'+s.n+'</option>').join('')}
+function open(html){$('#md').innerHTML=html;$('#mw').classList.add('on');const f=$('#md input,#md select');f&&f.focus()}
+function close(){$('#mw').classList.remove('on')}
+$('#mw').onclick=e=>{if(e.target.id==='mw')close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function bookModal(st,t){
+ open('<p class="cap" style="color:var(--mut);margin:0 0 10px">New booking</p><h2>Book a client</h2>'+
+ '<label>Client<input id="fc" list="cls" placeholder="Type a name" value=""></label><datalist id="cls">'+CL.map(c=>'<option value="'+c[0]+'">').join('')+'</datalist>'+
+ '<label>Service<select id="fs">'+opts('fill')+'</select></label><label>Staff<select id="fst">'+staffOpts(st||ST[S.loc][0].id)+'</select></label><label>Time<select id="ft">'+times(t??12)+'</select></label>'+
+ '<div class="ma"><button class="pill lt" id="cx">Cancel</button><button class="pill" id="ok">Book &amp; text client</button></div>');
+ $('#cx').onclick=close;
+ $('#ok').onclick=()=>{const a={id:++S.n,l:S.loc,st:$('#fst').value,c:($('#fc').value.trim()||'Walk-in client'),s:$('#fs').value,t:+$('#ft').value};
+  if(a.t+sv(a.s).m/60>DAY1)return toast('That runs past closing time. Pick an earlier time.');
+  if(overlap(a))return toast('That time is taken for this stylist. Try another time.');
+  S.ap.push(a);save();close();drawAll();toast('Booked. Confirmation text sent to '+a.c+' (demo).');done('book')};
+}
+function apModal(id){const a=S.ap.find(x=>x.id===id),x=sv(a.s);
+ open('<p class="cap" style="color:var(--mut);margin:0 0 10px">'+fmt(a.t)+' · '+ST[a.l].find(s=>s.id===a.st).n+'</p><h2>'+a.c+'</h2><p class="sub" style="margin:6px 0 0">'+x.n+' · '+x.m+' min · $'+x.p+(a.paid?' · Paid':'')+'</p>'+
+ (a.paid?'':'<label>Move to<select id="mt">'+times(a.t)+'</select></label><label>With<select id="mst">'+staffOpts(a.st)+'</select></label>')+
+ '<div class="ma">'+(a.paid?'<button class="pill lt" id="cx">Close</button>':'<button class="pill lt" id="mv">Move visit</button><button class="pill" id="ck">Check out</button>')+'</div>');
+ if(a.paid){$('#cx').onclick=close;return}
+ $('#mv').onclick=()=>{const b={...a,t:+$('#mt').value,st:$('#mst').value};if(b.t===a.t&&b.st===a.st)return toast('Pick a new time or stylist first.');
+  if(b.t+x.m/60>DAY1)return toast('That runs past closing time.');if(overlap(b,a.id))return toast('That time is taken. Try another.');
+  a.t=b.t;a.st=b.st;save();close();drawAll();toast('Moved to '+fmt(a.t)+'. New time texted to '+a.c+' (demo).');done('move')};
+ $('#ck').onclick=()=>{close();coSel=a.id;go('co')};
+}
+/* checkout */
+let coSel=null,tip=.2,method='card';
+function drawCo(){const mine=S.ap.filter(a=>a.l===S.loc).sort((p,q)=>p.t-q.t);
+ if(!coSel||!mine.find(a=>a.id===coSel&&!a.paid)){const f=mine.find(a=>!a.paid);coSel=f?f.id:null}
+ $('#colist').innerHTML=mine.map(a=>{const x=sv(a.s);return '<div class="row'+(a.id===coSel?' sel':'')+'" data-id="'+a.id+'"><span class="dot" style="background:var(--'+({lash:'b2',lift:'l2',face:'m2'})[x.k]+')"></span><div><b style="font-weight:500">'+a.c+'</b><br><span style="font-size:12.5px;color:var(--mut)">'+fmt(a.t)+' · '+x.n+'</span></div><div class="r">$'+x.p+'<br><span class="tag'+(a.paid?' p':'')+'">'+(a.paid?'Paid':'Due')+'</span></div></div>'}).join('')||'<div class="empty">No visits at this location.</div>';
+ $$('#colist .row').forEach(r=>r.onclick=()=>{const a=S.ap.find(x=>x.id===+r.dataset.id);if(a.paid)return toast('Already paid.');coSel=a.id;drawCo()});
+ const a=S.ap.find(x=>x.id===coSel);
+ if(!a){$('#bill').innerHTML='<div class="empty">Everyone here is checked out. Nice day.</div>';return}
+ const x=sv(a.s),sub=x.p,tp=Math.round(sub*tip*100)/100,tax=0,tot=sub+tp;
+ $('#bill').innerHTML='<p class="cap" style="color:var(--mut);margin:0 0 6px">'+a.c+'</p><div class="ln"><span>'+x.n+'</span><span>$'+sub+'</span></div><div class="ln"><span>Tip</span><span>'+money(tp)+'</span></div>'+
+ '<div class="tips">'+[0,.15,.2,.25].map(v=>'<button data-v="'+v+'"'+(v===tip?' class="on"':'')+'>'+(v?Math.round(v*100)+'%':'No tip')+'</button>').join('')+'</div>'+
+ '<div class="pay">'+[['card','Card reader'],['cash','Cash']].map(([k,n])=>'<button data-m="'+k+'"'+(k===method?' class="on"':'')+'>'+n+'</button>').join('')+'</div>'+
+ '<div class="ln t"><span>Total</span><span>'+money(tot)+'</span></div><button class="pill charge" id="charge">Charge '+money(tot)+'</button><p style="margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center">Demo only. No card is charged.</p>';
+ $$('.tips button').forEach(b=>b.onclick=()=>{tip=+b.dataset.v;drawCo()});$$('.pay button').forEach(b=>b.onclick=()=>{method=b.dataset.m;drawCo()});
+ $('#charge').onclick=()=>{a.paid=1;S.sales.push({id:a.id,l:a.l,s:a.s,amt:sub,tip:tp});save();toast('Paid '+money(tot)+'. Receipt texted to '+a.c+' (demo).');done('pay');drawAll()};
+}
+/* clients */
+function drawCl(){const q=($('#q').value||'').toLowerCase();const cols=['var(--b1)','var(--l1)','var(--m1)'];
+ $('#cl').innerHTML=CL.filter(c=>c.join(' ').toLowerCase().includes(q)).map((c,i)=>{const v=S.ap.filter(a=>a.c===c[0]);const nx=v.filter(a=>!a.paid).sort((p,q)=>p.t-q.t)[0];
+  return '<div class="card cc"><div class="av" style="background:'+cols[i%3]+'">'+c[0].split(' ').map(x=>x[0]).join('')+'</div><h3>'+c[0]+'</h3><p>'+c[2]+' · '+(v.length?v.length+' visit'+(v.length>1?'s':'')+' today':'No visit today')+'</p><p>'+(nx?'Next: '+fmt(nx.t)+' · '+sv(nx.s).n:'')+'</p><div class="nt">'+c[1]+'</div></div>'}).join('')||'<div class="empty">No client found.</div>'}
+$('#q').oninput=drawCl;
+/* inbox */
+const TH=[
+ {n:'Olivia M.',w:'Call · 7:48 PM',m:[['in','Hi, can I move my lash fill to Wednesday?'],['me','Wednesday is fully booked. I can put you on the waitlist, or Saturday at 11 with Camille is open.'],['in','Saturday at 11 works.'],['me','Done. You\'re moved to Saturday at 11:00 and your deposit carries over. I\'ll text you the details.'],['sys','Visit moved · text sent']]},
+ {n:'Grace L.',w:'Text · 8:40 PM',m:[['in','How much is a lash lift?'],['me','A lash lift & tint is $85 and takes about an hour. Here\'s the booking link: maison.cleobooking.com'],['sys','Price answered from your menu']]},
+ {n:'Unknown caller',w:'Call · 9:05 PM',m:[['in','I had a reaction after my last set and want to talk to someone.'],['me','I\'m sorry to hear that. I\'ve flagged this for the owner, who will call you first thing tomorrow.'],['sys','Handed off to your team · call back needed']]}];
+let thSel=0;
+function drawIb(){$('#ths').innerHTML=TH.map((t,i)=>'<div class="th'+(i===thSel?' on':'')+'" data-i="'+i+'"><b>'+t.n+'</b><span class="ai">AI</span><p>'+t.w+' · '+t.m[t.m.length-1][1]+'</p></div>').join('');
+ $$('.th').forEach(el=>el.onclick=()=>{thSel=+el.dataset.i;drawIb()});
+ $('#chat').innerHTML='<p class="cap" style="color:var(--mut);margin:0 0 6px">'+TH[thSel].w+'</p>'+TH[thSel].m.map(([k,t])=>'<div class="bb '+(k==='me'?'me':k==='sys'?'sys':'')+'">'+t+'</div>').join('')}
+/* reports */
+function drawRp(){const today=S.sales.reduce((v,s)=>v+s.amt+s.tip,0),tips=S.sales.reduce((v,s)=>v+s.tip,0);
+ const week=[1840,2210,1960,2480,2890,3120];const days=['Mon','Tue','Wed','Thu','Fri','Sat','Today'];const vals=[...week,today];const mx=Math.max(...vals,1);
+ $('#rkp').innerHTML=[['Sales today',money(today)],['Tips today',money(tips)],['Visits paid',S.sales.length],['Week total',money(week.reduce((a,b)=>a+b,0)+today)]].map(([a,b])=>'<div class="card"><small>'+a+'</small><b>'+b+'</b></div>').join('');
+ $('#bars').innerHTML=vals.map((v,i)=>'<div><span>'+(v?money(v):'$0')+'</span><i class="'+(i===6?'td':'')+'" style="height:'+Math.max(4,v/mx*150)+'px"></i><span>'+days[i]+'</span></div>').join('');
+ const k={lash:0,lift:0,face:0};S.ap.forEach(a=>k[sv(a.s).k]+=sv(a.s).p);const tot=k.lash+k.lift+k.face||1;
+ $('#mix').innerHTML='<p class="cap" style="margin:0 0 18px">Booked today by service</p>'+[['Lash sets & fills','lash','b2'],['Lift & brow','lift','l2'],['Facials','face','m2']].map(([n,key,c])=>'<div class="mr"><div style="display:flex;justify-content:space-between;background:none;height:auto;margin:0;font-size:13.5px"><span>'+n+'</span><span>'+money(k[key])+'</span></div><div><i style="width:'+(k[key]/tot*100)+'%;background:var(--'+c+')"></i></div></div>').join('')+
+ '<p style="font-size:12.5px;color:var(--mut);margin:18px 0 0">'+(S.sales.length?'Today\'s bar updates every time you check someone out.':'Check out a visit and watch today\'s bar grow.')+'</p>';
+}
+function drawAll(){drawCal();drawCo();drawCl();drawIb();drawRp()}
+function go(v){$$('.nav,.tab-m button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));drawAll();if(v==='rp'&&S.sales.length)done('rep');window.scrollTo(0,0);$('.main').scrollTop=0}
+$$('.nav,.tab-m button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const setLoc=v=>{S.loc=v;$('#loc').value=v;$('#loc2').value=v;save();drawAll();toast('Switched to '+(v==='d'?'Downtown':'Westside'))};
+$('#loc').onchange=e=>setLoc(e.target.value);$('#loc2').onchange=e=>setLoc(e.target.value);
+$('#newb').onclick=()=>bookModal(null,null);
+$('#reset').onclick=()=>{S=seed();save();coSel=null;drawAll();tourUI();toast('Demo reset.')};
+$('#loc').value=S.loc;$('#loc2').value=S.loc;
+drawAll();tourUI();
+$('.main').prepend($('#tour'));
+const q=new URLSearchParams(location.search).get('view');if(q&&['cal','co','cli','ib','rp'].includes(q))go(q);
+})();
+</script>
+</body>
+</html>

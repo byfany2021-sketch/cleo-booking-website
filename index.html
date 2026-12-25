@@ -66,7 +66,7 @@ a{color:#000000}a:hover{color:#000}
 @media (max-width:860px){.pr[style*="620px"]{height:300px!important}.scr{font-size:54px;padding:44px 0 20px}.scr::before,.scr::after{width:28px;margin:0 12px}.scrc{margin-bottom:44px;letter-spacing:.3em}}
 
 /* motion */
-.aic>span:first-child{position:relative}.aic>span:first-child::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid currentColor;color:rgba(127,166,211,.55);animation:aring 2.4s ease-out infinite}@keyframes aring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.aic>span:first-child{position:relative}.aic>span:first-child::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid currentColor;color:rgba(150,150,150,.55);animation:aring 2.4s ease-out infinite}@keyframes aring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.5);opacity:0}}
 .orb{position:absolute;left:-3px;bottom:45px;width:0;height:0;z-index:1;pointer-events:none}
 .orb-r{position:absolute;left:-95px;top:-95px;width:190px;height:190px;border-radius:50%;border:1px dashed rgba(43,29,18,.22);animation:orb 18s linear infinite}
 .orb-r i{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(43,29,18,.16);display:flex;align-items:center;justify-content:center;animation:orbc 18s linear infinite}
@@ -100,10 +100,10 @@ a{color:#000000}a:hover{color:#000}
 #does .g3>.tile:nth-child(3):hover>div:nth-of-type(3){rotate:6deg;scale:1.03;translate:0 -6px;box-shadow:0 30px 56px rgba(0,0,0,.26)}
 #does .g3>.tile:nth-child(5):hover>div:not(.hchip){rotate:-5deg;scale:1.03;translate:0 -6px;box-shadow:0 30px 56px rgba(0,0,0,.26)}
 .hchip{position:absolute;left:50%;bottom:9%;z-index:3;translate:-50% 16px;opacity:0;display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:#000000;border-radius:999px;padding:9px 16px 9px 12px;font:400 12px Jost,sans-serif;box-shadow:0 12px 26px rgba(0,0,0,.16);transition:opacity .45s ease .15s,translate .55s cubic-bezier(.2,.8,.2,1) .15s;pointer-events:none}
-.hchip i{width:8px;height:8px;border-radius:50%;background:#7FA6D3;box-shadow:0 0 0 0 rgba(127,166,211,.5);animation:hpulse 1.6s infinite}
+.hchip i{width:8px;height:8px;border-radius:50%;background:#111111;box-shadow:0 0 0 0 rgba(150,150,150,.5);animation:hpulse 1.6s infinite}
 .hchip b{font-weight:500}.hchip span{color:#6B6870}
 #does .tile:hover .hchip{opacity:1;translate:-50% 0}
-@keyframes hpulse{70%{box-shadow:0 0 0 8px rgba(127,166,211,0)}100%{box-shadow:0 0 0 0 rgba(127,166,211,0)}}
+@keyframes hpulse{70%{box-shadow:0 0 0 8px rgba(150,150,150,0)}100%{box-shadow:0 0 0 0 rgba(150,150,150,0)}}
 #does .tt>div{transition:border-color .5s ease,inset .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 #does .tt:hover>div{border-color:#000000;transform:scale(.96)}
 #does .tt:hover>div[style*="rgba(255,255,255"]{border-color:rgba(255,255,255,.6)}
@@ -131,8 +131,8 @@ a{color:#000000}a:hover{color:#000}
 .dvsc.show{opacity:1}
 .dvsc img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 @media (max-width:860px){.dvt{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.dvb{flex:none}}
-.cph{position:absolute;border-radius:14px;box-shadow:0 0 0 3px rgba(127,166,211,0),0 0 0 0 rgba(127,166,211,0);transition:box-shadow .35s ease;pointer-events:none}
-.cph.on{box-shadow:0 0 0 3px rgba(127,166,211,.9),0 0 24px 6px rgba(127,166,211,.28)}
+.cph{position:absolute;border-radius:14px;box-shadow:0 0 0 3px rgba(150,150,150,0),0 0 0 0 rgba(150,150,150,0);transition:box-shadow .35s ease;pointer-events:none}
+.cph.on{box-shadow:0 0 0 3px rgba(150,150,150,.9),0 0 24px 6px rgba(150,150,150,.28)}
 .cp{display:flex;align-items:center;gap:16px;max-width:620px;margin:22px auto 0;background:#fff;border:1px solid #E2E2E2;border-radius:999px;padding:8px 22px 8px 8px}
 .cpb{appearance:none;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;background:#000000;color:#fff;border-radius:999px;padding:11px 20px 11px 14px;font:500 11px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;flex:none}
 .cpi{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
@@ -140,7 +140,7 @@ a{color:#000000}a:hover{color:#000}
 .cpm{flex:1;min-width:0}
 .cpl{margin:0 0 7px;font-size:13px;line-height:1.35;color:#000000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cpl b{font-weight:500}
-.cpr{height:3px;background:#EAEAEA;border-radius:3px;overflow:hidden}.cpr i{display:block;height:100%;width:0;background:#7FA6D3;transition:width .25s linear}
+.cpr{height:3px;background:#EAEAEA;border-radius:3px;overflow:hidden}.cpr i{display:block;height:100%;width:0;background:#111111;transition:width .25s linear}
 .cpn{margin:10px 0 0;text-align:center;font-size:11.5px;color:#8A8285}
 @media (max-width:860px){.cp{border-radius:18px;padding:8px 12px 8px 8px}.cpx{display:none}}
 .txs{position:absolute;left:2.22%;top:2.99%;width:95.56%;height:88.33%;border-radius:1.6% / 2.3%;overflow:hidden;background:#FAFAFA;display:flex;opacity:0;pointer-events:none;transition:opacity .45s;container-type:inline-size;font-family:Jost,system-ui,sans-serif;color:#222}
@@ -154,14 +154,14 @@ a{color:#000000}a:hover{color:#000}
 .txc{flex:1;display:flex;flex-direction:column;min-width:0}
 .txhd{display:flex;justify-content:space-between;align-items:center;padding:1.8cqw 2.4cqw;border-bottom:1px solid #E8E8E8;background:#fff}
 .txhd b{display:block;font-weight:500;font-size:1.7cqw}.txhd span{font-size:1cqw;color:#888}
-.txon{font-style:normal;font-size:.95cqw;background:#DCE8F4;color:#3D6A9E;border-radius:99px;padding:.4cqw 1cqw}
+.txon{font-style:normal;font-size:.95cqw;background:#F1F1F1;color:#111111;border-radius:99px;padding:.4cqw 1cqw}
 .txm{flex:1;padding:2cqw 2.4cqw;display:flex;flex-direction:column;gap:1cqw;overflow:hidden;background-image:radial-gradient(#E6E6E6 .08cqw,transparent .09cqw);background-size:1.6cqw 1.6cqw}
 .m{margin:0;max-width:58%;padding:1cqw 1.4cqw;border-radius:1.4cqw;font-size:1.35cqw;line-height:1.4;display:none}
 .m.vis{display:block;animation:mpop .4s cubic-bezier(.2,.8,.2,1)}
 .m.in{align-self:flex-start;background:#fff;border:1px solid #E8E8E8}
 .m.out{align-self:flex-end;background:#222024;color:#fff}.m.out small{display:block;font-size:.95cqw;opacity:.65;margin-bottom:.2cqw}
 .m.typ{align-self:flex-end;background:#222024;padding:1.2cqw 1.4cqw}.m.typ.vis{display:flex;gap:.5cqw}.m.typ i{width:.6cqw;height:.6cqw;border-radius:50%;background:#fff;opacity:.4;animation:tdot 1s infinite}.m.typ i:nth-child(2){animation-delay:.15s}.m.typ i:nth-child(3){animation-delay:.3s}
-.m.sys{align-self:center;max-width:none;background:#DCE8F4;color:#3D6A9E;font-size:1.05cqw;border-radius:99px;padding:.5cqw 1.4cqw}
+.m.sys{align-self:center;max-width:none;background:#F1F1F1;color:#111111;font-size:1.05cqw;border-radius:99px;padding:.5cqw 1.4cqw}
 .txin{display:flex;justify-content:space-between;align-items:center;margin:0 2.4cqw 1.8cqw;padding:1cqw 1.4cqw;border:1px solid #E0E0E0;border-radius:1cqw;background:#fff;font-size:1.15cqw;color:#999}.txin i{font-style:normal;background:#000000;color:#fff;border-radius:.6cqw;padding:.4cqw 1.2cqw}
 @keyframes mpop{from{opacity:0;transform:translateY(.8cqw) scale(.97)}to{opacity:1;transform:none}}
 @keyframes tdot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-.3cqw)}}
@@ -254,20 +254,20 @@ footer{border-top:1px solid #000!important}
 @media (prefers-reduced-motion:reduce){.cwx,.cwx.go,.cwx.go::after{animation:none!important;opacity:1!important;transform:none!important}}
 .dvs{container-type:inline-size}
 .cp{display:none!important}
-.scb{position:absolute;left:65.1%;top:7.1%;width:7.3%;height:3.3%;border:1px solid #D9D9D9;background:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:.5cqw;font:400 1.05cqw Jost,system-ui,sans-serif;color:#222;cursor:pointer;z-index:3;box-shadow:0 0 0 0 rgba(127,166,211,.45);animation:scpulse 2.2s infinite}
+.scb{position:absolute;left:65.1%;top:7.1%;width:7.3%;height:3.3%;border:1px solid #D9D9D9;background:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:.5cqw;font:400 1.05cqw Jost,system-ui,sans-serif;color:#222;cursor:pointer;z-index:3;box-shadow:0 0 0 0 rgba(150,150,150,.45);animation:scpulse 2.2s infinite}
 .scb:hover{background:#222024;color:#fff;border-color:#222024}.scb:hover i{border-left-color:#fff}
 .scb i{width:0;height:0;border-left:.75cqw solid #222;border-top:.45cqw solid transparent;border-bottom:.45cqw solid transparent}
 .scb.play{animation:none}.scb.play i{width:.7cqw;height:.85cqw;border:0;border-left:.22cqw solid currentColor;border-right:.22cqw solid currentColor}
-.scp{position:absolute;left:45.9%;top:11.9%;width:26.4%;height:.28cqw;background:#E6E6E6;border-radius:9px;overflow:hidden;opacity:0;transition:opacity .3s;z-index:3}.scp i{display:block;height:100%;width:0;background:#7FA6D3}
+.scp{position:absolute;left:45.9%;top:11.9%;width:26.4%;height:.28cqw;background:#E6E6E6;border-radius:9px;overflow:hidden;opacity:0;transition:opacity .3s;z-index:3}.scp i{display:block;height:100%;width:0;background:#111111}
 .scl{position:absolute;left:45.9%;top:76%;width:26.4%;margin:0;font:400 1.1cqw/1.4 Jost,system-ui,sans-serif;color:#555;text-align:center;opacity:0;transition:opacity .3s;z-index:3}
 .dvs.playing .scp,.dvs.playing .scl{opacity:1}
 .dvs.alt .scb,.dvs.alt .scp,.dvs.alt .scl{display:none}
-@keyframes scpulse{0%{box-shadow:0 0 0 0 rgba(127,166,211,.45)}70%{box-shadow:0 0 0 1.2cqw rgba(127,166,211,0)}100%{box-shadow:0 0 0 0 rgba(127,166,211,0)}}
-.aix{display:inline-flex;align-items:center;gap:.16em;margin:0 .12em;padding:.14em .42em .16em .34em;border-radius:999px;background:linear-gradient(120deg,#000000 0%,#000000 40%,#555555 50%,#000000 60%,#000000 100%) 0 0/300% 100%;color:#fff!important;font-style:normal!important;line-height:1;vertical-align:.06em;box-shadow:0 0 0 0 rgba(127,166,211,.0);animation:aishine 4s ease-in-out infinite,aiglow 2.4s ease-out infinite}
+@keyframes scpulse{0%{box-shadow:0 0 0 0 rgba(150,150,150,.45)}70%{box-shadow:0 0 0 1.2cqw rgba(150,150,150,0)}100%{box-shadow:0 0 0 0 rgba(150,150,150,0)}}
+.aix{display:inline-flex;align-items:center;gap:.16em;margin:0 .12em;padding:.14em .42em .16em .34em;border-radius:999px;background:linear-gradient(120deg,#000000 0%,#000000 40%,#555555 50%,#000000 60%,#000000 100%) 0 0/300% 100%;color:#fff!important;font-style:normal!important;line-height:1;vertical-align:.06em;box-shadow:0 0 0 0 rgba(150,150,150,.0);animation:aishine 4s ease-in-out infinite,aiglow 2.4s ease-out infinite}
 .aix svg{width:.62em;height:.62em;flex:none;animation:aispark 2.4s ease-in-out infinite}
 .aix b{font-weight:inherit;letter-spacing:.04em}
 @keyframes aishine{0%,40%{background-position:100% 0}70%,100%{background-position:0 0}}
-@keyframes aiglow{0%{box-shadow:0 0 0 0 rgba(127,166,211,.45)}70%{box-shadow:0 0 0 .35em rgba(127,166,211,0)}100%{box-shadow:0 0 0 0 rgba(127,166,211,0)}}
+@keyframes aiglow{0%{box-shadow:0 0 0 0 rgba(150,150,150,.45)}70%{box-shadow:0 0 0 .35em rgba(150,150,150,0)}100%{box-shadow:0 0 0 0 rgba(150,150,150,0)}}
 @keyframes aispark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.25)}}
 @media (prefers-reduced-motion:reduce){.aix,.aix svg{animation:none!important}}
 
@@ -375,10 +375,10 @@ footer{border-top:1px solid #000!important}
 .scbig{position:absolute;left:44.2%;top:34%;width:29.8%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1cqw;background:none;border:0;cursor:pointer;font:400 1.05cqw/1.45 Jost,system-ui,sans-serif;color:#555;text-align:center}
 .scbig b{display:inline-flex;align-items:center;gap:.8cqw;background:#222024;color:#fff;border-radius:999px;padding:1.1cqw 2.2cqw;font:500 1.25cqw Montserrat,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;animation:scpulse 2s infinite}
 .scbig b i{width:0;height:0;border-left:1cqw solid #fff;border-top:.6cqw solid transparent;border-bottom:.6cqw solid transparent}
-.scbig:hover b{background:#7FA6D3}
+.scbig:hover b{background:#111111}
 .dvs.started .scbig{display:none}
 .schit{position:absolute;z-index:3;cursor:pointer;border-radius:.8cqw;background:transparent;border:0}
-.schit.row:hover{background:rgba(127,166,211,.07)}
+.schit.row:hover{background:rgba(150,150,150,.07)}
 .dvs.alt .cpv,.dvs.alt .scbig,.dvs.alt .schit{display:none}
 
 /* nav sign up + bubble AI 1224 */
@@ -448,7 +448,7 @@ header nav{align-items:center!important}
 .bktoast.on{opacity:1;transform:none}
 .bktoast i{flex:none;width:2.4cqw;height:2.4cqw;border-radius:.7cqw;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font:600 1.2cqw Montserrat,sans-serif;font-style:normal}
 .bktoast b{display:block;font:600 1cqw Montserrat,system-ui,sans-serif;letter-spacing:.04em}
-.bktoast em{font-style:normal;color:#7FA6D3;font-weight:500}
+.bktoast em{font-style:normal;color:#111111;font-weight:500}
 .dvs.alt .bktoast{display:none}
 
 /* AI as logo-style circle 1224 */
@@ -570,7 +570,7 @@ header.mopen .tiny{font-size:13px!important}
 .pc-bar{display:grid;grid-template-columns:92px 1fr 64px;align-items:center;gap:10px;margin:8px 0}
 .pc-n img{display:block;width:auto;max-width:88px}
 .pc-bar i{height:10px;border-radius:999px;background:#E6E6E6;overflow:hidden}
-.pc-bar s{display:block;height:100%;border-radius:999px;background:#B7CDE6;width:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.pc-bar s{display:block;height:100%;border-radius:999px;background:#D6D6D6;width:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .pc-bar s.pc-bc{background:#111}
 .pc-bar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .pc-note{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:#6B6870}
@@ -619,10 +619,16 @@ header.mopen .tiny{font-size:13px!important}
 #aiday h2{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 @keyframes aihop{0%,40%,100%{transform:translateY(0)}55%{transform:translateY(-.2em)}70%{transform:translateY(0)}78%{transform:translateY(-.06em)}86%{transform:translateY(0)}}
 #aiday h2 .cwx.cwai .aix{animation:aihop 2.2s ease-in-out infinite!important}
-.dayx{--pl:#DCE8F4;--pd:#A9C4E2}
-.dxbar>i{background:#A9C4E2!important}
-.dxp .dxt{background:#DCE8F4!important}
-.dxp .dxc{background:#DCE8F4!important}
+.dayx{--pl:#F1F1F1;--pd:#C9C9C9}
+.dxp[data-i="0"],.dxi[data-i="0"]{--pl:#FBEAF0;--pd:#E7B3C4}
+.dxp[data-i="1"],.dxi[data-i="1"]{--pl:#EFEAFA;--pd:#C3B5E8}
+.dxp[data-i="2"],.dxi[data-i="2"]{--pl:#E7F4EE;--pd:#A8D5C0}
+.dxp[data-i="3"],.dxi[data-i="3"]{--pl:#FBEAF0;--pd:#E7B3C4}
+.dxp[data-i="4"],.dxi[data-i="4"]{--pl:#EFEAFA;--pd:#C3B5E8}
+.dxp[data-i="5"],.dxi[data-i="5"]{--pl:#E7F4EE;--pd:#A8D5C0}
+.dxbar>i{background:var(--bc,#C9C9C9)!important}
+.dxp .dxt{background:var(--pl)!important}
+.dxp .dxc{background:var(--pl)!important}
 .dxp .dxb.in{background:#fff}
 .dxs{--bar:#000}
 .dxi.on{border-left-color:var(--pd)!important;background:linear-gradient(90deg,var(--pl),#fff 70%)!important}
@@ -631,9 +637,17 @@ header.mopen .tiny{font-size:13px!important}
 #all .algrid{max-width:1060px;margin:44px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #E5E5E5;border-left:1px solid #E5E5E5}
 #all .alg{padding:24px 22px 26px;border-right:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5;background:#fff}
 #all .alg h3{margin:0 0 14px;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-#all .alg h3::before{content:"";width:8px;height:8px;border-radius:50%;background:#A9C4E2}
+#all .alg h3::before{content:"";width:8px;height:8px;border-radius:50%;background:#C9C9C9}
 #all .alg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.4;color:#4F494B}
-#all .alx{background:#DCE8F4;display:flex;flex-direction:column;align-items:flex-start}
+#all .alx{background:#F4F4F4;display:flex;flex-direction:column;align-items:flex-start}
+#all .alg:nth-child(1) h3::before{background:#E7B3C4}
+#all .alg:nth-child(2) h3::before{background:#C3B5E8}
+#all .alg:nth-child(3) h3::before{background:#A8D5C0}
+#all .alg:nth-child(4) h3::before{background:#E7B3C4}
+#all .alg:nth-child(5) h3::before{background:#C3B5E8}
+#all .alg:nth-child(6) h3::before{background:#A8D5C0}
+#all .alg:nth-child(7) h3::before{background:#E7B3C4}
+#all .alg:nth-child(8) h3::before{background:#C3B5E8}
 #all .alx h3::before{background:#000}
 #all .alx p{margin:0 0 16px;font-size:14px;line-height:1.55;color:#3F3A3C}
 #all .alx .bk{margin-top:auto}
@@ -651,7 +665,7 @@ header.mopen .tiny{font-size:13px!important}
 <header style="padding: 26px 32px 22px; display: flex; align-items: center; justify-content: center; gap: 40px">
   <nav class="navl" aria-label="Left" style="display: flex; gap: 28px; flex: 1; justify-content: flex-end">
     <a class="tiny" href="#top" style="text-decoration: none; color: #000000">Home</a>
-    <a class="tiny" href="#features2" style="text-decoration: none">Features</a>
+    <a class="tiny" href="#does" style="text-decoration: none">Features</a>
     <a class="tiny" href="#aiday" style="text-decoration: none">AI receptionist</a>
   </nav>
   <span style="display: flex; flex-direction: column; align-items: center; gap: 6px"><a class="cwi cwlk" href="#top" aria-label="Cleo Booking home" style="font-size: 22px; color: #000000; text-decoration: none"><img src="assets/home/logo-line-black.png" alt="Cleo Booking"></a><span style="font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: #6B6870">Salon booking &amp; AI receptionist</span></span>
@@ -659,6 +673,7 @@ header.mopen .tiny{font-size:13px!important}
     <a class="tiny" href="#pricing2" style="text-decoration: none">Pricing</a>
     <a class="tiny" href="https://cleobooking.com/hardware.html" style="text-decoration: none">Hardware</a>
     <a class="tiny" href="https://cleobooking.com/faq.html" style="text-decoration: none">FAQ</a>
+    <a class="tiny" href="#demo2" style="text-decoration: none">Live demo</a>
     <a class="tiny" href="https://app.cleobooking.com" style="text-decoration: none">Sign in</a>
     <a class="navsu" href="https://app.cleobooking.com/sign-up">Sign up</a>
   </nav>
@@ -676,7 +691,7 @@ header.mopen .tiny{font-size:13px!important}
       <p style="margin: 18px 0 30px; font-size: 17px; line-height: 1.7; color: #4F494B; max-width: 470px">Online booking, checkout, payroll and an AI receptionist that answers your calls and texts, in one calm app for lash, brow, skin, nail and hair studios.</p>
       <div style="display: flex; gap: 10px; flex-wrap: wrap">
         <a class="bk" href="https://app.cleobooking.com/sign-up" style="min-height: 48px; padding: 0 28px; font-size: 11px">Start free for 30 days</a>
-        <a class="bk" href="https://app.cleobooking.com/demo/demo-twosites" style="min-height: 48px; padding: 0 28px; font-size: 11px; background: transparent; color: #000000; border: 1px solid #000000">Try the demo</a>
+        <a class="bk" href="demo.html" style="min-height: 48px; padding: 0 28px; font-size: 11px; background: transparent; color: #000000; border: 1px solid #000000">Try the demo</a>
       </div>
       <p style="margin: 18px 0 0; font-size: 13px; color: #6B6870">From <b style="font-weight: 500; color: #000000">$15/mo</b> · 30 days free · No card · Card rates under Vagaro</p>
     </div>
@@ -738,23 +753,7 @@ header.mopen .tiny{font-size:13px!important}
     <div style="text-align: center; margin-top: 34px"><a class="bk playcall" href="#aiday" style="min-height: 44px; padding: 0 26px; font-size: 10.5px">Hear a sample call</a><p style="margin: 14px 0 0; font-size: 13px; color: #6B6870">$49 a month · 150 minutes included</p></div>
   </div>
 </section>
-<section id="ai2" class="split" style="display: flex; align-items: stretch; background: #000000">
-  <div style="flex: 1 1 50%; position: relative; min-height: 560px; background: #EFEFEF">
-    <img src="assets/home/ai-flatlay.jpg" alt="Cleo booking, calendar and AI receptionist screens on phones and tablets" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
-  </div>
-  <div style="flex: 1 1 50%; padding: 96px 8% ; color: #FFFFFF; display: flex; flex-direction: column; justify-content: center">
-    <p style="margin: 0 0 22px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400; color: #CCCCCC">Meet your AI receptionist</p>
-    <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 46px; line-height: 1.1">It picks up, <em>so you don't have to.</em></h2>
-    <p style="margin: 22px 0 26px; font-size: 15px; line-height: 1.75; color: #CCCCCC; max-width: 460px">Stay with the client in your chair. <img class="cwi cwin" src="assets/home/wordmark-white.png" alt="Cleo"> answers on your business number, books and moves visits, and texts back, even after you close.</p>
-    <ul style="list-style: none; margin: 0 0 36px; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14.5px">
-      <li style="display: flex; gap: 12px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#CCCCCC" stroke-width="1" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8"/></svg>Answers calls and texts on your own number</li>
-      <li style="display: flex; gap: 12px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#CCCCCC" stroke-width="1" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8"/></svg>Books, moves and confirms visits on your calendar</li>
-      <li style="display: flex; gap: 12px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#CCCCCC" stroke-width="1" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8"/></svg>Hands off to your team when a person should answer</li>
-      <li style="display: flex; gap: 12px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#CCCCCC" stroke-width="1" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8"/></svg>$49 a month, 150 minutes included</li>
-    </ul>
-    <div><a class="btn playcall" href="#aiday" style="border-color: #FFFFFF; color: #FFFFFF">Hear a sample call</a></div>
-  </div>
-</section>
+
 
 <section id="does" style="padding: 80px 32px 110px">
   <h2 class="cap" style="margin: 0; text-align: center; font-size: 30px">What <img class="cwi cwin" src="assets/home/wordmark-black.png" alt="Cleo"> does</h2>
@@ -795,38 +794,9 @@ header.mopen .tiny{font-size:13px!important}
   <div class="algrid"><div class="alg"><h3>Schedule</h3><ul><li>Calendar</li><li>Appointments</li><li>Team schedule</li><li>Waitlist</li><li>Time clock</li><li>To do list</li></ul></div><div class="alg"><h3>Money</h3><ul><li>Sales &amp; checkout</li><li>Cash drawer</li><li>Payroll</li><li>Packages</li><li>Memberships</li><li>Gift cards</li></ul></div><div class="alg"><h3>People</h3><ul><li>Clients</li><li>Members</li><li>Staff &amp; roles</li><li>Team announcements</li></ul></div><div class="alg"><h3>Messages</h3><ul><li>Inbox for calls &amp; texts</li><li>AI receptionist</li><li>Message log</li><li>Automations</li><li>Marketing campaigns</li></ul></div><div class="alg"><h3>Records</h3><ul><li>Reports</li><li>AI daily summary</li><li>Forms</li><li>Before &amp; after photos</li><li>Portfolios on your booking page</li></ul></div><div class="alg"><h3>Catalog</h3><ul><li>Services</li><li>Products</li><li>Inventory</li><li>Staff supplies</li></ul></div><div class="alg"><h3>Grow</h3><ul><li>Loyalty points</li><li>Reviews</li></ul></div><div class="alg alx"><h3>New every month</h3><p>Built inside a working studio, so new tools land as the team needs them.</p><a class="bk" href="https://app.cleobooking.com/sign-up">Start free</a></div></div>
 </section>
 
-<section id="features2" style="background: #fff; padding: 110px 40px 120px">
-  <div style="max-width: 820px; margin: 0 auto; text-align: center">
-    <p style="margin: 0 0 22px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400">One app</p>
-    <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 32px; line-height: 1.35">Everything a studio runs on, booking, payments, your team and your phone line, in one place that feels as calm as your studio.</p>
-    <div style="width: 1px; height: 64px; background: #000000; margin: 40px auto 0"></div>
-  </div>
-  <div class="g3" style="max-width: 1160px; margin: 72px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
-    <div style="text-align: center">
-      <div class="lap"><img src="assets/app/tool-0.jpg" alt="Calendar screen"></div><div class="base"></div>
-      <h3 style="margin: 30px 0 6px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px">Calendar &amp; online booking</h3>
-      <p style="margin: 0 0 18px; font-size: 14px; color: #6B6870">Your booking page, deposits, waitlist</p>
-      <a class="btn" href="#aiday" style="min-height: 36px; padding: 0 18px; font-size: 10px">See it</a>
-    </div>
-    <div style="text-align: center">
-      <div class="lap"><img src="assets/app/tool-1.jpg" alt="Checkout screen"></div><div class="base"></div>
-      <h3 style="margin: 30px 0 6px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px">Checkout &amp; payments</h3>
-      <p style="margin: 0 0 18px; font-size: 14px; color: #6B6870">Tips, packages, memberships, gift cards</p>
-      <a class="btn" href="#pricing2" style="min-height: 36px; padding: 0 18px; font-size: 10px">See it</a>
-    </div>
-    <div style="text-align: center">
-      <div class="lap"><img src="assets/app/tool-4.jpg" alt="AI receptionist screen"></div><div class="base"></div>
-      <h3 style="margin: 30px 0 6px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px">AI receptionist</h3>
-      <p style="margin: 0 0 18px; font-size: 14px; color: #6B6870">Calls and texts, answered day and night</p>
-      <a class="btn" href="#ai2" style="min-height: 36px; padding: 0 18px; font-size: 10px">See it</a>
-    </div>
-  </div>
-</section>
 
-<section id="services2" class="sq1">
-  <div class="sqline"></div>
-  <div class="sqg"><div class="sqc rv"><p class="sql">Day one</p><h3 class="sqt">Online booking</h3><p class="sqx">Your own booking page, deposits and card on file, waitlist and gift cards, live the same afternoon.</p><div class="sqf"><details class="sqq"><summary>How do clients book?</summary><p>From your booking page link, on any phone or computer. Nothing to download.</p></details><details class="sqq"><summary>Can I take deposits?</summary><p>Yes. Deposits and card on file are built in, with your own cancellation rules.</p></details><details class="sqq"><summary>Does it work for a team?</summary><p>Yes. Each staff member gets their own calendar and hours.</p></details></div><a class="sqb" href="#does">Learn more</a></div><div class="sqc rv"><p class="sql">Around the clock</p><h3 class="sqt">AI receptionist</h3><p class="sqx">It answers calls and texts on your business number, books and moves visits, and hands off to your team.</p><div class="sqf"><details class="sqq"><summary>What does it cost?</summary><p>$49 a month with 150 minutes included, then 25¢ a minute.</p></details><details class="sqq"><summary>Can I hear it first?</summary><p>Yes. Play the sample call above. AI voices, sample names.</p></details><details class="sqq"><summary>Does it replace my front desk?</summary><p>It picks up when your team can’t, and hands the hard ones back to them.</p></details></div><a class="sqb" href="#aiday">Hear a sample call</a></div><div class="sqc rv"><p class="sql">Every visit</p><h3 class="sqt">Checkout &amp; payroll</h3><p class="sqx">Checkout, packages, memberships, tips and payroll in the same app your team books in.</p><div class="sqf"><details class="sqq"><summary>What are the card rates?</summary><p>In person from 2.1% + 15¢.</p></details><details class="sqq"><summary>Packages and memberships?</summary><p>Yes, sold and tracked at checkout.</p></details><details class="sqq"><summary>Is payroll included?</summary><p>Yes, payroll is part of the $15 plan.</p></details></div><a class="sqb" href="#pricing2">See pricing</a></div></div>
-</section>
+
+
 
 <section id="lens2" style="background: #F7F7F7; padding: 100px 32px 110px">
   <div style="max-width: 1120px; margin: 0 auto; text-align: center">
@@ -846,7 +816,7 @@ header.mopen .tiny{font-size:13px!important}
 </section>
 
 
-<div class="pr" style="position: relative; height: 620px; background: #F0F0F0"><img src="assets/home/tab4.jpg" alt="Cleo booking site, self checkout, calendar and AI receptionist screens on tablets" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div class="ovl"><p class="ovk">The salon app</p><h2 class="ovh">One calm app</h2><a class="ovb" href="#features2">See more</a></div></div>
+<div class="pr" style="position: relative; height: 620px; background: #F0F0F0"><img src="assets/home/tab4.jpg" alt="Cleo booking site, self checkout, calendar and AI receptionist screens on tablets" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div class="ovl"><p class="ovk">The salon app</p><h2 class="ovh">One calm app</h2><a class="ovb" href="#does">See more</a></div></div>
 
 <section id="why" style="padding: 90px 32px 110px">
   <h2 class="cap" style="margin: 0; text-align: center; font-size: 25px">Why studios switch</h2>
@@ -877,20 +847,7 @@ header.mopen .tiny{font-size:13px!important}
 </section>
 
 
-<section id="how2" class="split" style="display: flex; align-items: stretch; background: #F7F7F7">
-  <div style="flex: 1 1 50%; padding: 96px 6% 96px 8%">
-    <p style="margin: 0 0 44px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400">How switching works</p>
-    <div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px">
-      <div><p style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 56px; line-height: 1; color: #8A8285">01.</p><p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5F5A5C">Start free for 30 days. No card, no contract.</p></div>
-      <div><p style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 56px; line-height: 1; color: #8A8285">02.</p><p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5F5A5C">Send us your client list. We help move your clients, services and future visits.</p></div>
-      <div><p style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 56px; line-height: 1; color: #8A8285">03.</p><p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5F5A5C">Set up your booking page, team and card reader in an afternoon.</p></div>
-      <div><p style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 56px; line-height: 1; color: #8A8285">04.</p><p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5F5A5C">Run both until you're sure, then go live. Your clients barely notice.</p></div>
-    </div>
-  </div>
-  <div style="flex: 1 1 50%; position: relative; min-height: 560px; background: #EFEFEF">
-    <img src="assets/home/tablet-linen.jpg" alt="Cleo booking page on a tablet resting on a blush folder and linen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
-  </div>
-</section>
+
 
 <section id="devices2" style="background: #EFEFEF; padding: 96px 40px 0; text-align: center; overflow: hidden">
   <p style="margin: 0 0 22px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400; color: #6B6870">Works on every screen</p>
@@ -940,8 +897,45 @@ header.mopen .tiny{font-size:13px!important}
   </div>
 </section>
 
-<div class="scr scrl"><span><img src="assets/home/logo-line-black.png" alt="Cleo Booking" style="display:block;height:.62em;width:auto;margin:0 auto"></span></div>
-<p class="scrc">Salon booking &amp; AI receptionist · Est. 2026</p>
+<style>
+#demo2{background:#FFFFFF;border-top:1px solid #E5E5E5;overflow:hidden}
+#demo2 .dm-top{max-width:1160px;margin:0 auto;padding:110px 40px 110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+#demo2 .dm-k{margin:0 0 18px;font:400 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#6B6870}
+#demo2 h2.dm-h{margin:0!important;font-family:Montserrat,Arial,sans-serif!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.06em!important;font-size:34px!important;line-height:1.2!important;color:#111}
+#demo2 .dm-p{margin:26px 0 0;max-width:440px;font:300 15px/1.75 Jost,sans-serif;color:#4F494B}
+#demo2 .dm-cols{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:460px;font:300 12.5px/1.6 Jost,sans-serif;color:#4F494B}
+#demo2 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 26px;border-radius:999px;font:500 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+#demo2 .pill.dk{background:#111;color:#fff}#demo2 .pill.lt{background:#fff;color:#111}
+#demo2 .dm-col{position:relative;height:470px}
+#demo2 .dm-photo{position:absolute;left:4%;top:20px;width:66%;background:#fff;padding:12px 12px 40px;box-shadow:0 24px 50px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06);transform:rotate(-3deg)}
+#demo2 .dm-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#demo2 .dm-photo span{position:absolute;left:14px;bottom:13px;font:400 9.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6B6870}
+#demo2 .dm-clip{position:absolute;right:16%;top:-26px;width:26px;height:74px;z-index:3}
+#demo2 .dm-note{position:absolute;right:0;top:150px;width:47%;padding:26px 24px 30px;background:#FBFBFB;background-image:repeating-linear-gradient(#FBFBFB 0 27px,#EBEBEB 27px 28px);box-shadow:0 18px 40px rgba(0,0,0,.12);transform:rotate(4deg);font:300 15px/28px Jost,sans-serif;color:#2A2A2A;z-index:2}
+#demo2 .dm-steps{margin-top:26px;max-width:460px;border-top:1px solid #E5E5E5}#demo2 .dm-steps div{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid #E5E5E5;font:300 14.5px/1.5 Jost,sans-serif;color:#2A2A2A}#demo2 .dm-steps b{font:500 10.5px/2.1 Montserrat,sans-serif;letter-spacing:.18em;min-width:22px}
+#demo2 .dm-split{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+#demo2 .dm-split .dm-bk{background:#111;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:70px 64px}
+#demo2 .dm-split h3{margin:0 0 26px!important;font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:-.01em!important;font-size:46px!important;line-height:1!important;color:#fff}
+#demo2 .dm-st{display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18);font:300 15px/1.5 Jost,sans-serif;color:#E9E9E9}
+#demo2 .dm-st b{font:500 10.5px/2 Montserrat,sans-serif;letter-spacing:.18em;color:#fff;min-width:22px}
+#demo2 .dm-q{margin-top:18px;font:400 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#BDBDBD}
+#demo2 .dm-q a{color:#fff}
+</style>
+<section id="demo2">
+  <div class="dm-top">
+    <div>
+      <p class="dm-k">Live demo</p>
+      <h2 class="dm-h">Try the app before you sign up</h2>
+      <p class="dm-p">A sample lash studio with two locations, already set up. Book a client, move a visit, check out with a tip and watch the reports update. No sign-in, no card, and nothing you do there is real.</p>
+      <div class="dm-steps"><div><b>01</b><span>Open the demo studio, no sign-in</span></div><div><b>02</b><span>Try the calendar, checkout, AI inbox and reports</span></div><div><b>03</b><span>Like it? Start your own 30 days free</span></div></div>
+      <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center"><a class="pill dk" href="demo.html">Open the live demo</a><a href="mailto:cleobookingpro@gmail.com?subject=Question%20about%20Cleo" style="font:400 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4F494B">Questions? Email us</a></div>
+    </div>
+    <div class="dm-col" aria-hidden="true">
+      <div class="dm-photo"><svg class="dm-clip" viewBox="0 0 26 74" fill="none" stroke="#9A9A9A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 20V58a5 5 0 0 0 10 0V12a8 8 0 0 0-16 0v50a11 11 0 0 0 22 0V22"/></svg><img src="assets/home/ai-flatlay.jpg" alt=""><span>Sample studio · 2 locations</span></div>
+      <div class="dm-note">Book a client.<br>Check out.<br>Move a visit.<br>Nothing here is real, so play around.</div>
+    </div>
+  </div>
+  </section>
 
 <section id="story2" style="background: #F7F7F7; padding: 110px 40px">
   <div style="max-width: 1060px; margin: 0 auto; text-align: center">
@@ -956,31 +950,42 @@ header.mopen .tiny{font-size:13px!important}
 <section id="voices2" style="background: #F7F7F7; padding: 110px 40px">
   <p style="margin: 0 0 56px; text-align: center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 400">In their words</p>
   <div class="g3" style="max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px">
-    <div><p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 24px; line-height: 1.4">“I only ever used Vagaro and switching wasn't easy, but now it's so much easier, and it's pretty. Best of all, I can see all my clients' info in one place.”</p><p style="margin: 0; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #6B6870">Switched from Vagaro</p></div>
-    <div><p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 24px; line-height: 1.4">“The AI receptionist answers calls and even texts back, taking all my bookings. I just do my work. I don't need a separate receptionist.”</p><p style="margin: 0; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #6B6870">Uses the AI receptionist</p></div>
-    <div><p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 24px; line-height: 1.4">“While I sleep it takes calls, moves bookings and sends marketing texts. It's the first app I've seen do that.”</p><p style="margin: 0; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #6B6870"><img class="cwi cwin" src="assets/home/wordmark-black.png" alt="Cleo"> Booking user</p></div>
+    <div><p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 24px; line-height: 1.4">“I only ever used Vagaro and switching wasn't easy, but now it's so much easier, and it's pretty. Best of all, I can see all my clients' info in one place.”</p><div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #E5E5E5; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; letter-spacing: .1em; color: #6B6870; flex: none">PHOTO</span><span><span style="display: block; font-size: 13px; letter-spacing: .04em; color: #000">[Name] · [Studio], [City]</span><span style="display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #6B6870; margin-top: 3px">Switched from Vagaro</span></span></div></div>
+    <div><p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 24px; line-height: 1.4">“The AI receptionist answers calls and even texts back, taking all my bookings. I just do my work. I don't need a separate receptionist.”</p><div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #E5E5E5; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; letter-spacing: .1em; color: #6B6870; flex: none">PHOTO</span><span><span style="display: block; font-size: 13px; letter-spacing: .04em; color: #000">[Name] · [Studio], [City]</span><span style="display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #6B6870; margin-top: 3px">Uses the AI receptionist</span></span></div></div>
+    <div><p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 24px; line-height: 1.4">“While I sleep it takes calls, moves bookings and sends marketing texts. It's the first app I've seen do that.”</p><div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #E5E5E5; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; letter-spacing: .1em; color: #6B6870; flex: none">PHOTO</span><span><span style="display: block; font-size: 13px; letter-spacing: .04em; color: #000">[Name] · [Studio], [City]</span><span style="display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #6B6870; margin-top: 3px">Cleo Booking user</span></span></div></div>
   </div>
 </section>
+
+
+<div class="scr scrl"><span><img src="assets/home/logo-line-black.png" alt="Cleo Booking" style="display:block;height:.62em;width:auto;margin:0 auto"></span></div>
+<p class="scrc">Salon booking &amp; AI receptionist · Est. 2026</p>
+
+
+
+
 
 <section id="know2" class="sq2">
   <div class="sqph"><div class="sqfr pr"><img src="assets/home/tablet-linen.jpg" alt="Cleo booking page on a tablet"></div></div>
   <div class="sqtx rv">
     <p class="sql">Before you switch</p>
     <h2 class="sqh">A couple of things <em>you'll want to know</em> before you start</h2>
-    <div class="sqal"><details class="sqa"><summary>Moving from another app</summary><p>Send us your client list. We help move your clients, services and future visits for free, and you can run both until you’re sure.</p></details><details class="sqa"><summary>Pricing &amp; add-ons</summary><p>$15 a month for one location and one staff member. +$10 per extra active staff, +$29 per extra location, +$15 for a business number, +$49 for the AI receptionist.</p></details><details class="sqa"><summary>Texts</summary><p>Reminders and confirmations are always free. 300 promo texts are included every month, then packs of 1,000 for $15 or 3,000 for $35.</p></details><details class="sqa"><summary>Free trial</summary><p>30 days free. No card needed and no contract.</p></details><details class="sqa"><summary>Support</summary><p>Email us at <a href="mailto:cleobookingpro@gmail.com">cleobookingpro@gmail.com</a> and a real person on our team will help you set up.</p></details></div>
+    <div class="sqal"><details class="sqa"><summary>Moving from another app</summary><p>Send us your client list. We help move your clients, services and future visits for free, and you can run both until you’re sure.</p></details><details class="sqa"><summary>Pricing &amp; add-ons</summary><p>From $15 a month for one location. The full price list, add-ons and a calculator are in Pricing above.</p></details><details class="sqa"><summary>Texts</summary><p>Reminders and confirmations are always free. 300 promo texts are included every month, then packs of 1,000 for $15 or 3,000 for $35.</p></details><details class="sqa"><summary>Free trial</summary><p>30 days free. No card needed and no contract.</p></details><details class="sqa"><summary>Support</summary><p>Email us at <a href="mailto:cleobookingpro@gmail.com">cleobookingpro@gmail.com</a> and a real person on our team will help you set up.</p></details></div>
   </div>
 </section>
+
+
 
 <section style="background: #EAEAEA; padding: 96px 40px; text-align: center">
   <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 46px; line-height: 1.1">Give your studio a <em>calmer</em> day.</h2>
   <p style="margin: 18px 0 32px; font-size: 15px; color: #4F494B">30 days free · No card · No contract</p>
   <a class="btn" href="https://app.cleobooking.com/sign-up" style="background: #000000; color: #fff">Start free for 30 days</a>
+  <a class="btn" href="demo.html" style="background: transparent; color: #000; border: 1px solid #000; margin-left: 10px">Try the live demo</a>
 </section>
 
 <footer id="contact" style="background: #F7F7F7; border-top: 1px solid #E5E5E5; padding: 44px 40px 34px">
   <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase">
     <a class="cwi cwlk" href="#top" aria-label="Cleo Booking home" style="font-size: 19px; color: #000000; text-decoration: none"><img src="assets/home/logo-line-black.png" alt="Cleo Booking"></a>
-    <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center"><a href="#features2" style="text-decoration: none">Features</a><a href="#pricing2" style="text-decoration: none">Pricing</a><a href="https://cleobooking.com/hardware.html" style="text-decoration: none">Hardware</a><a href="https://cleobooking.com/faq.html" style="text-decoration: none">FAQ</a><a href="https://cleobooking.com/privacy.html" style="text-decoration: none">Privacy</a><a href="https://cleobooking.com/terms.html" style="text-decoration: none">Terms</a></div><div class="fsoc" style="display: flex; gap: 14px; align-items: center"><a href="mailto:cleobookingpro@gmail.com" aria-label="Email Cleo Booking" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; text-transform: none; letter-spacing: .04em; font-size: 12.5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>cleobookingpro@gmail.com</a><a href="https://www.instagram.com/cleobooking" target="_blank" rel="noopener" aria-label="Cleo Booking on Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div>
+    <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center"><a href="#does" style="text-decoration: none">Features</a><a href="#pricing2" style="text-decoration: none">Pricing</a><a href="https://cleobooking.com/hardware.html" style="text-decoration: none">Hardware</a><a href="https://cleobooking.com/faq.html" style="text-decoration: none">FAQ</a><a href="https://cleobooking.com/privacy.html" style="text-decoration: none">Privacy</a><a href="https://cleobooking.com/terms.html" style="text-decoration: none">Terms</a></div><div class="fsoc" style="display: flex; gap: 14px; align-items: center"><a href="mailto:cleobookingpro@gmail.com" aria-label="Email Cleo Booking" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; text-transform: none; letter-spacing: .04em; font-size: 12.5px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>cleobookingpro@gmail.com</a><a href="https://www.facebook.com/profile.php?id=1452551061285446" target="_blank" rel="noopener" aria-label="Cleo Booking on Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="https://www.instagram.com/cleobooking" target="_blank" rel="noopener" aria-label="Cleo Booking on Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div>
     <span style="color: #6B6870">© 2026 <img class="cwi cwin" src="assets/home/wordmark-black.png" alt="Cleo"> Booking</span>
   </div>
 </footer>
