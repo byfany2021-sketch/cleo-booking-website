@@ -596,7 +596,7 @@ header.mopen .tiny{font-size:13px!important}
 .dxb.in{align-self:flex-start;background:#fff;color:#000}
 .dxb.out{align-self:flex-end;background:#000;color:#fff}
 .dxbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#EDEDED}
-.dxbar>i{display:block;height:100%;width:0;background:#000}
+.dxbar>i{display:block;height:100%;width:0;background:var(--bc,#000)}
 .dxbar.run>i{width:100%;transition:width 5s linear}
 .dxl{display:flex;flex-direction:column;border-top:1px solid #E5E5E5}
 .dxi{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:78px 1fr;column-gap:14px;padding:14px 16px 14px 18px;border-bottom:1px solid #E5E5E5;border-left:3px solid transparent;transition:background .3s,border-color .3s}
@@ -619,6 +619,19 @@ header.mopen .tiny{font-size:13px!important}
 #aiday h2{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 @keyframes aihop{0%,40%,100%{transform:translateY(0)}55%{transform:translateY(-.2em)}70%{transform:translateY(0)}78%{transform:translateY(-.06em)}86%{transform:translateY(0)}}
 #aiday h2 .cwx.cwai .aix{animation:aihop 2.2s ease-in-out infinite!important}
+.dayx [data-i="0"]{--pl:#F6E3E7;--pd:#E9BCC6}
+.dayx [data-i="1"]{--pl:#DCE8F4;--pd:#A9C4E2}
+.dayx [data-i="2"]{--pl:#E2F1E9;--pd:#A8D3BB}
+.dayx [data-i="3"]{--pl:#EAE4F4;--pd:#C2B3E0}
+.dayx [data-i="4"]{--pl:#DDF0F2;--pd:#A3D3D9}
+.dayx [data-i="5"]{--pl:#F4E2EE;--pd:#DDB1CF}
+.dxp .dxt{background:var(--pl)!important}
+.dxp .dxc{background:var(--pl)!important}
+.dxp .dxb.in{background:#fff}
+.dxs{--bar:#000}
+.dxi.on{border-left-color:var(--pd)!important;background:linear-gradient(90deg,var(--pl),#fff 70%)!important}
+.dxi span{display:inline-flex;align-items:flex-start}
+.dxi span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pd);margin:4px 8px 0 0;flex:none}
 </style>
 
 </head>
@@ -1197,7 +1210,7 @@ function init(){
       const ps = box.querySelectorAll('.dxp'), bs = box.querySelectorAll('.dxi'), bar = box.querySelector('.dxbar');
       let cur = 0, auto = true, tm = null, seen = false;
       const show = (i) => { cur = i; ps.forEach((p, k) => p.classList.toggle('on', k === i)); bs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-        bar.classList.remove('run'); void bar.offsetWidth; if (auto) { bar.classList.add('run'); clearTimeout(tm); tm = setTimeout(() => show((cur + 1) % ps.length), 5000); } };
+        bar.style.setProperty('--bc', getComputedStyle(ps[i]).getPropertyValue('--pd')); bar.classList.remove('run'); void bar.offsetWidth; if (auto) { bar.classList.add('run'); clearTimeout(tm); tm = setTimeout(() => show((cur + 1) % ps.length), 5000); } };
       bs.forEach((b, k) => b.addEventListener('click', () => { auto = false; clearTimeout(tm); bar.classList.remove('run'); show(k); }));
       const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && !seen) { seen = true; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) show(0); } }); }, { threshold: .3 }); io.observe(box);
     })();
