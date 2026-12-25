@@ -698,6 +698,33 @@ header.mopen .tiny{font-size:13px!important}
 .dxin{display:flex;align-items:center;justify-content:space-between;margin:0 16px 16px;padding:8px 8px 8px 16px;border:1px solid #E5E5E5;border-radius:12px;font-size:13px;color:#9A979E}
 .dxin i{font-style:normal;background:#000;color:#fff;border-radius:8px;padding:6px 14px;font-size:12px}
 @media(max-width:860px){.dxs{min-height:500px!important}.dxpad{border-radius:22px;padding:9px}.dxscr{border-radius:14px;min-height:250px}.dxtop{padding:12px 14px}.dxtop b{font-size:15px}.dxtop em{font-size:10px;padding:5px 9px}.dxp .dxc{padding:14px!important}.dxp .dxb{font-size:14px;padding:10px 14px}.dxin{margin:0 12px 12px}}
+
+/* phone frame */
+.dxpad{width:290px;max-width:100%;margin:0 auto;background:#111;border-radius:46px;padding:11px;box-shadow:0 30px 60px -28px rgba(0,0,0,.4)}
+.dxpad::before{top:19px!important;width:76px!important;height:20px!important;margin-left:-38px!important;border-radius:12px!important;background:#111!important;z-index:2}
+.dxscr{border-radius:36px!important;min-height:520px!important;padding-top:40px}
+.dxtop{flex-direction:column;align-items:flex-start!important;gap:6px!important;padding:6px 18px 12px!important}
+.dxtop b{font-size:16px!important}
+.dxtop em{font-size:10.5px!important;padding:4px 10px!important}
+.dxp .dxc{padding:16px 14px!important;gap:10px!important}
+.dxp .dxb{font-size:14px!important;padding:10px 14px!important;max-width:88%}
+.dxin{margin:0 12px 14px!important;font-size:12px!important}
+@media(min-width:861px){
+.dxp{display:grid!important;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:auto auto 1fr;column-gap:32px;align-content:start}
+.dxp .dxt{grid-column:1;grid-row:1}
+.dxp .dxh{grid-column:1;grid-row:2;font-size:22px!important}
+.dxp .dxd{grid-column:1;grid-row:3;align-self:start}
+.dxp .dxpad{grid-column:2;grid-row:1/4;margin:0}
+.dxs{min-height:610px!important}}
+@media(max-width:860px){.dxs{min-height:780px!important}.dxpad{width:270px;border-radius:42px}.dxscr{min-height:470px!important}}
+
+/* phone-only panel: title/desc live in the list */
+.dxp .dxh,.dxp .dxd{display:none!important}
+.dxp{display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px 34px!important}
+.dxp .dxt{align-self:center;margin-bottom:18px}
+.dxp .dxpad{margin:0 auto!important;width:300px}
+.dxs{min-height:680px!important;background:#F2F2F2 !important}
+@media(max-width:860px){.dxs{min-height:620px!important}.dxp .dxpad{width:272px}}
 </style>
 
 </head>
