@@ -911,45 +911,56 @@ header.mopen .tiny{font-size:13px!important}
 </section>
 
 <style>
-#demo2{background:#FFFFFF;border-top:1px solid #E5E5E5;overflow:hidden;padding:0!important}
-#demo2 .dm-top{max-width:1160px;margin:0 auto;padding:96px 40px 96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-#demo2 .dm-k{margin:0 0 18px;font:400 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#6B6870}
+#demo2{background:#FFFFFF;border-top:1px solid #E5E5E5;padding:96px 40px!important}
+#demo2 .dw{max-width:1160px;margin:0 auto}
+#demo2 .dw-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
+#demo2 .dm-k{margin:0 0 14px;font:400 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#6B6870}
 #demo2 h2.dm-h{margin:0!important;font-family:Montserrat,Arial,sans-serif!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.06em!important;font-size:34px!important;line-height:1.2!important;color:#111}
-#demo2 .dm-p{margin:26px 0 0;max-width:440px;font:300 15px/1.75 Jost,sans-serif;color:#4F494B}
-#demo2 .dm-cols{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:460px;font:300 12.5px/1.6 Jost,sans-serif;color:#4F494B}
-#demo2 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 26px;border-radius:999px;font:500 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
-#demo2 .pill.dk{background:#111;color:#fff}#demo2 .pill.lt{background:#fff;color:#111}
-#demo2 .dm-col{position:relative;height:440px}
-#demo2 .dm-photo{position:absolute;left:4%;top:20px;width:66%;background:#fff;padding:12px 12px 40px;box-shadow:0 24px 50px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06);transform:rotate(-3deg)}
-#demo2 .dm-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-#demo2 .dm-photo span{position:absolute;left:14px;bottom:13px;font:400 9.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6B6870}
-#demo2 .dm-clip{position:absolute;right:16%;top:-26px;width:26px;height:74px;z-index:3}
-#demo2 .dm-note{position:absolute;right:0;top:150px;width:47%;padding:26px 24px 30px;background:#FBFBFB;background-image:repeating-linear-gradient(#FBFBFB 0 27px,#EBEBEB 27px 28px);box-shadow:0 18px 40px rgba(0,0,0,.12);transform:rotate(4deg);font:300 15px/28px Jost,sans-serif;color:#2A2A2A;z-index:2}
-#demo2 .dm-steps{margin-top:26px;max-width:460px;border-top:1px solid #E5E5E5}#demo2 .dm-steps div{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid #E5E5E5;font:300 14.5px/1.5 Jost,sans-serif;color:#2A2A2A}#demo2 .dm-steps b{font:500 10.5px/2.1 Montserrat,sans-serif;letter-spacing:.18em;min-width:22px}
-#demo2 .dm-split{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
-#demo2 .dm-split .dm-bk{background:#111;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:70px 64px}
-#demo2 .dm-split h3{margin:0 0 26px!important;font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:-.01em!important;font-size:46px!important;line-height:1!important;color:#fff}
-#demo2 .dm-st{display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18);font:300 15px/1.5 Jost,sans-serif;color:#E9E9E9}
-#demo2 .dm-st b{font:500 10.5px/2 Montserrat,sans-serif;letter-spacing:.18em;color:#fff;min-width:22px}
-#demo2 .dm-q{margin-top:18px;font:400 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#BDBDBD}
-#demo2 .dm-q a{color:#fff}
-@media(max-width:860px){#demo2 .dm-top{grid-template-columns:1fr;padding:64px 22px 56px;gap:36px}#demo2 h2.dm-h{font-size:24px!important}#demo2 .dm-col{height:380px}#demo2 .dm-photo{width:72%}#demo2 .dm-note{width:58%;top:130px;font-size:14px;line-height:26px;padding:20px 18px 24px;background-image:repeating-linear-gradient(#FBFBFB 0 25px,#EBEBEB 25px 26px)}}
+#demo2 .dw-p{margin:14px 0 0;max-width:520px;font:300 15px/1.7 Jost,sans-serif;color:#4F494B}
+#demo2 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border-radius:999px;background:#111;color:#fff;font:500 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+#demo2 .dw-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+#demo2 .dw-l{border-top:1px solid #E5E5E5}
+#demo2 .dw-s{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;gap:18px;width:100%;padding:20px 4px;border-bottom:1px solid #E5E5E5;overflow:hidden}
+#demo2 .dw-s b{font:500 11px/1.9 Montserrat,sans-serif;letter-spacing:.16em;color:#9B9B9B;min-width:24px}
+#demo2 .dw-s em{display:block;font:600 13px/1.6 Montserrat,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#9B9B9B;transition:color .3s}
+#demo2 .dw-s small{display:block;max-height:0;opacity:0;overflow:hidden;font:300 14.5px/1.65 Jost,sans-serif;color:#4F494B;transition:max-height .45s ease,opacity .45s ease,margin .45s ease}
+#demo2 .dw-s.on b,#demo2 .dw-s.on em,#demo2 .dw-s:hover em{color:#111}
+#demo2 .dw-s.on small{max-height:120px;opacity:1;margin-top:6px}
+#demo2 .dw-s i{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#111}
+#demo2 .dw-s.on.run i{width:100%;transition:width 6s linear}
+#demo2 .dw-s:focus-visible{outline:2px solid #111;outline-offset:-2px}
+#demo2 .dw-f{background:#fff;border:1px solid #E5E5E5;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.10);overflow:hidden}
+#demo2 .dw-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #EFEFEF;background:#FAFAFA}
+#demo2 .dw-bar i{width:9px;height:9px;border-radius:50%;background:#DDD}
+#demo2 .dw-bar span{margin-left:10px;font:400 11px Jost,sans-serif;color:#9B9B9B;letter-spacing:.04em}
+#demo2 .dw-im{position:relative;aspect-ratio:16/10;background:#F4F4F4}
+#demo2 .dw-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+#demo2 .dw-im img.on{opacity:1}
+#demo2 .dw-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+#demo2 .dw-cta a.q{font:400 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4F494B}
+@media(max-width:860px){#demo2{padding:64px 18px!important}#demo2 h2.dm-h{font-size:24px!important}#demo2 .dw-hd{margin-bottom:26px}#demo2 .dw-g{grid-template-columns:1fr;gap:22px}#demo2 .dw-f{order:-1}#demo2 .dw-s{padding:16px 2px}#demo2 .dw-s small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#demo2 .dw-s.on.run i,#demo2 .dw-im img{transition:none}}
 </style>
 <section id="demo2">
-  <div class="dm-top">
-    <div>
-      <p class="dm-k">Live demo</p>
-      <h2 class="dm-h">Try the app before you sign up</h2>
-      <p class="dm-p">A sample lash studio with two locations, already set up. Book a client, move a visit, check out with a tip and watch the reports update. No sign-in, no card, and nothing you do there is real.</p>
-      <div class="dm-steps"><div><b>01</b><span>Open the demo studio, no sign-in</span></div><div><b>02</b><span>Try the calendar, checkout, AI inbox and reports</span></div><div><b>03</b><span>Like it? Start your own 30 days free</span></div></div>
-      <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center"><a class="pill dk" href="demo.html">Open the live demo</a><a href="mailto:cleobookingpro@gmail.com?subject=Question%20about%20Cleo" style="font:400 11px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4F494B">Questions? Email us</a></div>
+  <div class="dw">
+    <div class="dw-hd">
+      <div><p class="dm-k">Live demo</p><h2 class="dm-h">Try the app before you sign up</h2><p class="dw-p">A sample lash studio with two locations, already set up. No sign-in, no card, and nothing you do there is real. Here's what to try.</p></div>
     </div>
-    <div class="dm-col" aria-hidden="true">
-      <div class="dm-photo"><svg class="dm-clip" viewBox="0 0 26 74" fill="none" stroke="#9A9A9A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 20V58a5 5 0 0 0 10 0V12a8 8 0 0 0-16 0v50a11 11 0 0 0 22 0V22"/></svg><img src="assets/home/ai-flatlay.jpg" alt=""><span>Sample studio · 2 locations</span></div>
-      <div class="dm-note">Book a client.<br>Check out.<br>Move a visit.<br>Nothing here is real, so play around.</div>
+    <div class="dw-g">
+      <div><div class="dw-l" role="group" aria-label="What to try in the demo"><button type="button" class="dw-s on" data-i="0" aria-pressed="true"><b>01</b><span><em>Book a client</em><small>Tap any empty time on the calendar. Pick the client, service and stylist, then tap Book. The client gets a confirmation text.</small></span><i></i></button><button type="button" class="dw-s" data-i="1" aria-pressed="false"><b>02</b><span><em>Move a visit</em><small>Tap a visit to move it to a new time or another stylist. Cleo checks for clashes and texts the client the new time.</small></span><i></i></button><button type="button" class="dw-s" data-i="2" aria-pressed="false"><b>03</b><span><em>Check out with a tip</em><small>Open Checkout, pick the visit, choose a tip and card reader or cash, then tap Charge. No real card is charged.</small></span><i></i></button><button type="button" class="dw-s" data-i="3" aria-pressed="false"><b>04</b><span><em>Watch reports update</em><small>Open Reports. Today's sales, tips and service mix update the moment you check someone out.</small></span><i></i></button></div>
+        <div class="dw-cta"><a class="pill" href="demo.html">Open the live demo</a><a class="q" href="mailto:cleobookingpro@gmail.com?subject=Question%20about%20Cleo">Questions? Email us</a></div></div>
+      <div class="dw-f"><div class="dw-bar"><i></i><i></i><i></i><span>cleobooking.com/demo</span></div><div class="dw-im"><img src="assets/demo/step-1.jpg" alt="Sample booking form on the demo calendar" class="on" loading="lazy" width="1600" height="1000"><img src="assets/demo/step-2.jpg" alt="Moving a visit to a new time in the demo" class="" loading="lazy" width="1600" height="1000"><img src="assets/demo/step-3.jpg" alt="Demo checkout with a 20 percent tip" class="" loading="lazy" width="1600" height="1000"><img src="assets/demo/step-4.jpg" alt="Demo reports after one checkout" class="" loading="lazy" width="1600" height="1000"></div></div>
     </div>
   </div>
-  </section>
+</section>
+<script>
+(function(){const r=document.getElementById('demo2');if(!r)return;const ss=[...r.querySelectorAll('.dw-s')],im=[...r.querySelectorAll('.dw-im img')];let k=0,t,auto=true,seen=false;
+function show(n,a){k=n;ss.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.remove('run');s.setAttribute('aria-pressed',i===n)});im.forEach((m,i)=>m.classList.toggle('on',i===n));clearTimeout(t);
+ if(a&&auto&&seen){void ss[n].offsetWidth;ss[n].classList.add('run');t=setTimeout(()=>show((n+1)%ss.length,true),6000)}}
+ss.forEach((s,i)=>s.addEventListener('click',()=>{auto=false;show(i,false)}));
+if('IntersectionObserver'in window){new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting&&!seen){seen=true;show(k,true)}})},{threshold:.35}).observe(r)}
+})();
+</script>
 
 <section id="story2" style="background: #F7F7F7; padding: 110px 40px">
   <div style="max-width: 1060px; margin: 0 auto; text-align: center">
