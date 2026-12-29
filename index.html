@@ -1318,5 +1318,33 @@ function init(){
 if(document.readyState!=="loading")init();else document.addEventListener("DOMContentLoaded",init);
 })();
 </script>
+
+<style id="hv-css">
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .hv-lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease!important;will-change:transform}
+  .hv-lift:hover{transform:translateY(-6px)!important;box-shadow:0 18px 40px rgba(0,0,0,.12)!important}
+  .hv-zoom{transition:transform .6s cubic-bezier(.2,.7,.2,1)!important}
+  .hv-zw:hover .hv-zoom,.hv-zoom:hover{transform:scale(1.04)!important}
+  .hv-zw{overflow:hidden}
+  .alg{transition:background .3s ease,transform .3s ease}.alg:hover{background:#F7F7F7;transform:translateY(-3px)}
+  .alg li{transition:transform .25s ease}.alg li:hover{transform:translateX(4px)}
+  #story2 h2{transition:letter-spacing .6s ease}#story2:hover h2{letter-spacing:.01em}
+  .hv-tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1)!important}
+}
+</style>
+<script id="hv-js">
+(()=>{if(!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const skip=el=>el.closest('.lens-stage,.dxscr,.dxpad,.dw-f,header,nav,footer,.mq,button,a.bk');
+ const tag=()=>{document.querySelectorAll('section *').forEach(e=>{if(e.classList.contains('hv-lift')||e.classList.contains('hv-tilt')||skip(e))return;const r=e.getBoundingClientRect();if(r.width<150||r.height<100)return;
+   const cs=getComputedStyle(e);
+   if(e.tagName==='IMG'||e.tagName==='VIDEO'){if(!e.closest('.hv-lift')){e.classList.add('hv-zoom');const pa=e.parentElement;if(pa&&pa.tagName!=='SECTION'&&parseFloat(getComputedStyle(pa).borderRadius)>=6)pa.classList.add('hv-zw')}else{e.classList.add('hv-zoom');e.parentElement.classList.add('hv-zw')}return}
+   if((parseFloat(cs.borderRadius)>=8||cs.boxShadow!=='none'||(cs.borderTopWidth!=='0px'&&cs.borderStyle!=='none'))&&r.width<900&&!e.parentElement.closest('.hv-lift'))e.classList.add('hv-lift');});};
+ if(document.readyState==='complete')tag();else addEventListener('load',tag);
+ // big visuals follow the mouse slightly
+ document.querySelectorAll('section').forEach(sec=>{const v=[...sec.querySelectorAll('img,.lens-stage')].find(x=>x.getBoundingClientRect().width>500&&!x.closest('.hv-lift'));if(!v)return;v.classList.add('hv-tilt');
+   sec.addEventListener('mousemove',ev=>{const r=sec.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;const full=v.getBoundingClientRect().width>innerWidth*.85;v.style.transform=full?'scale(1.06) translate('+(-x*14)+'px,'+(-y*10)+'px)':'perspective(1200px) rotateY('+(x*4)+'deg) rotateX('+(-y*3)+'deg) translate('+(x*8)+'px,'+(y*6)+'px)'});
+   sec.addEventListener('mouseleave',()=>{v.style.transform=''});});
+})();
+</script>
 </body>
 </html>
