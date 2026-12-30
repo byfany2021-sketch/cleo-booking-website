@@ -189,7 +189,7 @@ h1{margin:0;font:600 28px/1.15 Montserrat,Arial,sans-serif;text-transform:upperc
 </nav>
 
 <div class="mw" id="mw"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><a id="fcta" href="https://app.cleobooking.com/sign-up" style="display:none;position:fixed;right:22px;bottom:22px;z-index:55;align-items:center;gap:8px;background:#111;color:#fff;border-radius:999px;padding:15px 24px;font:500 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.18)">Start free · 30 days</a>
 <div class="tour" id="tour"><button class="x" id="tx" aria-label="Close">✕</button><h4>Try these 4 things</h4><ol>
  <li data-t="book">Book a client on an empty time</li><li data-t="move">Move a visit to another time</li><li data-t="pay">Check out a visit with a tip</li><li data-t="rep">See today's sales in Reports</li></ol>
  <a class="pill" id="tdone" href="https://app.cleobooking.com/sign-up">Start your own · 30 days free</a></div>
@@ -217,8 +217,8 @@ const fmt=t=>{const h=Math.floor(t),m=Math.round((t-h)*60);const hh=((h+11)%12)+
 const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
 const done=k=>{S.tour[k]=1;save();tourUI()};
-function tourUI(){let all=1;$$('#tour li').forEach(li=>{const d=!!S.tour[li.dataset.t];li.classList.toggle('done',d);if(!d)all=0});$('#tdone').style.display=all?'block':'none'}
-$('#tx').onclick=()=>{$('#tour').style.display='none'};
+function tourUI(){let all=1;$$('#tour li').forEach(li=>{const d=!!S.tour[li.dataset.t];li.classList.toggle('done',d);if(!d)all=0});const any=Object.keys(S.tour).some(k=>S.tour[k]);$('#tdone').style.display=(all||any)?'block':'none';$('#tdone').textContent=all?'Start your own · 30 days free':'Like it? Start free · 30 days'}
+$('#tx').onclick=()=>{$('#tour').style.display='none';$('#fcta').style.display='inline-flex'};
 $('#today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 function overlap(a,ignore){const s=sv(a.s);return S.ap.some(b=>b.id!==ignore&&b.l===a.l&&b.st===a.st&&b.t<a.t+s.m/60&&a.t<b.t+sv(b.s).m/60)}
 /* calendar */
