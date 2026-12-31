@@ -128,7 +128,22 @@ body.web .dk-foot{display:none}
 .wfoot{background:#2A2528;color:#EDE6EA;padding:36px 48px 28px}
 .wfoot .serif{color:#fff}
 .wfoot a{color:#EDE6EA}
-</style></head>
+</style><!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//web-analytics.tunityventure.com/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '11']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+</head>
 <body>
 <div id="bar"><button id="bPh" onclick="setMode('ph')">Phone</button><button id="bDk" onclick="setMode('dk')">Desktop</button><span class="note">Booking demo · tap through it · no real appointment is made</span></div>
 <div id="stage"></div>
